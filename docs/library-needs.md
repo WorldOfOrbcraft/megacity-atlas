@@ -45,3 +45,14 @@ written as general capabilities rather than patches for this site:
 4. **Overlapping layer from a partition.** Met by 0.16.0's `unionRegionGroups` (`./content/union`); polygon-clipping
    is gone from the site.
 5. **Audit subjects.** Met by 0.16.0's `nonEntityRefs`; the claims about `map` and `turf` are no longer dangling.
+
+## Orbcraft 0.20.0 upgrade (2026-12-12)
+
+Open items 3 and 6 are now met:
+
+- 3: MapPage uses `topologyBounds`.
+- 6: `ringStarts` defaults to false, so the explicit `ringStarts: false` is gone. The map bytes are unchanged.
+
+Items 1, 2 and 5 exist in the library now (`orbcraft-site size`, `routePreload` and `./react/model` `PlacementBadge`) but were not adopted in this round.
+
+Item 4 is still open: region-painter names and point labels in one layout pass.
