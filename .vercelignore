@@ -7,6 +7,6 @@ dist/
 .vite/
 public/content/
 content-drafts/
-perf/
+/perf/
 tests/
 docs/
