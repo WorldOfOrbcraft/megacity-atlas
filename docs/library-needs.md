@@ -1,19 +1,47 @@
-# Library needs (Orbcraft 0.15.9)
+# Library needs
 
-Found while building this atlas; each has a minimal in-site workaround.
+## Orbcraft 0.17.0 (2026-12-11)
 
-1. **Local metric plane frames.** A city-scale frame in metres (origin, orientation, unit) has no helper: the site
-   moves the plane onto Earth itself with `sphereDestination` (azimuthal equidistant about an editorial anchor,
-   `src/world/frames.ts`) and densifies straight edges before the move (`scripts/build-map.ts`). A
-   `planeFrameToSphere(frame)` / `localTangentPlane(anchor, radius)` pair, with an inverse, would remove both.
-2. **Fit-to-extent zoom for a small extent.** `fitZoom` in `src/pages/MapPage.tsx` derives the zoom from the
-   degrees of arc of the plane's extent by hand. A `zoomToBounds(projection, bounds, viewport, margin)` would do it
-   for any projection.
-3. **Records winding for drawing.** Records decoded from orbcraft.records/v1 keep GeoJSON winding; drawing them with
-   `featurePaths` needs `rewindForD3` first, or a polygon fills the whole sphere. `featurePaths` (or `decodeRecords`
-   with an option) could rewind polygons itself, as the region painter does.
-4. **Overlapping layer from a partition.** Turf is the union of sub-districts per gang; the site unions the refined
-   plane polygons with polygon-clipping. `dissolveRegions` only builds partitions; an `unionRegions(layer, ids)` that
-   returns a geometry (not a layer) would cover overlapping overlays.
-5. **Audit subjects.** `auditContentPack` reports claims whose `subject` is a site-level notion (`map`, `turf`) as
-   dangling references; a way to declare such subjects would silence them honestly.
+The five needs of 0.15.9 (below) are met by the library and the site now uses its answers. What this round found,
+written as general capabilities rather than patches for this site:
+
+1. **A first-screen budget after the build.** The site keeps `scripts/first-screen-size.ts` (24 lines): it reads the
+   built `index.html`, the route table of the inline preload script, and the files (in `assets-identity/` once
+   `orbcraft-site precompress` has run), and fails above 160 KB Brotli 11. `firstScreenGuard` covers the build
+   graph, not bytes. An `orbcraft-site size` (or a `/site` checker) that takes the routes of `site.config.mjs`,
+   follows Vite's manifest to each route's static imports and preloads, reads either layout (plain or
+   precompressed) and checks a budget per route would serve every site with a budget.
+2. **Route preloads as a bundler plugin.** `vite.config.ts` writes an inline script (about 40 lines) that, before the
+   shell runs, adds `modulepreload` links for the current route's chunks and `preload` links for its data (the
+   atlas `.bin` files and `outline.json`). A `/bundler` plugin `routePreloads({routes: [[prefix, chunkName, exact]],
+   data: {'/': [...]}})`, aware of `copySharedChunks` and `splitModules`, would replace it on every site whose pages
+   are lazy chunks; the size check of need 1 could then read its table instead of parsing the script.
+3. **Bounds of a topology's regions without materialising layers.** The map page needs the bounds of the whole map
+   and of each region (camera `fit`, "Zoom to it"); it gets them from `topologyToLayers` + `regionBounds`, which
+   builds every ring in the browser once. A `topologyBounds(topology, layer?)` from the arcs (per region and whole)
+   would be cheaper and keep `./content`'s layer code out of the page.
+4. **Labels across the painter and the layout engine.** District and sub-district names are drawn by the region
+   painter (`label`), place names by `layoutLabels`; they do not avoid each other (`labelKeepOut` and
+   `placedLabelBoxes` can chain them, in one direction). A painter option that returns its label requests
+   (`labelRequests(projection)` with candidates from `regionLabelAnchors`), so one `layoutLabels` call ranks regions
+   and places together, would give #110/#113's single ranking to painter users.
+5. **Placement in the page.** Positions now carry `placement` (`inferred` everywhere here), but nothing in
+   `/react/content` shows it; a small `PlacementBadge` (basis label in the reader's language, the note and the claims
+   on demand), like the name-standing chips, would let every site show how a position was arrived at.
+6. **Ring starts of generated partitions.** `seedPartition` and `unionRegionGroups` start rings at arbitrary
+   vertices; `buildRegionTopology` keeps ring starts as arc ends by default (`ringStarts: true`), so a generated
+   partition got 85 arcs instead of 69 until the site passed `ringStarts: false`. Generated layers could start their
+   rings at a junction (or the topology default could ignore starts of generated layers), and the docs of
+   `seedPartition` could point at the option.
+
+## Orbcraft 0.15.9 (first version) — all met
+
+1. **Local metric plane frames.** Met by 0.16.0's `FrameLink` `local-plane` and `./content/frames`
+   (`frameToParent`); `transformRegionLayer` and `densifyGeometry` (`./content/transform`) replace the site's
+   densify-and-move.
+2. **Fit-to-extent zoom for a small extent.** Met by `fitCamera` (0.16.0) and the camera model's `fit` / the
+   controller's `fit` (0.17.0); the map page fits the city and districts with it.
+3. **Records winding for drawing.** Met by 0.16.0: `featurePaths` winds polygons for d3 on a sphere (`woundForSphere`).
+4. **Overlapping layer from a partition.** Met by 0.16.0's `unionRegionGroups` (`./content/union`); polygon-clipping
+   is gone from the site.
+5. **Audit subjects.** Met by 0.16.0's `nonEntityRefs`; the claims about `map` and `turf` are no longer dangling.
