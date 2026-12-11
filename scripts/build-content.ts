@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import {
   CONTENT_PACK_FORMAT, auditContentPack, buildSearchIndex, contentPackManifest, decodeRegionTopology, outlineContentPack,
   regionLabelPoint, searchDocumentsOf, splitContentPack, topologyToLayers, validateContentPack, worldPackFields,
-  type Claim, type ContentEntity, type ContentEvent, type ContentPack, type ContentRelation, type NameRecord,
+  type Claim, type ContentEntity, type ContentEvent, type ContentPack, type ContentRelation, type NameRecord, type Placement,
 } from '@dajiaohuang/orbcraft/content'
 import { FACTIONS, GROUPS, PLACES, REGIONS, type Named } from '../data/geography'
 import { CHRONICLE } from '../data/chronicle'
@@ -59,26 +59,29 @@ const entity = (item: Named, type: string, extra: Partial<ContentEntity> = {}, e
 const { topology } = decodeRegionTopology(new Uint8Array(readFileSync('src/map/city.bin')))
 const [regionLayer, groupLayer] = topologyToLayers(topology)
 const labelOf = new Map([...regionLayer.regions, ...groupLayer.regions].map(region => [region.id, regionLabelPoint(region)?.point]))
-const at = (id: string) => {
+// Every position and boundary of the atlas is the editors' inference from the relative positions the sources
+// describe (orbcraft.model placement); the Badlands' parts are placed more loosely still.
+const inferred = (approximate?: boolean): Placement => ({ basis: 'inferred', claims: ['claim-map-editorial', ...(approximate ? ['claim-badlands-approximate'] : [])] })
+const at = (id: string, approximate?: boolean) => {
   const point = labelOf.get(id)
-  return point ? [{ kind: 'place' as const, position: [Number(point[0].toFixed(6)), Number(point[1].toFixed(6))] as [number, number], frame: 'earth' }] : []
+  return point ? [{ kind: 'place' as const, position: [Number(point[0].toFixed(6)), Number(point[1].toFixed(6))] as [number, number], frame: 'earth', placement: inferred(approximate) }] : []
 }
 
 const relations: ContentRelation[] = []
 const relate = (type: string, from: string, to: string, claimIds: string[] = []) => relations.push({ id: `${from}--${type}--${to}`, type, from, to, claims: claimIds })
 
 const entities: ContentEntity[] = [
-  ...GROUPS.filter(group => group.id !== 'waters').map(group => entity(group, 'district', { regions: [group.id], places: at(group.id), attributes: { layer: 'districts' } },
+  ...GROUPS.filter(group => group.id !== 'waters').map(group => entity(group, 'district', { regions: [group.id], places: at(group.id, group.id === 'badlands'), attributes: { layer: 'districts' } },
     ['claim-map-editorial', ...(group.id === 'badlands' ? ['claim-badlands-approximate'] : [])])),
   ...REGIONS.map(region => {
     if (region.group !== 'waters') relate('part-of', region.id, region.group)
-    return entity(region, region.kind === 'water' ? 'water' : 'subdistrict', { regions: [region.id], places: at(region.id), attributes: { group: region.group, layer: 'subdistricts' } },
+    return entity(region, region.kind === 'water' ? 'water' : 'subdistrict', { regions: [region.id], places: at(region.id, region.approximate), attributes: { group: region.group, layer: 'subdistricts' } },
       ['claim-map-editorial', ...(region.approximate ? ['claim-badlands-approximate'] : [])])
   }),
   ...PLACES.map(place => {
     relate('part-of', place.id, place.region)
     const position = planeToGlobe(place.at)
-    return entity(place, place.type, { places: [{ kind: 'place', position, frame: 'earth' }], regions: [place.region], attributes: { region: place.region } }, ['claim-map-editorial'])
+    return entity(place, place.type, { places: [{ kind: 'place', position, frame: 'earth', placement: inferred() }], regions: [place.region], attributes: { region: place.region } }, ['claim-map-editorial'])
   }),
   ...FACTIONS.map(faction => {
     for (const turf of faction.turf) relate('present-in', faction.id, turf, faction.kind === 'corporation' ? [] : ['claim-turf-author-setting'])
@@ -124,7 +127,8 @@ const pack: ContentPack = {
 
 const problems = validateContentPack(pack, { registry: cityWorld.registry } as never)
 if (problems.length) { console.error(problems.slice(0, 30).map(p => p.message)); throw Error(`build-content: ${problems.length} problems`) }
-const audit = auditContentPack(pack)
+// The editorial claims about the map and the turf overlay are about the atlas itself, not an entity of the pack.
+const audit = auditContentPack(pack, { nonEntityRefs: ['map', 'turf'], registry: cityWorld.registry })
 
 const groupOfRegion = new Map(REGIONS.map(region => [region.id, region.group]))
 const chunkOf = ({ kind, id }: { kind: string; id: string }): string | null | undefined => {

@@ -26,7 +26,9 @@
   "regions": 0,
   "regionAssignments": 0,
   "frames": 2,
-  "ephemerides": 0
+  "ephemerides": 0,
+  "nonEntityRefs": 2,
+  "placement:inferred": 46
  },
  "coverage": [
   {
@@ -228,20 +230,6 @@
    "severity": "warning",
    "path": "sources/cp2013",
    "message": "source cp2013 is cited by no claim"
-  },
-  {
-   "code": "dangling-ref",
-   "severity": "warning",
-   "ref": "map",
-   "path": "claims/claim-map-editorial",
-   "message": "subject map is not defined in this pack"
-  },
-  {
-   "code": "dangling-ref",
-   "severity": "warning",
-   "ref": "turf",
-   "path": "claims/claim-turf-author-setting",
-   "message": "subject turf is not defined in this pack"
   },
   {
    "code": "editorial-name",
@@ -726,6 +714,13 @@
    "ref": "pacific-ocean",
    "path": "entities/pacific-ocean",
    "message": "entity pacific-ocean is linked by no relation, event, dispersal, lineage, region or attribute"
+  },
+  {
+   "code": "orphan-entity",
+   "severity": "info",
+   "ref": "north-bay",
+   "path": "entities/north-bay",
+   "message": "entity north-bay is linked by no relation, event, dispersal, lineage, region or attribute"
   }
  ]
 }
