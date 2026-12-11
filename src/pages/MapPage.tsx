@@ -3,12 +3,15 @@
 // editorial placement; switching keeps the scale at the centre (matchZoom). Gang turf is an overlay of the author
 // setting, off by default, drawn from records that overlap (orbcraft.records/v1).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { createProjection, matchZoom, rewindForD3, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
-import type { ContentEntity, RegionInfo } from '@dajiaohuang/orbcraft/content'
+import type { GeoProjection } from 'd3-geo'
+import { matchZoom, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
+import type { ContentEntity, Region, RegionInfo } from '@dajiaohuang/orbcraft/content'
 import { graticule, graticuleLabels } from '@dajiaohuang/orbcraft/guides'
-import { createRegionPainter, featurePaths, pointInView, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
+import { layoutLabels, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
+import { createRegionPainter, featurePaths, pickFirst, pointInView, pointPicker, regionPicker, type Picker, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
 import { register as registerAzimuthalEquidistant } from '@dajiaohuang/orbcraft/projections/azimuthal-equidistant'
-import { mountMapView, prepareMapCanvas } from '@dajiaohuang/orbcraft/view'
+import { prepareMapCanvas } from '@dajiaohuang/orbcraft/view'
+import { mapCameras, mountCameraView } from '@dajiaohuang/orbcraft/view/interact'
 import { loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Lang } from '../i18n'
 import { Link } from '../link'
@@ -64,8 +67,8 @@ export default function MapPage() {
   const [selected, setSelected] = useState<Selection | null>(null)
   const [showTurf, setShowTurf] = useState(() => new URLSearchParams(location.search).has('turf'))
   const [error, setError] = useState<string | null>(null)
-  const state = useRef({ lang, projection, selected, showTurf, hovered: null as string | null, camera: null as Camera | null })
-  const view = useRef<ReturnType<typeof mountMapView> | null>(null)
+  const state = useRef({ lang, projection, selected, showTurf, hovered: null as string | null, camera: null as Camera | null, drawn: null as GeoProjection | null })
+  const view = useRef<ReturnType<typeof mountCameraView> | null>(null)
   state.current.lang = lang
   state.current.selected = selected
   state.current.showTurf = showTurf
@@ -80,8 +83,8 @@ export default function MapPage() {
     groups: createRegionPainter(atlas.topology, { layer: 1, detail: atlas.detail }),
   }, [atlas])
 
-  // The records are GeoJSON (exteriors counterclockwise); d3-geo's spherical paths want them clockwise.
-  const turfShapes = useMemo(() => (atlas?.turf ?? []).map(turf => ({ id: turf.id, geometry: rewindForD3(turf.geometry) })), [atlas])
+  // The records keep GeoJSON winding; featurePaths winds polygons for d3 on a sphere itself (Orbcraft 0.16).
+  const turfShapes = atlas?.turf ?? []
 
   const places = useMemo(() => (outline?.pack.entities ?? [])
     .filter(e => e.type in PLACE_RANK && e.places?.[0])
@@ -94,24 +97,23 @@ export default function MapPage() {
     const nameOf = (region: RegionInfo, l: Lang) => pick(region.name as { en: string; zh: string }, l)
     const extent: [[number, number], [number, number]] = [[PLANE_ON_GLOBE[0] - 0.3, PLANE_ON_GLOBE[1] - 0.2], [PLANE_ON_GLOBE[0] + 0.3, PLANE_ON_GLOBE[1] + 0.2]]
     const graticuleLines = graticule({ step: [0.05, 0.05], precision: 0.01, extent })
-    let screenPlaces: { id: string; x: number; y: number }[] = []
+    type ScreenPlace = { id: string; x: number; y: number }
+    let screenPlaces: ScreenPlace[] = []
     let drawn = false
-    const mounted = view.current = mountMapView(host.current, {
+    const rect = host.current.getBoundingClientRect()
+    const home = fitZoom(rect.width, rect.height)
+    const focus = new URLSearchParams(location.search).get('focus')
+    const at = focus ? outline.byId.get(focus)?.places?.[0]?.position : undefined
+    state.current.camera ??= at ? { longitude: at[0], latitude: at[1], zoom: home + 1.2 } : { longitude: PLANE_ON_GLOBE[0] + 0.01, latitude: PLANE_ON_GLOBE[1] - 0.005, zoom: home }
+    const mounted = view.current = mountCameraView(host.current, {
       input: canvas.current,
-      getState: () => {
-        const s = state.current
-        if (!s.camera) {
-          const rect = host.current!.getBoundingClientRect()
-          const zoom = fitZoom(rect.width, rect.height)
-          const focus = new URLSearchParams(location.search).get('focus')
-          const at = focus ? outline?.byId.get(focus)?.places?.[0]?.position : undefined
-          s.camera = at ? { longitude: at[0], latitude: at[1], zoom: zoom + 1.2 } : { longitude: PLANE_ON_GLOBE[0] + 0.01, latitude: PLANE_ON_GLOBE[1] - 0.005, zoom }
-        }
-        return { camera: s.camera, projection: s.projection, zoomLimits: { min: 8, max: 19 } }
-      },
+      model: mapCameras(state.current.projection),
+      camera: state.current.camera,
+      limits: { min: 8, max: 19 },
       onCameraChange: camera => { state.current.camera = camera },
       render(frame) {
         const s = state.current, p = frame.projection, { width, height } = frame.viewport
+        s.drawn = p
         if (!drawn) { drawn = true; performance.mark('map-drawn') }
         const ctx = prepareMapCanvas(canvas.current!, frame)
         const dark = matchMedia('(prefers-color-scheme: dark)').matches
@@ -161,17 +163,24 @@ export default function MapPage() {
           const at = p(label.position as [number, number])
           if (at) ctx.fillText(label.text, at[0] + 2, at[1] - 2)
         }
-        // Places, most important first; a label is left out where it would cover one placed before.
+        // Places, most important first; a label is left out where it would cover one placed before (./labels, one
+        // place east of the marker, no gap).
         const visible = pointInView(p)
-        const boxes: number[][] = []
-        screenPlaces = []
-        ctx.textBaseline = 'middle'
-        for (const place of places) {
-          if ((!detailed && place.rank > 0) || !visible(place.position)) continue
+        const font = (rank: number) => `${rank === 0 ? '600 ' : ''}11px system-ui, sans-serif`
+        const shown = places.flatMap(place => {
+          if ((!detailed && place.rank > 0) || !visible(place.position)) return []
           const at = p(place.position)
-          if (!at) continue
-          const [x, y] = at
-          screenPlaces.push({ id: place.entity.id, x, y })
+          return at ? [{ place, x: at[0], y: at[1], text: pick(place.entity.name as { en: string; zh: string }, s.lang) }] : []
+        })
+        const requests: LabelRequest[] = shown.map(({ place, x, y, text }) => {
+          ctx.font = font(place.rank)
+          const w = ctx.measureText(text).width
+          return { kind: 'point', priority: -place.rank, width: w + 2, height: 14, candidates: [x + 7 + w / 2, y, 0] }
+        })
+        const placed = new Set(layoutLabels(requests, { gap: 0 }).map(label => label.index))
+        screenPlaces = shown.map(({ place, x, y }) => ({ id: place.entity.id, x, y }))
+        ctx.textBaseline = 'middle'
+        shown.forEach(({ place, x, y, text }, i) => {
           const sel = s.selected?.id === place.entity.id
           ctx.beginPath()
           if (place.entity.type === 'building') ctx.rect(x - 3.5, y - 3.5, 7, 7)
@@ -181,36 +190,29 @@ export default function MapPage() {
           ctx.strokeStyle = dark ? '#000' : '#fff'
           ctx.lineWidth = 1
           ctx.stroke()
-          const text = pick(place.entity.name as { en: string; zh: string }, s.lang)
-          ctx.font = `${place.rank === 0 ? '600 ' : ''}11px system-ui, sans-serif`
-          const w = ctx.measureText(text).width, box = [x + 6, y - 7, x + 8 + w, y + 7]
-          if (boxes.some(b => b[0] < box[2] && box[0] < b[2] && b[1] < box[3] && box[1] < b[3])) continue
-          boxes.push(box)
+          if (!placed.has(i)) return
+          ctx.font = font(place.rank)
           ctx.lineWidth = 3
           ctx.strokeStyle = dark ? '#000000cc' : '#ffffffcc'
           ctx.strokeText(text, x + 7, y)
           ctx.fillStyle = dark ? '#f1ece4' : '#1f1a16'
           ctx.fillText(text, x + 7, y)
-        }
+        })
       },
-      onPick: ([x, y]) => {
-        const near = screenPlaces.find(place => Math.hypot(place.x - x, place.y - y) < 9)
-        if (near) { setSelected({ id: near.id, kind: 'place' }); return }
-        const projection = currentProjection()
-        const region = projection && painters.regions.pick(projection, [x, y])
-        setSelected(region ? { id: region.id, kind: 'region' } : null)
+      // Places first (within 9 px), then the sub-district under the pointer, both on the projection last drawn.
+      onPick: pixel => {
+        const projection = state.current.drawn
+        if (!projection) return
+        const pickers: Picker<ScreenPlace | Region>[] = [pointPicker(screenPlaces), regionPicker(painters.regions, projection)]
+        const hit = pickFirst(pickers, pixel, 9)
+        setSelected(hit ? { id: hit.item.id, kind: hit.kind === 'point' ? 'place' : 'region' } : null)
       },
       onHover: pixel => {
-        const projection = pixel && currentProjection()
-        const id = projection ? painters.regions.pick(projection, pixel!)?.id ?? null : null
+        const projection = state.current.drawn
+        const id = pixel && projection ? painters.regions.pick(projection, pixel)?.id ?? null : null
         if (id !== state.current.hovered) { state.current.hovered = id; mounted.invalidate() }
       },
     })
-    const currentProjection = () => {
-      const rect = host.current?.getBoundingClientRect()
-      const camera = state.current.camera
-      return rect && camera ? createProjection(state.current.projection, camera, { width: rect.width, height: rect.height }) : null
-    }
     return () => { mounted.dispose(); view.current = null; (painters as { regions: RegionPainter }).regions.clear() }
   }, [painters, places, atlas, outline, turfShapes])
 
@@ -227,9 +229,9 @@ export default function MapPage() {
     if (s.camera) {
       const zoom = matchZoom(s.projection, id, s.camera)
       s.camera = { ...s.camera, zoom }
-      view.current?.setCamera(s.camera)
     }
     s.projection = id
+    view.current?.controller.setModel(mapCameras(id), s.camera ?? undefined)
     setProjection(id)
     view.current?.invalidate()
   }
