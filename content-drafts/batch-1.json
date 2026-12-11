@@ -1,0 +1,182 @@
+{
+  "watson": {
+    "summary": {
+      "en": "Watson is a crowded northern district on the bay that once thrived as a corporate hub and later became one of Night City's most densely packed immigrant neighbourhoods.",
+      "zh": "沃森是夜之城北部临湾的拥挤街区，曾是繁忙的企业中心，后来逐渐演变为人口稠密、移民聚居的地区。"
+    },
+    "body": {
+      "en": "Watson lies in the north of Night City, along the bay. In earlier years it was a busy corporate hub, with offices and industry drawing money and workers to its streets. The Unification War and the withdrawal of several corporations left the district in decline, and the neighbourhoods that remained grew dense, crowded and largely immigrant in character.\n\nToday Watson is divided into several sub-districts, each with its own mood. Little China is a maze of markets and megabuildings, Kabuki is known for its night market and cheap vice trade, Northside is an industrial shore of factories and warehouses, and the Arasaka Waterfront is a run-down port area of docks and warehouses on the bay.\n\nGangs hold a strong presence across Watson, and the district is where the story of the video game Cyberpunk 2077 begins. The loss of corporate wealth, the dense housing and the hard street life together make it a useful starting point for understanding the rest of the city.",
+      "zh": "沃森位于夜之城北部，临湾而建。早年它是繁忙的企业中心，办公楼与工业吸引了大量资金和劳动力。统一战争之后，几家公司相继撤离，这里逐渐衰落，留下的社区变得拥挤密集，以移民为主。\n\n如今沃森分为几个分区，各有风貌。小中国是市场与巨构大楼交错的迷宫；歌舞伎町以夜市和廉价的声色交易闻名；北区是工厂与仓库林立的工业海岸；荒坂港则是湾边的码头与仓库区，多已破败。\n\n帮派在沃森随处可见，这里也是电子游戏《赛博朋克2077》故事的开端。企业财富的流失、密集的住宅与严酷的街头生活交织在一起，使它成为理解整座城市的一个好起点。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "westbrook": {
+    "summary": {
+      "en": "Westbrook is a wealthy district east of City Center, known for the nightlife of Japantown, the corporate towers of Charter Hill and the hillside estates of North Oak.",
+      "zh": "威斯布鲁克是市中心以东的富裕街区，以日本町的夜生活、宪章山的企业住宅楼和北橡区的山坡豪宅著称。"
+    },
+    "body": {
+      "en": "Westbrook lies east and north-east of City Center and is a wealthy district. Its streets mix polished corporate life with a clear presence of money, and it is made up of several distinct quarters rather than one uniform neighbourhood.\n\nJapantown is the entertainment quarter, with neon-lit streets, restaurants with Japanese influences, clubs and a red-light street. The Tyger Claws gang holds much of its nightlife. Charter Hill is a district of corporate residential towers and offices, while North Oak climbs the hillside as a quarter of mansions behind security for the city's wealthiest families.\n\nNorth Oak is also home to the Arasaka family estate and a memorial columbarium, which give it an air of privilege and remembrance. Taken together, Westbrook shows how the city's money is spread across towers, nightlife and private hillside grounds.",
+      "zh": "威斯布鲁克位于市中心的东侧与东北方向，是一片富裕的街区。这里的街道既有企业城市的精致，也有明显的财富气息，并由几个各具特色的区域组成。\n\n日本町是娱乐区，霓虹街道、带有日式风情的餐厅、夜总会，以及一条红灯区街道都集中于此，虎爪帮在这里的势力很大。宪章山则是企业住宅塔楼与办公楼的集中地。北橡区沿山坡而上，是一片被安保围起来的豪宅区，供城中的富裕家庭居住。\n\n北橡区也是荒坂家族庄园所在之处，并设有一座纪念性的骨灰堂，使这里带着特权与追思并存的气氛。威斯布鲁克的样貌说明，这座城市的财富分散在塔楼、夜生活与山坡私宅之中。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "city-center": {
+    "summary": {
+      "en": "City Center is the corporate core of Night City, where Corpo Plaza's towers stand beside the commercial blocks of Downtown, rebuilt after a nuclear blast in 2023.",
+      "zh": "市中心是夜之城的企业核心，公司广场林立着企业塔楼，周边的闹市区则是商业街区，2023年的核爆摧毁旧荒坂塔后，这里得以重建。"
+    },
+    "body": {
+      "en": "City Center is the corporate heart of Night City. Its towers and offices house the headquarters of the city's major corporations, and the power of those companies shows in the architecture and the security. The district is split between Corpo Plaza, the square of corporate towers, and Downtown, the commercial blocks around it.\n\nIts recent history is marked by violence. In 2023, during the Fourth Corporate War, a small nuclear device destroyed the old Arasaka Tower, and the area was rebuilt around a new tower. The blast left lasting scars, and the surrounding ground became an irradiated zone that is avoided by most people.\n\nToday the square is heavily policed and secured by corporate guards, and it serves as the city's symbolic centre of power. Office workers, shoppers and security teams share its streets, which makes City Center one of the most closely watched places in the city.",
+      "zh": "市中心是夜之城的企业心脏。这里的塔楼与办公楼是城中主要企业的总部所在，权势从建筑与安保中都能看出。区域分为公司广场与其周边的闹市区，前者是企业塔楼的集中之地，后者则是办公、购物与餐饮的商业街区。\n\n这里的近代历史充满暴力。2023年，在第四次公司战争期间，一枚小型核装置摧毁了旧荒坂塔，此后这片区域围绕新塔重建。爆炸留下了持久的伤痕，周边土地成为人们尽量避开的受辐射区域。\n\n如今公司广场戒备森严，由企业安保看守，是城市权力的象征之地。上班族、购物者与安保人员共享这些街道，使市中心成为城中最受关注的地方之一。"
+    },
+    "sources": ["cp2077", "cp-red"],
+    "uncertain": ["Hot Zone label and 2045 date for the irradiated area"]
+  },
+  "heywood": {
+    "summary": {
+      "en": "Heywood is a large residential district south of City Center, home to many Latino families and the Valentinos gang, with civic buildings in The Glen.",
+      "zh": "海伍德是市中心以南的大型住宅区，居住着许多拉丁裔家庭，瓦伦蒂诺帮在此活动，峡谷区则设有市政建筑。"
+    },
+    "body": {
+      "en": "Heywood lies south of City Center and is a large residential district. It is home to many Latino families, and its streets are closely tied to the Valentinos gang, whose identity rests on family, faith and loyalty.\n\nHeywood has three sub-districts with different characters. Wellsprings is a coastal area on the west with more prosperous offices and shops. The Glen is the civic centre, with City Hall and government buildings alongside dense housing. Vista del Rey, in the east, is poorer and run down, and it is a contested area where the Valentinos and 6th Street clash.\n\nThe contrast between these parts makes Heywood a clear example of how money, politics and street loyalty meet in Night City. Its community ties are strong, and its neighbourhoods show both civic life and hardship.",
+      "zh": "海伍德位于市中心以南，是一片大型住宅区，居住着许多拉丁裔家庭，瓦伦蒂诺帮在此有着深厚根基。这个帮派重视家庭、信仰与忠诚，这些价值观也塑造了街区的日常生活。\n\n海伍德分为三个风貌各异的分区。韦尔斯普林斯位于西部海岸，更为富足，有办公楼与商店；峡谷区是市政中心，有市政厅与政府建筑，旁边也是密集的住宅；东部的维斯塔德雷则更为贫穷破败，瓦伦蒂诺帮与六街帮在附近交锋。\n\n这些不同区域的对比，让海伍德成为观察财富、政治与街头忠诚如何在夜之城交汇的好例子。社区纽带紧密，街区既有市民生活，也有艰辛的一面。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "santo-domingo": {
+    "summary": {
+      "en": "Santo Domingo is an industrial district in the south-east of Night City, with factories, power plants and worker housing, where the 6th Street gang holds sway.",
+      "zh": "圣多明戈位于夜之城东南部，是城市的工业区，工厂、电厂与工人住宅林立，六街帮在此势力很强。"
+    },
+    "body": {
+      "en": "Santo Domingo lies in the south-east of Night City and is the city's industrial district. Factories, power plants and warehouses stand alongside housing for the workers who keep them running, often in large megabuildings where families live for generations.\n\nThe district has two main sub-districts. Arroyo is the industrial heart, with factories, scrapyards and power infrastructure. Rancho Coronado is a suburb of cheap tract housing and strip malls. 6th Street is the most visible force here; the gang began as a neighbourhood watch after the Fourth Corporate War and is now known as a gun-loving, patriotic group.\n\nLife in Santo Domingo is shaped by work and by the gangs that organise its streets. The contrast between heavy industry and plain family housing makes it a clear picture of the working side of the city.",
+      "zh": "圣多明戈位于夜之城东南部，是城市的工业区。工厂、电厂与仓库沿街排开，为维持它们运转的工人则住在大型综合楼或廉价住宅里，许多家庭在此世代生活。\n\n这里主要有两个分区。阿罗约是工业核心，有工厂、仓库、废品场与电力设施；科罗纳多牧场是郊区，以廉价的成片住宅和街边商场为主。六街帮是这一带最显眼的势力，该帮派在第四次公司战争后以街区守望队的形式起家，如今已是好枪、爱国的帮派。\n\n圣多明戈的生活由工作与控制街道的帮派共同塑造。重工业与朴素的家庭住宅并存，使它成为观察城市劳动阶层的清晰样本。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "pacifica": {
+    "summary": {
+      "en": "Pacifica is a south-western coastal district, planned as a luxury resort area and left unfinished, now a place of gangs, including Dogtown, a walled enclave.",
+      "zh": "太平洲是夜之城西南部的沿海街区，原本规划为豪华度假区，因投资撤离而烂尾，如今由帮派统治，其中狗镇是一座有围墙的飞地。"
+    },
+    "body": {
+      "en": "Pacifica lies on the south-western coast of Night City, facing the Pacific Ocean. It was planned as a luxury resort district, but construction stalled when its backers pulled out, and the unfinished buildings were left to gangs and poverty.\n\nThat unfinished history shows in each sub-district. Coastview is an unfinished resort strip with abandoned hotels, a beach and a pier, where the Voodoo Boys and the Animals are active. West Wind Estate is a rougher area of housing blocks and abandoned construction. Dogtown is a walled part of Pacifica run by Colonel Kurt Hansen and his Barghest militia, with black-market trade and a ruined stadium. It is also the setting of the Phantom Liberty expansion (2023).\n\nPacifica moves from a dream of luxury to a neglected coast, and it is one of the clearest pictures in the city of what happens when investment disappears.",
+      "zh": "太平洲位于夜之城西南海岸，面朝太平洋。这里原本规划为豪华度假区，投资方撤离后工程停滞，废弃的建筑最终落入帮派与贫困之中。\n\n这段未完成的历史在各分区中都能看到。海景是一条未完工的度假带，有废弃的酒店、海滩与码头，巫毒帮与动物帮在此活动；西风庄园则是粗陋的住宅楼与半途而废的工地。狗镇是太平洲内一处有围墙的飞地，由库尔特·汉森上校及其巴盖斯特民兵控制，有黑市交易和一座残破的体育场。该地也是2023年扩展资料片的故事背景。\n\n太平洲从豪华的梦想走向被遗弃的海岸，是城市中投资消失之后最清晰的样貌之一。"
+    },
+    "sources": ["cp2077", "cp2077-pl"],
+    "uncertain": ["Pacifica backers pulling out during the Unification War era", "Dogtown ruined stadium detail"]
+  },
+  "badlands": {
+    "summary": {
+      "en": "The Badlands is the arid desert beyond Night City's limits, shaped by war, drought and corporate farming, and home to nomad clans, raiders and abandoned towns.",
+      "zh": "恶土是夜之城界限之外的干旱荒漠，受战争、干旱与企业农业的摧残，住着游牧民与劫掠者，也散布着废弃的城镇。"
+    },
+    "body": {
+      "en": "The Badlands lie outside the city limits, an arid desert scarred by war, long drought and corporate agriculture. Its open ground is home to nomad clans, the scattered camps of raiders and many abandoned towns.\n\nThe region has several areas. In the north lies the reservoir and dam of Laguna Bend, while Rocky Ridge has hills, a roadside motel and roads leading out. Further east are the red rock hills of Red Peaks, and in the south-east the open plains of Jackson Plains. Solar and biotech farms stand among the open ground, and oil fields mark the routes that run through it.\n\nThe Aldecaldos nomad family and the Wraiths raiders are the best-known groups here, and the tabletop books also place nomads at the centre of Badlands life. The region shows how war and agriculture have left a land where survival depends on mobility and family ties.",
+      "zh": "恶土位于城市界限之外，是一片干燥的荒漠，被战争、长期干旱与企业化农业所伤。这片开阔的土地上住着游牧民，也散布着劫掠者的营地与许多废弃的小镇。\n\n这里分为若干地带。北部有拉古纳湾的水库与大坝；岩脊有丘陵、路边的汽车旅馆与通往外界的公路；更东边是红峰，多为红色岩石丘陵；东南则是杰克逊平原，地势开阔。太阳能与生物技术农场散布其间，油田则标记出穿越此地的路线。\n\n阿德卡多家族与幽灵帮分别是此地最为人所知的游牧民与劫掠者群体，在桌面角色扮演的设定中，游牧民也是恶土生活的核心。恶土说明，战争与农业留下了一片要靠迁徙与家族纽带才能生存的土地。"
+    },
+    "sources": ["cp2077", "cp2020"],
+    "uncertain": ["Laguna Bend reservoir and dam", "oil fields in the Badlands", "approximate positions of the Badlands sub-districts"]
+  },
+  "northside": {
+    "summary": {
+      "en": "Northside is the industrial north shore of Watson, a district of factories and warehouses under Maelstrom control, where the All Foods plant stands.",
+      "zh": "北区是沃森北岸的工业区，有工厂与仓库，也是漩涡帮的地盘，全食工厂便位于此处。"
+    },
+    "body": {
+      "en": "Northside is the industrial shore on the north side of Watson, where factories and warehouses line the water. Work and the city's older industry define its streets, and much of the district is under the control of the Maelstrom gang.\n\nMaelstrom is known for extreme cyberware use, and its members are easy to recognise by their heavy metal modifications. The abandoned All Foods plant, a former food-processing site taken over by the gang, is one of the early locations in the story of Cyberpunk 2077. The Totentanz club, also in Maelstrom hands, adds to the area's nightlife.\n\nNorthside shows the industrial side of Watson, where labour, gangs and the fading of the old corporate economy sit close together.",
+      "zh": "北区是沃森北侧的工业海岸，工厂与仓库沿湾而立，街区的景象与劳作紧密相连。这里大部分地区由漩涡帮控制，该帮派以极端的义体改造著称，成员身上金属部件繁多，很容易辨认。\n\n全食工厂是一座废弃的食品加工厂，后被漩涡帮占据，它在《赛博朋克2077》的故事中是较早出现的场景之一。死亡之舞俱乐部同样属于漩涡帮的地盘，为北区的夜生活增添了一处去处。\n\n北区体现了沃森的工业一面，劳作、帮派与旧式企业经济的衰落挨在一起。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "arasaka-waterfront": {
+    "summary": {
+      "en": "Arasaka Waterfront is the docks and warehouse district along Watson's bay, an Arasaka port and logistics area that has become largely run down.",
+      "zh": "荒坂港是沃森湾边的码头与仓库区，曾是荒坂的港口与物流据点，如今大多已经破败。"
+    },
+    "body": {
+      "en": "The Arasaka Waterfront forms part of Watson's shoreline on the bay. Its docks and warehouses once served a busy port and logistics network run by Arasaka, the Japanese megacorporation that also held much of the city's wealth.\n\nMuch of the area has since declined, and many of its warehouses are run down or empty. The waterfront sits beside Northside and is one of the places where the bay meets the working areas of the city.\n\nThe name ties the district to Arasaka's long presence in Night City, and its quiet docks show how the corporation's reach has changed over time.",
+      "zh": "荒坂港是沃森湾边海岸线的一部分。这里的码头与仓库曾服务于荒坂的港口与物流网络，荒坂是一家日本巨型企业，也是夜之城财富的重要掌控者。\n\n如今大部分地方已经衰败，许多仓库破旧或空置。荒坂港与北区相邻，是海湾与城市劳作区相接的地方之一。\n\n荒坂港的名字把这片地方与荒坂在夜之城长久的存在联系起来，而它安静的码头也显示出这家企业影响力随时间的变化。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "little-china": {
+    "summary": {
+      "en": "Little China is a dense neighbourhood of Watson with markets, apartments and megabuildings, home to Megabuilding H10, a ripperdoc clinic and Tom's Diner.",
+      "zh": "小中国是沃森的密集街区，有市场、公寓与巨构大楼，H10巨构大楼、义体医生诊所与汤姆餐厅都在此处。"
+    },
+    "body": {
+      "en": "Little China is a dense neighbourhood in Watson, built around markets, apartments and towering megabuildings. Its streets are crowded from day into night, and many of its residents are immigrants who have made the district their home.\n\nMegabuilding H10 is the best-known building here. The large arcology block contains shops, a clinic and a police post, and it is the home of V, the protagonist of Cyberpunk 2077. Around it the neighbourhood holds the Afterlife bar, the ripperdoc clinic of Viktor, the shop of Misty and Tom's Diner.\n\nThe mix of shops, clinics and bars makes Little China one of the most lived-in parts of Watson, where everyday life and street-level trade meet in a few crowded blocks.",
+      "zh": "小中国是沃森的一片密集街区，以市场、公寓与高耸的巨构大楼为主。街道从白天到夜晚都十分拥挤，许多居民是移民，把这里当作自己的家。\n\n其中最著名的是H10巨构大楼，这座大型综合体内有商店、诊所与警察岗亭，也是《赛博朋克2077》主角V的居所。在它周围，有来生酒吧、维克多的义体医生诊所、米斯蒂的店铺，以及汤姆餐厅。\n\n小中国把商店、诊所与酒吧集中在几个拥挤的街区里，是沃森最有生活气息的地方之一，日常生活与街头交易在这里交汇。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "kabuki": {
+    "summary": {
+      "en": "Kabuki is a crowded Watson neighbourhood known for its large night market, cheap braindance and vice trade, and Lizzie's bar run by the Mox gang.",
+      "zh": "歌舞伎町是沃森的拥挤街区，以大型夜市、廉价超梦与声色交易著称，莫克斯帮经营的丽兹酒吧也位于此处。"
+    },
+    "body": {
+      "en": "Kabuki is a crowded neighbourhood in Watson, with narrow streets and a dense mix of people, stalls and bars. It is one of the busiest parts of the district after dark, when its night market fills with traders and shoppers.\n\nThe area's trade is mixed. Cheap braindance parlours and the vice trade draw a steady crowd, and the Tyger Claws gang has a presence here too. Lizzie's Bar, run by and protected by the Mox gang, is a safe place for sex workers and one of Kabuki's best-known venues.\n\nKabuki shows the commercial and social edges of Watson, where a night market, a bar and a dangerous trade sit close together and gangs and small traders share the same streets.",
+      "zh": "歌舞伎町是沃森一片拥挤的街区，街道狭窄，人流、摊位与酒吧密集相连。入夜后，这里的夜市挤满了商贩与顾客，是全区最热闹的地方之一。\n\n这里的交易五花八门。廉价的超梦店与声色交易吸引着稳定的人流，虎爪帮的势力也延伸至此。丽兹酒吧由莫克斯帮经营并护卫，是性工作者的安全之所，也是歌舞伎町最为人所知的场所之一。\n\n歌舞伎町显示了沃森的商业与社会边缘：夜市、酒吧与危险的交易紧挨着，帮派与小商贩共享同一片街道。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "japantown": {
+    "summary": {
+      "en": "Japantown is Westbrook's entertainment quarter, with neon streets, Japanese-influenced restaurants, clubs and the Clouds venue, much of it held by the Tyger Claws.",
+      "zh": "日本町是威斯布鲁克的娱乐区，有霓虹街道、带日式风情的餐厅与夜总会，还有云顶等场所，大部分由虎爪帮控制。"
+    },
+    "body": {
+      "en": "Japantown is the entertainment quarter of Westbrook, known for its neon-lit streets, restaurants with Japanese influence and clubs that stay busy late into the night. Its atmosphere is lively and glamorous, and its streets have a distinct look within Night City.\n\nThe Tyger Claws gang runs much of the quarter, and its influence reaches into the nightlife, the sex trade and the protection of local businesses. Jig-Jig Street is a red-light street here. The upscale venue Clouds is a dollhouse where companions are trained to please their clients, and it too is controlled by the Tyger Claws.\n\nJapantown shows the glitter of Westbrook's nightlife and the gang and trade that keep it running. Here the city's pleasures are sold openly, and the risks come with them.",
+      "zh": "日本町是威斯布鲁克的娱乐区，以霓虹闪烁的街道、带有日式风格的餐厅与俱乐部闻名。这里夜晚热闹而华丽，街区的样貌在夜之城中独树一帜。\n\n虎爪帮控制着这里的大部分地区，其势力延伸到夜生活、性交易与对店铺的保护之中。唧唧街是一条红灯区街道。高档场所云顶则是一家玩偶屋式的娱乐场所，其中的陪伴者接受训练，以取悦客人，同样由虎爪帮掌控。\n\n日本町展现了威斯布鲁克夜生活的光鲜一面，以及支撑它运转的帮派与交易。这里的乐趣被公开出售，风险也随之而来。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "charter-hill": {
+    "summary": {
+      "en": "Charter Hill is a Westbrook area of corporate residential towers and offices, lying between the nightlife of Japantown and the estates of North Oak.",
+      "zh": "宪章山是威斯布鲁克的一片区域，以企业住宅塔楼与办公楼为主，位于日本町与北橡区之间。"
+    },
+    "body": {
+      "en": "Charter Hill is an area of Westbrook made up of corporate residential towers and offices. It lies between the nightlife of Japantown and the hillside estates of North Oak, and its buildings serve the company staff who live and work in the district.\n\nThe area feels more corporate and orderly than the streets of Japantown below. Its towers and offices give it a corporate character, and its residents keep to the rhythms of office life rather than the streets around them.\n\nCharter Hill is best understood as a link between the entertainment quarter and the wealthy hillside. It shows how corporate life and private privilege sit side by side in Westbrook.",
+      "zh": "宪章山是威斯布鲁克的一片区域，由企业住宅塔楼与办公楼组成。它位于日本町的夜生活与北橡区的山坡豪宅之间，建筑主要为在此工作与居住的企业员工服务。\n\n这里的氛围比下方的日本町更偏企业化，也更有秩序。塔楼与办公楼带着公司的气息，居民的生活节奏更多由办公室决定，而不是街头。\n\n宪章山可以看作娱乐区与富人山坡之间的连接，说明威斯布鲁克的企业生活与私人特权是如何并存的。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["general character of Charter Hill residents"]
+  },
+  "north-oak": {
+    "summary": {
+      "en": "North Oak is a hillside quarter of mansions behind security for the city's wealthy elite, with the Arasaka estate, celebrity villas and a memorial columbarium.",
+      "zh": "北橡区是威斯布鲁克的山坡街区，有受安保看守的豪宅，是城中富裕精英的居所，荒坂庄园、名人别墅与骨灰堂都在此。"
+    },
+    "body": {
+      "en": "North Oak climbs the hills of Westbrook, a quarter of mansions built for the city's rich elite. Its streets are guarded, and access to the larger houses is controlled by private security, so the area feels separate from the busy districts below.\n\nThe quarter holds the Arasaka family estate, a heavily guarded residence that is tied to the funeral rites of Saburo Arasaka in the video game. The area also contains celebrity villas and the North Oak Columbarium, a memorial building with urn halls where the dead are remembered.\n\nNorth Oak shows the private side of Night City's power, where the wealthy keep their homes and their dead in quiet, secured spaces.",
+      "zh": "北橡区沿山坡而上，是威斯布鲁克的豪宅区，为城中的富裕精英而建。街道有安保把守，大宅的出入也受私人保安控制，这里与下方繁忙的街区显得十分隔绝。\n\n这里有荒坂家族的庄园，戒备森严。在《赛博朋克2077》中，它也与荒坂三郎的葬礼仪式相关。这一带还有名人别墅，以及北橡骨灰堂这座纪念建筑，内有存放骨灰的厅堂，供人追思逝者。\n\n北橡区体现了夜之城权力的私密一面，富人把住所与逝者安置在安静而受看守的空间里。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["location of Saburo Arasaka's funeral rites in the video game"]
+  },
+  "corpo-plaza": {
+    "summary": {
+      "en": "Corpo Plaza is the square of corporate towers at the heart of City Center, home to the rebuilt Arasaka Tower, Militech's offices and the Konpeki Plaza hotel.",
+      "zh": "公司广场是市中心核心的企业塔楼广场，广场上有重建后的荒坂塔、军用科技的办公室与紺碧广场酒店。"
+    },
+    "body": {
+      "en": "Corpo Plaza is the square of corporate towers at the heart of City Center. Its buildings belong to major companies, and the square is heavily policed and secured by corporate guards, making it one of the most controlled places in Night City.\n\nThe square holds the rebuilt Arasaka Tower, which stands near the site of the old tower destroyed by a nuclear blast during the Fourth Corporate War. Militech's offices are here too, reflecting the rivalry between the two corporations. The Konpeki Plaza hotel is a luxury tower linked to Arasaka, and it is the setting of major events in the video game.\n\nCorpo Plaza is the symbolic centre of the city's corporate power. Its towers are a reminder that the city was rebuilt by the corporations, and that their rivalry continues in glass and steel.",
+      "zh": "公司广场是市中心核心的企业塔楼广场，建筑归主要企业所有，广场戒备森严，由企业安保看守，是夜之城管控最严的地方之一。\n\n广场上矗立着重建后的荒坂塔。旧塔曾在第四次公司战争期间被核爆摧毁，新塔便立在原址附近。军用科技的办公楼也位于此处，映照出两家企业之间的竞争。紺碧广场是一座与荒坂有关联的豪华酒店塔楼，也是《赛博朋克2077》中多个重要事件的发生地。\n\n公司广场是城市企业权力的象征。这些塔楼提醒人们，这座城市是由企业重建的，而它们之间的竞争仍在玻璃与钢铁之中延续。"
+    },
+    "sources": ["cp2077", "cp-red"],
+    "uncertain": []
+  }
+}

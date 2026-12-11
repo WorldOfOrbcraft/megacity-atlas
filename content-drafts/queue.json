@@ -1,0 +1,514 @@
+[
+ [
+  {
+   "id": "watson",
+   "en": "Watson",
+   "zh": "沃森",
+   "type": "district",
+   "notes": "Northern district on the bay. Once a booming corporate hub; after the Unification War and a corporate pull-out it declined and became a densely packed, largely immigrant district with heavy gang presence. Sub-districts: Little China, Kabuki, Northside, Arasaka Waterfront. The video game’s story begins here (sources cp2077)."
+  },
+  {
+   "id": "westbrook",
+   "en": "Westbrook",
+   "zh": "威斯布鲁克",
+   "type": "district",
+   "notes": "Wealthy district east and north-east of City Center. Sub-districts: Japantown (nightlife, Tyger Claws), Charter Hill (corporate residential towers), North Oak (hillside mansions of the very rich, the Arasaka estate). (cp2077)"
+  },
+  {
+   "id": "city-center",
+   "en": "City Center",
+   "zh": "市中心",
+   "type": "district",
+   "notes": "The corporate heart: Corpo Plaza with the corporate towers (Arasaka, Militech and others) and Downtown. Rebuilt after the 2023 nuclear blast that destroyed the old Arasaka Tower. (cp2077; cp-red for the blast and the irradiated \"Hot Zone\" of 2045)"
+  },
+  {
+   "id": "heywood",
+   "en": "Heywood",
+   "zh": "海伍德",
+   "type": "district",
+   "notes": "Large residential district south of City Center, home to many Latino families; Valentinos territory. Sub-districts: Wellsprings (coastal, wealthier), The Glen (government buildings, City Hall), Vista del Rey (poorer, gang-heavy). (cp2077)"
+  },
+  {
+   "id": "santo-domingo",
+   "en": "Santo Domingo",
+   "zh": "圣多明戈",
+   "type": "district",
+   "notes": "Industrial district in the south-east: factories, power plants, worker housing in megabuildings. 6th Street gang. Sub-districts: Arroyo (industrial), Rancho Coronado (suburban housing). (cp2077)"
+  },
+  {
+   "id": "pacifica",
+   "en": "Pacifica",
+   "zh": "太平洲",
+   "type": "district",
+   "notes": "South-western coastal district built as a luxury resort district whose investment collapsed when backers pulled out during the Unification War era; left unfinished and abandoned to gangs (Voodoo Boys, Animals). Dogtown is a walled-off part of it run by Kurt Hansen’s Barghest (cp2077, cp2077-pl). Sub-districts: Coastview, West Wind Estate, Dogtown."
+  },
+  {
+   "id": "badlands",
+   "en": "The Badlands",
+   "zh": "恶土",
+   "type": "district",
+   "notes": "The arid desert outside the city limits, wrecked by war, drought and corporate agriculture: nomad clans (Aldecaldos), raiders (Wraiths), solar and biotech farms, abandoned towns, motels and oil fields. (cp2077; nomads also central in the tabletop books)"
+  },
+  {
+   "id": "northside",
+   "en": "Northside",
+   "zh": "北区",
+   "type": "subdistrict",
+   "district": "watson",
+   "notes": "Industrial north shore of Watson, factories and warehouses; Maelstrom territory (the All Foods plant, Totentanz club). (cp2077)"
+  },
+  {
+   "id": "arasaka-waterfront",
+   "en": "Arasaka Waterfront",
+   "zh": "荒坂港",
+   "type": "subdistrict",
+   "district": "watson",
+   "notes": "Watson’s docks and warehouses on the bay, an Arasaka port and logistics area, once busy, much of it run down. (cp2077)"
+  },
+  {
+   "id": "little-china",
+   "en": "Little China",
+   "zh": "小中国",
+   "type": "subdistrict",
+   "district": "watson",
+   "notes": "Dense Watson neighbourhood of markets, apartments and megabuildings; Megabuilding H10 (where the game’s protagonist V lives), the Afterlife bar, Viktor’s ripperdoc clinic and Misty’s shop, Tom’s Diner. (cp2077)"
+  },
+  {
+   "id": "kabuki",
+   "en": "Kabuki",
+   "zh": "歌舞伎町",
+   "type": "subdistrict",
+   "district": "watson",
+   "notes": "Crowded Watson neighbourhood with a large night market and the Mox’s bar Lizzie’s; cheap braindance and vice trade, Tyger Claws present too. (cp2077)"
+  },
+  {
+   "id": "japantown",
+   "en": "Japantown",
+   "zh": "日本町",
+   "type": "subdistrict",
+   "district": "westbrook",
+   "notes": "Westbrook entertainment quarter of neon streets, Japanese-influenced restaurants, clubs and the dollhouse Clouds; Jig-Jig Street (red-light street). Tyger Claws run much of it. (cp2077)"
+  },
+  {
+   "id": "charter-hill",
+   "en": "Charter Hill",
+   "zh": "宪章山",
+   "type": "subdistrict",
+   "district": "westbrook",
+   "notes": "Westbrook area of corporate residential towers and offices between Japantown and North Oak. Keep brief and general. (cp2077)"
+  },
+  {
+   "id": "north-oak",
+   "en": "North Oak",
+   "zh": "北橡区",
+   "type": "subdistrict",
+   "district": "westbrook",
+   "notes": "Hillside quarter of mansions behind security for the city’s rich elite; the Arasaka estate, celebrity villas, and a columbarium (memorial). (cp2077)"
+  },
+  {
+   "id": "corpo-plaza",
+   "en": "Corpo Plaza",
+   "zh": "公司广场",
+   "type": "subdistrict",
+   "district": "city-center",
+   "notes": "The square of corporate towers at the heart of City Center: the rebuilt Arasaka Tower, Militech’s offices, the Konpeki Plaza hotel. Heavily policed and corporate-secured. The atlas puts its map origin here (editorial). (cp2077)"
+  }
+ ],
+ [
+  {
+   "id": "downtown",
+   "en": "Downtown",
+   "zh": "闹市区",
+   "type": "subdistrict",
+   "district": "city-center",
+   "notes": "The commercial blocks of City Center around Corpo Plaza: offices, shops, restaurants. Keep general. (cp2077)"
+  },
+  {
+   "id": "wellsprings",
+   "en": "Wellsprings",
+   "zh": "韦尔斯普林斯",
+   "type": "subdistrict",
+   "district": "heywood",
+   "notes": "Western, coastal part of Heywood, more prosperous, with offices and shops; Valentinos in the poorer blocks. (cp2077)"
+  },
+  {
+   "id": "the-glen",
+   "en": "The Glen",
+   "zh": "峡谷",
+   "type": "subdistrict",
+   "district": "heywood",
+   "notes": "Heywood’s civic centre with City Hall and government buildings, alongside dense housing; Valentinos territory. (cp2077)"
+  },
+  {
+   "id": "vista-del-rey",
+   "en": "Vista del Rey",
+   "zh": "维斯塔德雷",
+   "type": "subdistrict",
+   "district": "heywood",
+   "notes": "Eastern Heywood, poor and run down, Valentinos and 6th Street clash nearby. (cp2077)"
+  },
+  {
+   "id": "arroyo",
+   "en": "Arroyo",
+   "zh": "阿罗约",
+   "type": "subdistrict",
+   "district": "santo-domingo",
+   "notes": "Santo Domingo’s industrial heart: factories, warehouses, scrapyards, power infrastructure; 6th Street. (cp2077)"
+  },
+  {
+   "id": "rancho-coronado",
+   "en": "Rancho Coronado",
+   "zh": "科罗纳多牧场",
+   "type": "subdistrict",
+   "district": "santo-domingo",
+   "notes": "Santo Domingo suburb of cheap tract housing and strip malls for workers; 6th Street. (cp2077)"
+  },
+  {
+   "id": "dogtown",
+   "en": "Dogtown",
+   "zh": "狗镇",
+   "type": "subdistrict",
+   "district": "pacifica",
+   "notes": "Walled enclave inside Pacifica, controlled by Colonel Kurt Hansen and his Barghest militia; black market trade; a ruined stadium and the Black Sapphire club in the Golden Pacific tower. Setting of Phantom Liberty (2023 expansion). (cp2077-pl)"
+  },
+  {
+   "id": "coastview",
+   "en": "Coastview",
+   "zh": "海景",
+   "type": "subdistrict",
+   "district": "pacifica",
+   "notes": "Coastal Pacifica sub-district: an unfinished resort strip, abandoned hotels, beach, pier, malls; Voodoo Boys and Animals. (cp2077)"
+  },
+  {
+   "id": "west-wind-estate",
+   "en": "West Wind Estate",
+   "zh": "西风庄园",
+   "type": "subdistrict",
+   "district": "pacifica",
+   "notes": "Southern Pacifica: rough housing blocks and abandoned construction; Animals and Voodoo Boys; poverty. (cp2077)"
+  },
+  {
+   "id": "laguna-bend",
+   "en": "Laguna Bend",
+   "zh": "拉古纳湾",
+   "type": "subdistrict",
+   "district": "badlands",
+   "notes": "Part of the Badlands north of the city, around a reservoir/lake and dam. Position approximate in this atlas. Keep general. (cp2077)"
+  },
+  {
+   "id": "rocky-ridge",
+   "en": "Rocky Ridge",
+   "zh": "岩脊",
+   "type": "subdistrict",
+   "district": "badlands",
+   "notes": "Part of the Badlands east of the city: hills, the Sunset Motel, roads leading out. Position approximate. Keep general. (cp2077)"
+  },
+  {
+   "id": "red-peaks",
+   "en": "Red Peaks",
+   "zh": "红峰",
+   "type": "subdistrict",
+   "district": "badlands",
+   "notes": "Part of the Badlands further east: red rock hills and desert. Position approximate. Keep very general. (cp2077)"
+  },
+  {
+   "id": "jackson-plains",
+   "en": "Jackson Plains",
+   "zh": "杰克逊平原",
+   "type": "subdistrict",
+   "district": "badlands",
+   "notes": "Part of the Badlands south-east: open desert plains. Position approximate. Keep very general. (cp2077)"
+  },
+  {
+   "id": "biotechnica-flats",
+   "en": "Biotechnica Flats",
+   "zh": "生物技术平原",
+   "type": "subdistrict",
+   "district": "badlands",
+   "notes": "Part of the Badlands south of the city, with Biotechnica’s large agricultural/biotech fields. Position approximate. (cp2077)"
+  },
+  {
+   "id": "pacific-ocean",
+   "en": "Pacific Ocean",
+   "zh": "太平洋",
+   "type": "water",
+   "district": "waters",
+   "notes": "The ocean west of the city; Pacifica and Heywood face it. Keep brief, mention coastal pollution only generally."
+  }
+ ],
+ [
+  {
+   "id": "north-bay",
+   "en": "The bay north of Watson",
+   "zh": "沃森以北海湾",
+   "type": "water",
+   "district": "waters",
+   "notes": "The bay north of Watson, with the Arasaka Waterfront and Northside on its shore. Its name is not given here (the editors did not confirm one); call it the bay north of Watson."
+  },
+  {
+   "id": "arasaka-tower",
+   "en": "Arasaka Tower",
+   "zh": "荒坂塔",
+   "type": "building",
+   "subdistrict": "corpo-plaza",
+   "notes": "Arasaka’s headquarters tower in Corpo Plaza. The old tower was destroyed by a small nuclear device during a raid in 2023 in the Fourth Corporate War (firestorm, cp-red, cp2077); Johnny Silverhand is tied to the raid in the game. A new tower stands on the plaza by 2077 (cp2077)."
+  },
+  {
+   "id": "konpeki-plaza",
+   "en": "Konpeki Plaza",
+   "zh": "紺碧广场",
+   "type": "building",
+   "subdistrict": "corpo-plaza",
+   "notes": "Luxury Arasaka-linked hotel tower in City Center; scene of the 2077 heist of a biochip and the night Saburo Arasaka is killed (cp2077)."
+  },
+  {
+   "id": "afterlife",
+   "en": "The Afterlife",
+   "zh": "来生",
+   "type": "venue",
+   "subdistrict": "little-china",
+   "notes": "Legendary mercenary bar in Watson, built in a former morgue, where solos and fixers meet; drinks named after dead legends; run by Rogue (Rogue Amendiares) in 2077. (cp2077; the bar also exists in the tabletop books)"
+  },
+  {
+   "id": "megabuilding-h10",
+   "en": "Megabuilding H10",
+   "zh": "H10 巨构大楼",
+   "type": "building",
+   "subdistrict": "little-china",
+   "notes": "Huge arcology apartment block in Little China, Watson, with shops, a clinic and a police post inside; home of the game’s protagonist V. (cp2077)"
+  },
+  {
+   "id": "lizzies-bar",
+   "en": "Lizzie’s Bar",
+   "zh": "丽兹酒吧",
+   "type": "venue",
+   "subdistrict": "kabuki",
+   "notes": "Braindance bar in Kabuki, run by and protected by the Mox gang, a safe place for sex workers. (cp2077)"
+  },
+  {
+   "id": "kabuki-market",
+   "en": "Kabuki market",
+   "zh": "歌舞伎町市场",
+   "type": "landmark",
+   "subdistrict": "kabuki",
+   "notes": "The large crowded night market in Kabuki: stalls selling food, cyberware and stolen goods. Keep general. (cp2077)"
+  },
+  {
+   "id": "all-foods-plant",
+   "en": "All Foods plant",
+   "zh": "全食工厂",
+   "type": "building",
+   "subdistrict": "northside",
+   "notes": "Abandoned food-processing plant in Northside, taken over by Maelstrom; early scene of the game. (cp2077)"
+  },
+  {
+   "id": "totentanz",
+   "en": "Totentanz",
+   "zh": "死亡之舞",
+   "type": "venue",
+   "subdistrict": "northside",
+   "notes": "Maelstrom club in Northside, Watson. Keep brief. (cp2077)"
+  },
+  {
+   "id": "jig-jig-street",
+   "en": "Jig-Jig Street",
+   "zh": "唧唧街",
+   "type": "landmark",
+   "subdistrict": "japantown",
+   "notes": "Red-light street in Japantown, Westbrook. Keep tasteful and brief. (cp2077)"
+  },
+  {
+   "id": "clouds",
+   "en": "Clouds",
+   "zh": "云顶",
+   "type": "venue",
+   "subdistrict": "japantown",
+   "notes": "Upscale dollhouse (companions using behavioral chips) in Japantown, controlled by the Tyger Claws. Keep tasteful. (cp2077)"
+  },
+  {
+   "id": "arasaka-estate",
+   "en": "Arasaka estate",
+   "zh": "荒坂庄园",
+   "type": "building",
+   "subdistrict": "north-oak",
+   "notes": "The Arasaka family residence in North Oak, heavily guarded; scene of Saburo Arasaka’s funeral rites in the game. (cp2077)"
+  },
+  {
+   "id": "columbarium",
+   "en": "North Oak Columbarium",
+   "zh": "北橡骨灰堂",
+   "type": "building",
+   "subdistrict": "north-oak",
+   "notes": "Memorial building (urn halls) in North Oak, a place to remember the dead. Keep brief. (cp2077)"
+  },
+  {
+   "id": "city-hall",
+   "en": "City Hall",
+   "zh": "市政厅",
+   "type": "building",
+   "subdistrict": "the-glen",
+   "notes": "Night City’s City Hall, in The Glen, Heywood; seat of the mayor and council. Keep general, no names of officials unless certain. (cp2077)"
+  },
+  {
+   "id": "black-sapphire",
+   "en": "Black Sapphire",
+   "zh": "黑蓝宝石",
+   "type": "venue",
+   "subdistrict": "dogtown",
+   "notes": "Exclusive club in Dogtown, at the top of the Golden Pacific tower; Kurt Hansen’s showpiece. (cp2077-pl)"
+  }
+ ],
+ [
+  {
+   "id": "sunset-motel",
+   "en": "Sunset Motel",
+   "zh": "日落汽车旅馆",
+   "type": "building",
+   "subdistrict": "rocky-ridge",
+   "notes": "Roadside motel in the Badlands east of the city. Keep brief. (cp2077)"
+  },
+  {
+   "id": "maelstrom",
+   "en": "Maelstrom",
+   "zh": "漩涡帮",
+   "type": "gang",
+   "shownIn": [
+    "northside"
+   ],
+   "notes": "Gang of extreme cyberware users, chrome-heavy, in Northside, Watson. (cp2077; also in tabletop books)"
+  },
+  {
+   "id": "tyger-claws",
+   "en": "Tyger Claws",
+   "zh": "虎爪帮",
+   "type": "gang",
+   "shownIn": [
+    "japantown",
+    "kabuki",
+    "charter-hill"
+   ],
+   "notes": "Japanese-American gang running clubs, gambling, the sex trade and protection in Japantown and Watson; ties to Arasaka rumoured. Fast motorcycles, katanas. (cp2077)"
+  },
+  {
+   "id": "valentinos",
+   "en": "Valentinos",
+   "zh": "瓦伦蒂诺帮",
+   "type": "gang",
+   "shownIn": [
+    "wellsprings",
+    "the-glen",
+    "vista-del-rey"
+   ],
+   "notes": "Latino gang of Heywood, rooted in family, Catholic faith, loyalty and honour; flashy cars and gold. (cp2077; also in tabletop books)"
+  },
+  {
+   "id": "sixth-street",
+   "en": "6th Street",
+   "zh": "六街帮",
+   "type": "gang",
+   "shownIn": [
+    "arroyo",
+    "rancho-coronado",
+    "vista-del-rey"
+   ],
+   "notes": "Gang founded by veterans after the Fourth Corporate War as a neighbourhood watch, now a gun-loving, patriotic gang in Santo Domingo. (cp2077)"
+  },
+  {
+   "id": "animals",
+   "en": "Animals",
+   "zh": "动物帮",
+   "type": "gang",
+   "shownIn": [
+    "coastview",
+    "west-wind-estate"
+   ],
+   "notes": "Gang of muscle-boosted fighters using hormone and steroid enhancements, in Pacifica; also hire out as bodyguards. (cp2077; also in tabletop books)"
+  },
+  {
+   "id": "voodoo-boys",
+   "en": "Voodoo Boys",
+   "zh": "巫毒帮",
+   "type": "gang",
+   "shownIn": [
+    "coastview",
+    "west-wind-estate"
+   ],
+   "notes": "Haitian netrunner gang of Pacifica obsessed with what lies beyond the Blackwall. (cp2077; also in tabletop books in an earlier form)"
+  },
+  {
+   "id": "mox",
+   "en": "The Mox",
+   "zh": "莫克斯帮",
+   "type": "gang",
+   "shownIn": [
+    "kabuki"
+   ],
+   "notes": "Gang formed to protect sex workers after the death of Elizabeth Pharaoh (Lizzie); based at Lizzie’s Bar in Kabuki. (cp2077)"
+  },
+  {
+   "id": "scavengers",
+   "en": "Scavengers",
+   "zh": "清道夫",
+   "type": "gang",
+   "shownIn": [
+    "little-china",
+    "arasaka-waterfront"
+   ],
+   "notes": "Loose gangs who kidnap people to rip out cyberware and organs for sale; found across the city. (cp2077)"
+  },
+  {
+   "id": "wraiths",
+   "en": "Wraiths",
+   "zh": "幽灵帮",
+   "type": "gang",
+   "shownIn": [
+    "jackson-plains",
+    "rocky-ridge"
+   ],
+   "notes": "Nomad raiders of the Badlands, former nomads turned bandits, rivals of the Aldecaldos. (cp2077)"
+  },
+  {
+   "id": "barghest",
+   "en": "Barghest",
+   "zh": "巴盖斯特",
+   "type": "gang",
+   "shownIn": [
+    "dogtown"
+   ],
+   "notes": "Militia of Colonel Kurt Hansen, ex-military mercenaries who rule Dogtown. (cp2077-pl)"
+  },
+  {
+   "id": "aldecaldos",
+   "en": "Aldecaldos",
+   "zh": "阿德卡多",
+   "type": "nomads",
+   "shownIn": [
+    "rocky-ridge",
+    "red-peaks"
+   ],
+   "notes": "Nomad family clan of the Badlands, led by Saul and Panam Palmer in 2077; caravans, mechanics, smuggling; honour and family. Origins in the tabletop books. (cp2077, cp2020)"
+  },
+  {
+   "id": "arasaka",
+   "en": "Arasaka",
+   "zh": "荒坂",
+   "type": "corporation",
+   "shownIn": [
+    "corpo-plaza",
+    "arasaka-waterfront",
+    "north-oak"
+   ],
+   "notes": "Japanese megacorporation (security, banking, manufacturing) led by the Arasaka family; Saburo Arasaka its patriarch. Lost its Night City tower in 2023, returned after the Unification War. (cp2077, cp-red)"
+  },
+  {
+   "id": "militech",
+   "en": "Militech",
+   "zh": "军用科技",
+   "type": "corporation",
+   "shownIn": [
+    "corpo-plaza"
+   ],
+   "notes": "American arms and military megacorporation, Arasaka’s great rival; tied to the New United States government. (cp2077, cp-red)"
+  }
+ ]
+]
