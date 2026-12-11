@@ -2,7 +2,7 @@
 // orientation, its metres and its placement on Earth are editorial choices, stated in docs/licensing.md and on the
 // About page.
 import type { WorldFrame } from '@dajiaohuang/orbcraft/content'
-import { sphereDestination } from '@dajiaohuang/orbcraft/geodesy'
+import { frameToParent } from '@dajiaohuang/orbcraft/content/frames'
 
 /** The setting is on Earth: Earth's mean radius (IUGG), in metres. */
 export const WORLD_RADIUS_M = 6_371_008.8
@@ -26,16 +26,14 @@ export const frames: WorldFrame[] = [
   },
   {
     id: 'city-plane', label: { en: 'City plane (metres; origin at Corpo Plaza, north up; editorial)', zh: '城市平面（米；原点在公司广场，北向朝上；编者假定）' }, shape: 'plane', unit: 'm',
-    nature: 'editorial', extent: [...PLANE_EXTENT], parent: { frame: 'earth', position: [...PLANE_ON_GLOBE] },
+    nature: 'editorial', extent: [...PLANE_EXTENT],
+    // Azimuthal equidistant about the origin: distances and bearings from Corpo Plaza are kept.
+    parent: { frame: 'earth', position: [...PLANE_ON_GLOBE], link: { kind: 'local-plane', projection: 'azimuthal-equidistant', center: [...PLANE_ON_GLOBE], origin: [...PLANE_ANCHOR], metresPerUnit: PLANE_UNIT_M } },
   },
 ]
 
-/** A point of the plane on Earth: azimuthal equidistant about PLANE_ANCHOR (distance and bearing kept from it). */
-export function planeToGlobe([x, y]: readonly [number, number]): [number, number] {
-  const dx = x - PLANE_ANCHOR[0], dy = y - PLANE_ANCHOR[1]
-  const distance = Math.hypot(dx, dy) * PLANE_UNIT_M
-  if (distance === 0) return [PLANE_ON_GLOBE[0], PLANE_ON_GLOBE[1]]
-  const bearing = Math.atan2(dx, dy) * 180 / Math.PI
-  const [lon, lat] = sphereDestination([PLANE_ON_GLOBE[0], PLANE_ON_GLOBE[1]], bearing, distance, WORLD_RADIUS_M)
+/** A point of the plane on Earth, by the frame's link (to 1e-7°, about a centimetre). */
+export function planeToGlobe(point: readonly [number, number]): [number, number] {
+  const [lon, lat] = frameToParent(frames[1], frames[0], [point[0], point[1]])!
   return [Number(lon.toFixed(7)), Number(lat.toFixed(7))]
 }
