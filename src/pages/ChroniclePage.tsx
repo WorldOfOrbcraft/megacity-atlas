@@ -6,7 +6,7 @@ import type { Claim, ContentEvent, ContentPack } from '@dajiaohuang/orbcraft/con
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
 import { Link } from '../link'
-import { axisToYear } from '../world/world'
+import { axisToYear } from '../world/years'
 
 const KIND: Record<string, Text> = {
   founding: { en: 'Founding', zh: '建城' }, war: { en: 'War', zh: '战争' }, attack: { en: 'Attack or bombing', zh: '袭击与爆炸' },

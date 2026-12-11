@@ -1,19 +1,16 @@
 // The world definition: frames, the year count and the vocabulary of the atlas's content packs.
-import { defineWorld, fictionalTimeSystem, type ContentProfile } from '@dajiaohuang/orbcraft/content'
+import { coreProfile, defineWorld, fictionalTimeSystem, type ContentProfile } from '@dajiaohuang/orbcraft/content'
+import { modelProfile } from '@dajiaohuang/orbcraft/content/model'
 import { frames } from './frames'
 import { NOTICE } from './notice'
+import { EPOCH } from './years'
 
-/**
- * The setting counts years as we do (its history parts from ours in the late twentieth century), but its dates
- * are fiction, so the atlas keeps them in a fictional time system. Axis value = EPOCH − year (larger is older).
- */
-export const EPOCH = 2100
+export { EPOCH, axisToYear, yearToAxis } from './years'
+
 export const settingYears = fictionalTimeSystem('setting-years', { en: 'Setting years (AD, alternate history)', zh: '设定纪年（公元，架空历史）' }, {
   id: 'AD', label: { en: 'Years AD of the setting’s alternate history', zh: '设定架空历史中的公元年份' },
   era: { en: '', zh: '' }, epochOffset: EPOCH,
 })
-export const yearToAxis = (year: number) => EPOCH - year
-export const axisToYear = (value: number) => EPOCH - value
 
 const label = (en: string, zh: string) => ({ en, zh })
 const mapped = {
@@ -50,5 +47,5 @@ export const cityProfile: ContentProfile = {
 
 export const cityWorld = defineWorld({
   id: 'megacity', title: { en: 'The megacity of the Cyberpunk setting', zh: '《赛博朋克》设定中的巨型都市' }, nature: 'fictional', frames, primaryFrame: 'earth',
-  time: settingYears, profiles: [cityProfile], notice: NOTICE,
+  time: settingYears, profiles: [coreProfile, modelProfile, cityProfile], notice: NOTICE,
 })
