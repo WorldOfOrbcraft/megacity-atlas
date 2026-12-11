@@ -1,0 +1,137 @@
+{
+  "downtown": {
+    "summary": { "en": "The commercial core of City Center, where offices, shops and restaurants surround the corporate square of Corpo Plaza.", "zh": "市中心的商业核心，写字楼、商店和餐厅环绕着公司广场。" },
+    "body": {
+      "en": "Downtown is the commercial side of City Center, the blocks that surround Corpo Plaza and its corporate towers. Its streets are lined with offices, shops and restaurants, and during the working day they fill with the people who staff the buildings nearby.\n\nCompared with the glass towers at the centre of the plaza, Downtown feels more ordinary. Its blocks serve the everyday needs of the workers who pass through, from lunch counters to small retailers, and its rhythm follows the working week rather than the glamour of the headquarters.\n\nBecause it lies so close to Corpo Plaza, daily life here runs alongside the corporations that dominate City Center. Much of the district's trade depends on their staff and their money, and Downtown is a clear example of how commerce in this part of the city follows corporate power.",
+      "zh": "闹市区是市中心的商业部分，环绕着公司广场及其林立的企业大楼。街道两侧排满写字楼、商店和餐厅，工作日里，附近大楼的上班族让这里热闹起来。\n\n与广场中央的玻璃高塔相比，闹市区显得更加平常。这里的街区满足上班族的日常需求，从午餐小吃摊到小型零售店一应俱全，其节奏跟随工作周，而不是总部那种光鲜的气派。\n\n由于紧邻公司广场，这里的日常生活与统治市中心的企业紧密相连。区内大部分商业依赖于企业员工的消费与资金，闹市区正是这一地区商业跟随企业权力运转的清晰例子。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "wellsprings": {
+    "summary": { "en": "The western, coastal part of Heywood, a more prosperous corner of the district where offices and shops sit alongside Valentinos-held blocks.", "zh": "海伍德西部的沿海地带，较为富裕，写字楼与商店林立，部分街区由瓦伦蒂诺帮掌控。" },
+    "body": {
+      "en": "Wellsprings lies on the western, coastal side of Heywood, and it is the most prosperous part of a district better known for its large Latino neighbourhoods. Its streets hold offices and shops that give the area a steadier, more settled feel than much of the rest of Heywood.\n\nThe prosperity is uneven, however. In the poorer blocks the Valentinos have a strong presence, and their influence shapes daily life there as much as the local businesses do. The gang is rooted in family, Catholic faith and a sense of honour, and in Wellsprings those values sit side by side with ordinary commerce.\n\nWellsprings is a useful contrast to the rougher corners of Heywood. Its coastal setting and its offices show that the district holds more than one kind of life, even though the gang's presence runs through all of it.",
+      "zh": "韦尔斯普林斯位于海伍德西部的沿海地带，是这个以拉丁裔社区闻名的街区中较为富裕的一部分。街道上的写字楼与商店让这里比海伍德其他地方显得更加安稳。\n\n不过，这里的富裕并不均衡。在较穷的街区，瓦伦蒂诺帮影响力很大，他们对日常生活的左右不亚于当地商家。该帮派以家族、天主教信仰与荣誉感为根本，在韦尔斯普林斯，这些价值与普通的商业活动并存。\n\n韦尔斯普林斯与海伍德较粗粝的角落形成有益的对照。这里的海岸环境与写字楼说明，这个街区拥有不止一种生活方式，尽管帮派的影响贯穿其中。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "the-glen": {
+    "summary": { "en": "Heywood's civic centre, home to City Hall and government buildings, set among dense housing that is largely held by the Valentinos.", "zh": "海伍德的市政中心，市政厅与政府大楼所在地，周边是密集的住宅区，瓦伦蒂诺帮在此活动。" },
+    "body": {
+      "en": "The Glen is the civic heart of Heywood. Night City's City Hall stands here among the government buildings that serve the wider city, making this the place where public administration is most visible in the district.\n\nLiving alongside these civic buildings is dense housing, packed in close to the offices and administration. The streets around them belong largely to the Valentinos, whose territory covers much of Heywood, and the gang's loyalties and customs are part of everyday life in the neighbourhood.\n\nThe Glen shows how the official face of the city can sit beside the crowded homes of the people it governs. Its mix of civic authority and a strong local community makes it one of the most distinctive places in Heywood, and a clear example of the district's contrasts.",
+      "zh": "峡谷是海伍德的市政中心。夜之城的市政厅就坐落于此，周围是为整座城市服务的政府大楼，这里也是区内公共行政最为醒目的地方。\n\n与这些市政建筑并肩的是密集的住宅，紧挨着办公楼与行政机构。周边街道大多属于瓦伦蒂诺帮的地盘，该帮派的忠诚与习俗也融入了街区的日常生活。\n\n峡谷显示出城市的官方面貌如何与被其管理的居民拥挤的住所相邻。官方权力与浓厚的本地社群并存，使它成为海伍德最具特色的地方之一，也清楚地体现了区内的反差。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "vista-del-rey": {
+    "summary": { "en": "Eastern Heywood, a poor and run-down area where Valentinos and 6th Street members clash in the nearby streets.", "zh": "海伍德东部的贫困破败地区，瓦伦蒂诺帮与六街帮在附近街道时有冲突。" },
+    "body": {
+      "en": "Vista del Rey lies in eastern Heywood, and it is one of the poorer and more run-down parts of the district. Its buildings show years of wear, and the contrast with the wealthier coast of Wellsprings is sharp.\n\nThe area is a flashpoint of gang rivalry. The Valentinos hold much of Heywood, and the 6th Street gang, whose home is Santo Domingo, is active nearby, so the streets have seen clashes between the two groups.\n\nVista del Rey is a place where the district's problems are easiest to see. Its economic hardship and its gang rivalries are closely tied together, and the area shows the strains that run beneath Heywood's more settled corners.",
+      "zh": "维斯塔德雷位于海伍德东部，是区内较为贫困、破败的地区之一。这里的建筑显露出多年的磨损，与韦尔斯普林斯富裕的海岸形成鲜明对比。\n\n这里是帮派对峙的火药桶。瓦伦蒂诺帮控制着海伍德的大部分地区，而来自圣多明戈的六街帮也在附近活动，两派时常在街上发生冲突。\n\n维斯塔德雷是最容易看清海伍德各种问题的地方。经济困顿与帮派对立紧密交织，这里显示出海伍德较为安稳的角落之下暗藏的种种压力。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "arroyo": {
+    "summary": { "en": "The industrial heart of Santo Domingo, with factories, warehouses, scrapyards and power infrastructure, and the 6th Street gang on its streets.", "zh": "圣多明戈的工业核心，工厂、仓库、废料场与电力设施林立，六街帮活跃于此。" },
+    "body": {
+      "en": "Arroyo is the industrial heart of Santo Domingo in the south-east of the city. Its streets are shaped by factories, warehouses and scrapyards, along with its power infrastructure. Work here is heavy and constant, and the district is built around the needs of production.\n\nAmong the people who work and live in Arroyo, the 6th Street gang is the most visible local presence. The gang began as a neighbourhood watch founded by veterans after the Fourth Corporate War, and it has since become known for its patriotic outlook and its fondness for firearms.\n\nArroyo is a reminder that the machinery of Night City depends on districts like this one. Its factories and scrapyards sit at the working core of Santo Domingo, and its community reflects the veterans and workers who have made the area their home.",
+      "zh": "阿罗约是圣多明戈的工业核心，位于城市东南部。街道两侧是工厂、仓库和废料场，还有电力基础设施。这里的劳作沉重而持续，街区的布局完全围绕着生产的需要。\n\n在阿罗约工作和生活的人中，六街帮是最显眼的本地势力。该帮派由退伍军人在第四次公司战争后作为邻里守望组织创立，此后以爱国立场和对枪械的偏好而闻名。\n\n阿罗约提醒人们，夜之城的运转机器依赖于这样的街区。这里的工厂与废料场位于圣多明戈的工作核心，而社群也反映出在此安家的退伍军人与工人。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "rancho-coronado": {
+    "summary": { "en": "A Santo Domingo suburb of cheap tract housing and strip malls built for workers, where the 6th Street gang keeps a strong presence.", "zh": "圣多明戈的郊区，以廉价批量住宅和为工人服务的购物街为主，六街帮势力较强。" },
+    "body": {
+      "en": "Rancho Coronado is a suburb of Santo Domingo, built as rows of cheap tract housing for the district's workers. Its streets are lined with strip malls, and the area has the plain, functional look of a place made for people who spend their days in the factories nearby.\n\nThe 6th Street gang is strong here, as it is in Arroyo. Its members are a visible part of local life, and the gang's patriotic and gun-loving reputation runs through the community.\n\nRancho Coronado shows the everyday life of Santo Domingo away from the factories. Its modest housing and shopping streets make a quiet counterpart to the industrial heart of the district, and they show how much of the district's life happens outside the workplace.",
+      "zh": "科罗纳多牧场是圣多明戈的一个郊区，由成排廉价的批量住宅组成，专为区内工人而建。街道两旁是购物街，整体面貌朴素实用，像是为白天在附近工厂劳作的人们建造的。\n\n六街帮在这里势力不小，与阿罗约的情况相似。其成员是当地生活中显眼的一部分，该帮派爱国与好枪的名声也在社区中流传。\n\n科罗纳多牧场展示了远离工厂的圣多明戈日常生活。朴素的住宅与购物街与区内的工业核心形成安静的对照，也说明这个区的大部分生活都发生在工作场所之外。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "dogtown": {
+    "summary": { "en": "A walled enclave inside Pacifica, run by Colonel Kurt Hansen and his Barghest militia, known for black market trade.", "zh": "太平洲内的一处围墙飞地，由汉森上校与他的巴盖斯特民兵控制，以黑市交易闻名。" },
+    "body": {
+      "en": "Dogtown is a walled enclave inside Pacifica, the abandoned resort district on the south-western coast. It is run by Colonel Kurt Hansen and his Barghest militia, ex-military mercenaries who keep the walls and the trade inside them under their own control. Outside the walls, the rest of Pacifica has little control over what happens within.\n\nBlack market trade is the enclave's main commerce. Goods change hands in its streets and back rooms, and the militia's rule gives the place a separate order from the rest of Pacifica. The Black Sapphire club, Kurt Hansen's showpiece, sits at the top of the Golden Pacific tower.\n\nDogtown is the setting of the Phantom Liberty expansion, released in 2023, which takes its story into this walled world. It remains one of the most closed-off places in Night City, a district within a district where a single leader holds the power.",
+      "zh": "狗镇是太平洲内的一处围墙飞地，太平洲则是位于西南海岸、已遭废弃的度假区。这里由库尔特·汉森上校和他的巴盖斯特民兵掌控，这些前军人雇佣兵把围墙之内的秩序与贸易牢牢握在手中。墙外的太平洲对墙内的事务几乎无从干预。\n\n黑市交易是这片飞地的主要营生。货物在街巷与幕后房间之间易手，民兵的统治让这里形成一套与太平洲其他地方不同的秩序。黑蓝宝石夜总会是库尔特·汉森的门面，位于太平洋金塔的顶层。\n\n狗镇是2023年推出的《自由幻影》资料片的故事背景，该作把叙事带入这个围墙之内的世界。它仍是夜之城最封闭的地方之一，是区中之区，由一位领导人掌握权力。"
+    },
+    "sources": ["cp2077-pl"],
+    "uncertain": ["Chinese rendering of Kurt Hansen's name"]
+  },
+  "coastview": {
+    "summary": { "en": "The coastal sub-district of Pacifica, an unfinished resort strip of abandoned hotels, beach and pier, contested by Voodoo Boys and Animals.", "zh": "太平洲的沿海街区，一条未建成的度假地带，遍布废弃酒店、海滩与码头，巫毒帮与动物帮在此活动。" },
+    "body": {
+      "en": "Coastview is the coastal sub-district of Pacifica, and it was meant to be a resort strip. The development was never finished, and what remains is a line of unfinished buildings and abandoned hotels along the shore. The beach, the pier and a few malls still stand, but the district feels half-built.\n\nTwo gangs are active in Coastview: the Voodoo Boys, a Haitian netrunner gang, and the Animals, a gang of muscle-boosted fighters. Their presence shapes the streets as much as the empty buildings do.\n\nCoastview is one of the clearest pictures of Pacifica's unfinished promise. Its empty hotels and quiet shoreline show how a grand plan can end in neglect and be taken over by those who remain.",
+      "zh": "海景是太平洲的沿海街区，原本规划为一条度假带。开发工作从未完成，留下的是沿岸一排未建成的建筑与废弃酒店。海滩、码头和几座商场依然矗立，但整个街区给人一种建了一半的感觉。\n\n海景有两个帮派活动：巫毒帮是一个海地裔的网络黑客帮派，动物帮则是一伙靠激素与类固醇强化肌肉的斗士。他们的存在对街道的影响，不亚于那些空荡荡的建筑。\n\n海景是太平洲未完成承诺最清晰的写照。空置的酒店与安静的海岸说明，宏大的计划如何以荒废告终，最后被留下的人接管。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Chinese term for netrunner"]
+  },
+  "west-wind-estate": {
+    "summary": { "en": "A rough southern part of Pacifica of housing blocks and abandoned construction, where poverty is common and the Animals and Voodoo Boys operate.", "zh": "太平洲南部的粗陋街区，住宅楼与废弃工地林立，贫困普遍，动物帮与巫毒帮在此活动。" },
+    "body": {
+      "en": "West Wind Estate lies in southern Pacifica, a rough area of housing blocks and abandoned construction sites. Work on the district stopped long ago, and the unfinished frames that remain show how far the original plans fell short.\n\nPoverty is widespread here. The Animals and the Voodoo Boys are both present in the estate, and their reach touches the lives of those who live in the blocks. Few residents have much to fall back on, and the estate's streets reflect that hardship.\n\nWest Wind Estate is one of the harshest parts of Pacifica. It shows the cost of an abandoned development, where the people left behind must make do in the shell of plans that never came to be.",
+      "zh": "西风庄园位于太平洲南部，是一片粗陋的住宅楼与废弃工地混杂的地区。这里的工程早已停滞，残存的未完工框架说明原本的规划远未实现。\n\n贫困在这里十分普遍。动物帮与巫毒帮都在庄园中活动，他们的势力波及住在楼群中的居民。很少有居民有多少退路，街道上的景象也反映出这种艰辛。\n\n西风庄园是太平洲最严酷的地方之一。它展示了被遗弃的开发项目所付出的代价，留下的人只能在从未实现的规划残骸中勉强度日。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "laguna-bend": {
+    "summary": { "en": "A stretch of the Badlands north of the city, where a reservoir and dam bring a rare hint of water to the desert.", "zh": "夜之城以北荒原的一段，水库与堤坝为沙漠带来难得的水域。" },
+    "body": {
+      "en": "Laguna Bend is a part of the Badlands north of Night City, the arid desert that lies beyond the city limits. Its name points to water, and the area is linked with a reservoir and a dam, which stand out against the dry land around them.\n\nThe Badlands have been shaped by war, drought and corporate agriculture, and Laguna Bend shares that history. Water is scarce across most of the desert, so a reservoir in this land is a notable feature for anyone who travels or lives nearby.\n\nLaguna Bend is kept general on this atlas, and its position is approximate, so it is best understood as one part of the wider desert rather than a precisely mapped place. It is a reminder that even in the Badlands, water is one of the things that matters most.",
+      "zh": "拉古纳湾是夜之城以北荒原的一段，那片干旱的沙漠位于城市边界之外。它的名字与水有关，该地区与一座水库和一道堤坝相连，在周围干燥的土地上格外显眼。\n\n荒原的形成经历了战争、干旱与企业农业的改造，拉古纳湾也分享着这段历史。沙漠的大部分地区缺水，因此这里的水库对于途经或居住在附近的人来说是显著的存在。\n\n本图集对拉古纳湾只作概括描述，其位置也只是大致示意，因此最好把它理解为更广阔沙漠的一部分，而非精确标注的地点。它提醒人们，即使在荒原之中，水也是最重要的东西之一。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["reservoir and dam detail"]
+  },
+  "rocky-ridge": {
+    "summary": { "en": "A stretch of the Badlands east of the city, made of hills and roads out of town, and home to the roadside Sunset Motel.", "zh": "夜之城以东荒原的一段，丘陵起伏，通往城外的公路穿行其间，日落汽车旅馆位于此处。" },
+    "body": {
+      "en": "Rocky Ridge is a part of the Badlands east of Night City, a landscape of hills and dry ground. Roads lead out from here into the desert, and the area serves as a point of passage for those heading beyond the city.\n\nThe Sunset Motel is the best-known place on the ridge. It is a roadside stop for those crossing the Badlands, and its presence gives the area a sense of passing through rather than settling. The Wraiths, former nomads turned raiders, and the Aldecaldos nomad clan are both associated with the region.\n\nRocky Ridge is a place of transit, where the open road meets the desert. Its hills and motel show the Badlands as a land of journeys, shaped by the people who cross it, and its position on this atlas is approximate.",
+      "zh": "岩脊是夜之城以东荒原的一段，地势为丘陵与干燥的地面。公路从这里通向沙漠深处，这里也因此成为前往城外的人们经过的地方。\n\n日落汽车旅馆是岩脊上最知名的地方。它是穿越荒原的旅人在路边停留的地方，给这一带带来一种途经而非定居的感觉。幽灵帮是曾经的游牧民沦为劫匪的群体，阿德卡多游牧家族也与此地有关。\n\n岩脊是一个过渡之地，开阔的公路在这里与沙漠相接。它的丘陵与旅馆把荒原描绘成一片旅途之地，由穿行其中的人们塑造，其位置在本图集上也只是大致示意。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Wraiths and Aldecaldos presence at Rocky Ridge"]
+  },
+  "red-peaks": {
+    "summary": { "en": "A part of the Badlands further east of the city, a landscape of red rock hills and open desert.", "zh": "荒原中位于城市更东侧的一段，红色岩石丘陵与开阔沙漠交错。" },
+    "body": {
+      "en": "Red Peaks is a part of the Badlands that lies further east than the nearer desert areas. Its landscape is made of hills of red rock and open desert, which gives the area a distinct colour compared with the flatter land around it.\n\nThe Aldecaldos nomad clan is associated with the region, and the clan's entry in this atlas lists Red Peaks among the places it is found. Nomadic life in the Badlands depends on movement and trade across a wide and dry landscape.\n\nRed Peaks is shown here very generally, mainly to convey the variety of the desert. It reminds readers that the Badlands are wide and varied, with more than one kind of terrain beyond the city, and that its exact position is approximate.",
+      "zh": "红峰是荒原中位于较近沙漠地带更东边的一段，地貌由红色岩石丘陵与开阔沙漠构成，与周围较平坦的土地相比颜色格外分明。\n\n阿德卡多游牧家族与该地区有关，其在本图集中的条目也把红峰列为其活动地之一。荒原中的游牧生活依赖于在广阔干燥的地貌中迁移与交易。\n\n红峰在本图集中只作非常概括的描述，主要用来体现沙漠的多样性。它提醒读者，荒原广阔而多变，城外还有不止一种地形，其确切位置仅为大致示意。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Aldecaldos presence at Red Peaks"]
+  },
+  "jackson-plains": {
+    "summary": { "en": "A part of the Badlands to the south-east of the city, an area of open desert plains with wide, flat ground under the sky.", "zh": "夜之城东南方向荒原的一段，是开阔的沙漠平原，地面平坦延展。" },
+    "body": {
+      "en": "Jackson Plains is a part of the Badlands to the south-east of Night City. It is an area of open desert plains, where the land stretches wide and flat under the sky, and it sits among the other arid districts that surround the city.\n\nThe Wraiths, the nomad raiders of the Badlands, are associated with this area, as they are with Rocky Ridge. Their presence means the plains are a place where raiding and travel both happen across open ground.\n\nJackson Plains is kept deliberately general on this atlas. It reminds readers that the Badlands are not one place but a wide region of different landscapes, many of them shaped by war and by corporate agriculture spreading across the desert.",
+      "zh": "杰克逊平原是夜之城以东南方向荒原的一段，是开阔的沙漠平原。土地在天空下向远方平缓延伸，与围绕城市的其他干旱地区相邻。\n\n幽灵帮是荒原中的游牧劫掠者，他们也与岩脊有关，在这一带同样活动。他们的存在意味着，这片平原上劫掠与行旅都在开阔的地面上发生。\n\n本图集对杰克逊平原刻意保持概括。它提醒读者，荒原并非一处地方，而是由各种不同地貌组成的广阔区域，其中许多地方受战争与蔓延于沙漠之上的企业农业塑造。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Wraiths presence at Jackson Plains"]
+  },
+  "biotechnica-flats": {
+    "summary": { "en": "A part of the Badlands south of the city, where Biotechnica's large agricultural and biotech fields spread across the desert.", "zh": "夜之城以南荒原的一段，生物技术公司的大片农业与生物科技田地延伸其间。" },
+    "body": {
+      "en": "Biotechnica Flats is a part of the Badlands south of Night City, an area given over to large agricultural and biotech fields. The fields belong to Biotechnica, a company whose operations make the flats a clear example of industry in the desert.\n\nThe flats show how the Badlands have been changed by corporate agriculture. Large fields now cover land that would otherwise be empty, and the work done here follows the company's needs rather than the rhythms of the nomads who cross the wider region.\n\nBiotechnica Flats is a useful reminder that the Badlands are not empty. Its fields show how corporate farming has become part of the desert's landscape, bringing industry to a place that seems far from the city. Its position is approximate on this atlas.",
+      "zh": "生物技术平原是夜之城以南荒原的一段，大片农业与生物科技田地铺展其间。这些田地属于生物技术公司，使这片平原成为沙漠中工业存在的清晰例子。\n\n这片平原说明荒原如何因企业农业而改变。大片田地覆盖了原本空旷的土地，这里的劳作遵循公司的需要，而不是穿行于更广阔地区的游牧民的节奏。\n\n生物技术平原提醒人们，荒原并非空无一物。这些田地显示企业农业已成为沙漠景观的一部分，把工业带到了看似远离城市的地方。其位置在本图集上仅为大致示意。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "pacific-ocean": {
+    "summary": { "en": "The ocean west of Night City, facing the coasts of Pacifica and Heywood, whose shores carry some pollution.", "zh": "夜之城以西的大洋，面向太平洲与海伍德的海岸，沿岸存在一定污染。" },
+    "body": {
+      "en": "The Pacific Ocean lies west of Night City, and it is the body of water that the city's western districts face. Pacifica and Heywood both look out over its waters, and the coastline shapes how these districts developed.\n\nThe ocean's shore has suffered from pollution, a problem the atlas mentions only in general terms. The coast carries the marks of the city's industry and neglect, and its beaches and piers reflect the troubled history of the districts facing it.\n\nThe Pacific Ocean is kept brief here because the coast is where the important story lies. It frames the western edge of the city and reminds readers that Night City's coastal districts have long been shaped by the water beside them.",
+      "zh": "太平洋位于夜之城以西，是城市西部各区所面对的水域。太平洲与海伍德都面向它的海水，海岸线塑造了这些街区的发展方式。\n\n海岸一带受到污染之苦，本图集只以概括的方式提及这一问题。海岸带着城市工业与忽视的痕迹，其海滩与码头也映照出面向大海的街区那段动荡的历史。\n\n这里对太平洋只作简要介绍，因为真正重要的故事发生在海岸。它构成了城市的西部边界，也提醒读者，夜之城的沿海街区长期以来受到身旁水域的塑造。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["source for the ocean entry is not named in the notes"]
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.env*
+*.log
+*.tsbuildinfo
+.vite/
+public/content/
+content-drafts/
+perf/
+tests/
+docs/

@@ -1,0 +1,128 @@
+{
+  "sunset-motel": {
+    "summary": { "en": "A roadside motel in the Badlands, east of Night City, where travellers rest on the long desert roads before moving on.", "zh": "位于夜之城以东恶土中的路边旅馆，供旅人在漫长的沙漠公路上歇脚。" },
+    "body": {
+      "en": "The Sunset Motel is a roadside lodging in the Badlands, the arid country east of Night City. Travellers who leave the city's highways for the desert often end up here, where the rooms are plain and the road outside seems to stretch forever.\n\nMotels like this one belong to a wider pattern in the Badlands, where war, drought and corporate farming have left many small towns and roadside businesses struggling. Some of these places still serve drivers and traders, while others have been abandoned to the heat and the wind.\n\nThe motel is not a famous landmark, but it shows how everyday life survives out in the desert. For a night it offers shelter and a short break from a landscape that is wide, harsh and sparsely settled.",
+      "zh": "日落汽车旅馆是恶土中的一家路边旅店，恶土位于夜之城以东，是干旱的荒原地带。离开城市公路、深入沙漠的旅人常常会在这里落脚，房间简朴，窗外的公路仿佛没有尽头。\n\n这样的旅馆是恶土常见的景象之一。战争、干旱和企业化农业让许多小镇和路边生意日渐萧条，有些地方仍在为司机和商贩提供服务，另一些则已被荒废，任凭风沙侵蚀。\n\n它算不上著名的地标，却能反映荒原上的日常生活。对旅人来说，这里提供一夜的庇护，也是在辽阔、严酷且人烟稀少的土地上短暂歇脚的地方。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "maelstrom": {
+    "summary": { "en": "Maelstrom is a Watson gang whose members are known for heavy, extreme cyberware modifications that set them apart in Northside.", "zh": "漩涡帮是沃森北区的帮派，成员以大量激进的义体改造著称。" },
+    "body": {
+      "en": "Maelstrom is a gang based in Northside, the industrial north shore of Watson. Its members are known for replacing much of their bodies with cybernetic parts, pushing body modification further than most people in the city would consider. Their chrome-heavy look is both a statement of identity and a warning to rivals.\n\nThe gang holds ground in Northside's factories, warehouses and nightclubs. Its territory includes the abandoned All Foods plant, and its club Totentanz gives it a visible place in the neighbourhood's nightlife.\n\nMaelstrom also appears in the tabletop books. In the atlas it is best understood as one of Watson's most recognisable street groups, a reminder of how far some people in Night City go to remake themselves.",
+      "zh": "漩涡帮是以北区为据点的帮派，北区是沃森北部的工业海岸。成员大多用义体替换身体的大部分部位，改造之激进，远超城中多数人的想象。他们金属感十足的外观既是身份的宣示，也是给对手的警告。\n\n这个帮派控制着北区的工厂、仓库和夜店。其势力范围包括被废弃的全食工厂，旗下的死亡之舞俱乐部也让它在本地夜生活中占有显眼的位置。\n\n漩涡帮同样出现在桌面角色扮演规则书中。在本图集中，它可以被看作沃森最易辨认的街头团体之一，也是夜之城有人为了重塑自我而走向极端的一个缩影。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Maelstrom's appearance in the tabletop books"]
+  },
+  "tyger-claws": {
+    "summary": { "en": "Tyger Claws is a Japanese-American gang that runs clubs, gambling and the sex trade in Japantown and Watson, known for motorcycles and katanas.", "zh": "虎爪帮是日裔美国人帮派，活跃于日本町与沃森，以摩托车和武士刀闻名。" },
+    "body": {
+      "en": "The Tyger Claws are a Japanese-American gang that controls much of Japantown, the entertainment quarter of Westbrook. Their interests include clubs, gambling, protection payments and the sex trade, which make them one of the most powerful street groups in that part of the city.\n\nTheir reach also extends into Watson, particularly Kabuki, where they share the streets with rival groups. The gang is known for fast motorcycles and for katanas, and its members are easy to recognise on the neon-lit streets of their home district.\n\nRumours link the Tyger Claws to the Arasaka corporation, but the atlas does not treat those ties as established. Their presence in Japantown shapes what visitors experience after dark, from the music in the clubs to the protection money that keeps the doors open.",
+      "zh": "虎爪帮是一个日裔美国人帮派，控制着威斯布鲁克娱乐区日本町的大部分地段。他们的生意包括夜店、赌博、保护费和性交易，使其成为该区域最有势力的街头团体之一。\n\n虎爪帮的势力也延伸到沃森，尤其是歌舞伎町，他们在那里与其他帮派共享街道。帮派以快速摩托车和武士刀闻名，成员在家乡霓虹闪烁的街道上很容易辨认。\n\n外界流传虎爪帮与荒坂有联系，但本图集并不认为这些关系已经得到证实。他们在日本町的存在，塑造了游客夜间的体验：从夜店里的音乐，到维持大门开放的保护费。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["rumoured ties between Tyger Claws and Arasaka"]
+  },
+  "valentinos": {
+    "summary": { "en": "The Valentinos are the Latino gang of Heywood, whose identity is rooted in family, Catholic faith, loyalty and honour, shown through flashy cars and gold.", "zh": "瓦伦蒂诺帮是海伍德的拉丁裔帮派，以家族、天主教信仰、忠诚与荣誉为根基。" },
+    "body": {
+      "en": "The Valentinos are the Latino gang of Heywood, the large residential district south of City Center that is home to many Latino families. Their identity is rooted in family, Catholic faith, loyalty and honour.\n\nThe gang holds territory in The Glen, where City Hall and the government buildings stand, and in the poorer blocks of Wellsprings and Vista del Rey. In Vista del Rey they share the streets with 6th Street, and clashes between the two groups are not unusual. Members are known for flashy cars and gold, which display success and loyalty to the neighbourhood.\n\nThe Valentinos also appear in the tabletop books. In the atlas they are best understood as one of the defining forces of Heywood, a group whose strength comes from its roots in family life and local pride.",
+      "zh": "瓦伦蒂诺帮是海伍德的拉丁裔帮派。海伍德是位于市中心以南的大型住宅区，居住着许多拉丁裔家庭。帮派的认同根植于家庭、天主教信仰、忠诚与荣誉。\n\n他们的地盘包括峡谷（市政厅和政府大楼所在地），以及韦尔斯普林斯和维斯塔德雷的较贫困街区。在维斯塔德雷，他们与六街帮的势力相邻，冲突时有发生。帮派成员以华丽的汽车和金饰著称，这既彰显成功，也表明对街区的忠诚。\n\n瓦伦蒂诺帮同样出现在桌面角色扮演规则书中。在本图集中，他们可以被视为海伍德最具代表性的力量之一，其力量来自家庭生活的根基和地方的骄傲。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Valentinos' appearance in the tabletop books"]
+  },
+  "sixth-street": {
+    "summary": { "en": "6th Street is a gun-loving, patriotic gang in Santo Domingo, founded by veterans after the Fourth Corporate War as a neighbourhood watch.", "zh": "六街帮是圣多明戈的帮派，由第四次公司战争后的退伍老兵创立，最初是守望街区的组织。" },
+    "body": {
+      "en": "6th Street is a gang based in Santo Domingo, the industrial district of the south-east. It was founded by veterans after the Fourth Corporate War, and it began as a neighbourhood watch that looked after the streets where its members lived.\n\nOver time the group became a gun-loving and openly patriotic gang. Its members are proud of their military background and carry weapons as part of the group's identity. They hold ground in Arroyo and Rancho Coronado, and they clash with the Valentinos in the nearby streets of Vista del Rey.\n\n6th Street shows how a defensive community effort can change into a harder, more militant force. Its history is one of the clearest examples in the south-east of how the aftermath of the corporate wars shaped the city's street life.",
+      "zh": "六街帮是位于东南部工业区圣多明戈的帮派。它由第四次公司战争后的退伍老兵创立，最初是守望街区的组织，负责照看成员居住的街道。\n\n随着时间推移，这个帮派变成了热衷枪械、高调宣扬爱国情怀的团体。成员以军旅背景为荣，携带武器也是其身份的一部分。他们盘踞在阿罗约和科罗纳多牧场，并在邻近维斯塔德雷的街道上与瓦伦蒂诺帮冲突。\n\n六街帮说明一个防御性的社区互助组织如何转变为更强硬的武装力量。在圣多明戈，它的历史是公司战争余波如何塑造城市街头生活的清晰例子之一。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "animals": {
+    "summary": { "en": "The Animals are a Pacifica gang of muscle-boosted fighters who use hormone and steroid enhancements and also hire out as bodyguards.", "zh": "动物帮是太平洲的打手帮派，成员借助激素和类固醇强化体格，也受雇充当保镖。" },
+    "body": {
+      "en": "The Animals are a gang of fighters based in Pacifica, the south-western coastal district that was left unfinished after its resort plans collapsed. Their members use hormone and steroid enhancements to build up their bodies, and the gang is known for its aggressive reputation.\n\nThe Animals hold ground in Coastview and West Wind Estate, where abandoned hotels and rough housing blocks give them room to operate. Beyond their own territory, they also hire out as bodyguards, which turns their physical strength into a service that others can pay for.\n\nThe gang also appears in the tabletop books. In the atlas it is best seen as one of Pacifica's defining groups, a reminder of how the district's unfinished promise fell into the hands of people who rely on force.",
+      "zh": "动物帮是位于太平洲的一个打手帮派。太平洲是西南海岸的区域，度假区计划破产后留下了许多未完工的建筑。帮派成员借助荷尔蒙和类固醇来强化肌肉，其好斗的名声在外。\n\n动物帮的地盘在海景和西风庄园，这里被遗弃的酒店和简陋的住宅区为他们提供了活动空间。除了控制地盘，他们还为人充当保镖，把体力变成可以付费雇用的服务。\n\n该帮派同样出现在桌面规则书中。在本图集中，它可以被视为太平洲的代表性团体之一，也反映这片区域未竟的前景如何落入依赖暴力的人手中。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Animals' appearance in the tabletop books"]
+  },
+  "voodoo-boys": {
+    "summary": { "en": "The Voodoo Boys are a Haitian netrunner gang in Pacifica, fascinated by what lies beyond the Blackwall, the barrier at the edge of the digital world.", "zh": "巫毒帮是太平洲的海地裔网络黑客帮派，对黑墙另一边的世界充满好奇。" },
+    "body": {
+      "en": "The Voodoo Boys are a gang of netrunners, hackers who work inside computer networks, based in Pacifica, the unfinished south-western coastal district. Their members are of Haitian heritage, and the gang is known for its close interest in the digital world.\n\nThe gang holds ground in Coastview and West Wind Estate, where abandoned buildings and poor housing blocks share the streets with the Animals. Its main preoccupation is the Blackwall, the barrier that separates the human net from the rogue artificial intelligences beyond it, and the question of what lies on the other side. That fascination drives much of the gang's work and its reputation among other hackers.\n\nThe Voodoo Boys also appear in an earlier form in the tabletop books. In the atlas they are best understood as one of the more unusual groups on Pacifica's shore, a gang whose obsession with the unknown sets it apart from the more physical groups around it.",
+      "zh": "巫毒帮是一个网络黑客帮派，成员都是能在计算机网络中潜入工作的网络黑客。帮派基地位于太平洲，这是西南海岸一个尚未完工的区域。成员多为海地裔，帮派以对数字世界的密切关注而闻名。\n\n帮派的地盘在海景和西风庄园，这里废弃的建筑和破败的住宅区与动物帮共享街道。他们最关心的是黑墙，即把人类网络与其外的失控人工智能隔开的屏障，以及墙的另一边究竟有什么。这种痴迷驱动着他们的大部分行动，也塑造了他们在黑客圈中的名声。\n\n巫毒帮在早期的桌面规则书中也以不同形式出现过。在本图集中，他们是太平洲海岸上较为特别的团体之一，其对未知的执着使其有别于周围更依赖体力的帮派。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": ["Blackwall as a barrier against rogue AIs", "Voodoo Boys' earlier form in the tabletop books"]
+  },
+  "mox": {
+    "summary": { "en": "The Mox are a gang formed to protect sex workers after the death of Elizabeth Pharaoh, and they are based at Lizzie's Bar in Kabuki.", "zh": "莫克斯帮在伊丽莎白·法老（丽兹）去世后组建，以保护歌舞伎町的性工作者为宗旨。" },
+    "body": {
+      "en": "The Mox are a gang in Kabuki, the crowded Watson neighbourhood known for its night market and its sprawl of cheap entertainment. The group was formed to protect sex workers after the death of Elizabeth Pharaoh, known as Lizzie, whose name is now tied to the bar the gang uses as its base.\n\nLizzie's Bar is a braindance bar, a venue where people pay to experience recorded sensations. The Mox protect it, and it serves as a place where sex workers can work under the gang's protection. In a neighbourhood where such protection is scarce, the bar is one of the few places that workers can count on.\n\nThe Mox are one of several groups in Kabuki, and their story shows how a community of workers can organise around the need for security. Their history is a reminder that the vice trade in Night City often depends on who is willing to keep its workers safe.",
+      "zh": "莫克斯帮是歌舞伎町的一个帮派。歌舞伎町是沃森的人口稠密街区，以夜市和廉价娱乐闻名。这个帮派是在伊丽莎白·法老（人称丽兹）去世后组建的，目的是保护当地的性工作者。\n\n丽兹酒吧是帮派的据点，也是一家超梦酒吧，人们付费体验录制的感官内容。帮派保护着这里，使其成为性工作者可以在庇护下工作的场所。在一个这类保护稀缺的街区，这里是工作者较能依靠的少数地方之一。\n\n莫克斯帮是歌舞伎町的众多团体之一，其历史说明，劳动者群体如何围绕安全需要组织起来。它也提醒人们，夜之城的性产业往往取决于谁愿意保护其中的工作者。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "scavengers": {
+    "summary": { "en": "The Scavengers are loose gangs found across Night City that kidnap people and sell their cyberware and organs.", "zh": "清道夫是遍布夜之城的松散帮派，以绑架他人并出售其义体与器官为业。" },
+    "body": {
+      "en": "The Scavengers are not one organisation but a loose set of gangs found across Night City. Their trade is kidnapping: they seize people and remove their cyberware and organs to sell. It is a brutal trade, and the threat it poses is felt across many districts.\n\nScavenger groups have been found in several parts of the city, including Little China and the Arasaka Waterfront. Their scattered nature makes them difficult to track, so the threat they pose is spread out rather than tied to one fixed place.\n\nThe Scavengers are a grim part of life in Night City, and their trade shows how a market for body parts can reach into the lives of ordinary people. The subject is dark, and the atlas treats it briefly and factually.",
+      "zh": "清道夫并非单一组织，而是遍布夜之城的一批松散帮派。他们的行当是绑架：抓走他人，取出其义体和器官进行出售。这是残酷的行当，其威胁遍及许多街区。\n\n清道夫的踪迹见于城中多个区域，包括小中国和荒坂港。由于他们分散而松散，很难追踪，其威胁因此分散在各处，而非集中于某一固定地点。\n\n清道夫是夜之城生活中阴暗的一面，其行当显示出对身体零件的黑市如何深入普通人的生活。本图集对此话题只做简要而客观的说明。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "wraiths": {
+    "summary": { "en": "The Wraiths are nomad raiders of the Badlands, former nomads turned bandits who act as rivals of the Aldecaldo clan.", "zh": "幽灵帮是恶土的劫掠者，原为游牧民，后转为匪徒，与阿德卡多部族为敌。" },
+    "body": {
+      "en": "The Wraiths are a band of raiders in the Badlands, the desert beyond Night City. They are former nomads who turned to banditry, and raiding has become their way of life in the wastes.\n\nTheir rivalry with the Aldecaldo clan is the defining feature of their story. Where the Aldecaldo are known for caravans, mechanics and trade, the Wraiths are feared by travellers who cross the desert. Their haunts include Jackson Plains and Rocky Ridge, where the roads are long and the settlements are few.\n\nThe Wraiths show how hard life in the Badlands can be. Their shift from nomadic life to raiding reflects the harsh conditions of the desert, and their presence reminds visitors that the open country is never fully safe.",
+      "zh": "幽灵帮是恶土中的一群劫掠者，恶土位于夜之城以外的沙漠地带。他们原本是游牧民，后来转向劫匪行当，在荒野中劫掠已成为他们的生活方式。\n\n他们与阿德卡多部族的敌对关系是其故事的核心。阿德卡多人以商队、机械维修和贸易闻名，而幽灵帮则让穿越沙漠的旅人心生畏惧。他们活动的地带包括杰克逊平原和岩脊，那里道路漫长，聚落稀少。\n\n幽灵帮说明在恶土生活之艰辛。他们从游牧生活转向劫掠，反映出沙漠的严酷条件，也提醒访客，开阔的荒野从来都不是完全安全的。"
+    },
+    "sources": ["cp2077"],
+    "uncertain": []
+  },
+  "barghest": {
+    "summary": { "en": "Barghest is the militia of Colonel Kurt Hansen, a group of ex-military mercenaries who rule Dogtown, the walled enclave in Pacifica.", "zh": "巴盖斯特是库尔特·汉森上校的民兵，由前军队佣兵组成，掌控太平洲的狗镇。" },
+    "body": {
+      "en": "Barghest is the militia of Colonel Kurt Hansen, a group of former military mercenaries. Its members hold Dogtown, the walled enclave inside Pacifica, and control much of the black market trade that passes through it.\n\nDogtown is run as a private domain under Hansen's authority. Its ruined stadium and its clubs, including Black Sapphire at the top of the Golden Pacific tower, all sit within territory the militia controls. The enclave's walls mark the edge of its power.\n\nBarghest appears in the 2023 expansion Phantom Liberty, which is set in Dogtown. For the atlas, the militia is one of the clearest examples of how armed groups can take control of a district that the city has left behind.",
+      "zh": "巴盖斯特是库尔特·汉森上校的民兵组织，成员多为前军队佣兵。他们控制着太平洲内有围墙的狗镇，以及经由此地流通的黑市交易。\n\n狗镇在汉森的权威下被当作私人地盘运营。这里废弃的体育场和夜店，包括金太平塔顶层的黑蓝宝石俱乐部，都处于民兵的控制之下。围墙划定了其权力的边界。\n\n巴盖斯特出现在2023年的扩展内容《自由幻影》中，故事就发生在狗镇。对本图集而言，这支民兵是武装团体如何占据被城市遗忘的街区的清晰例子之一。"
+    },
+    "sources": ["cp2077-pl"],
+    "uncertain": ["Chinese name for Kurt Hansen", "Chinese title for Phantom Liberty"]
+  },
+  "aldecaldos": {
+    "summary": { "en": "The Aldecaldos are a nomad family clan of the Badlands, known for caravans, mechanics and smuggling, and led by Saul and Panam Palmer in 2077.", "zh": "阿德卡多是恶土的游牧家族部族，以商队、机械维修和走私闻名。" },
+    "body": {
+      "en": "The Aldecaldos are a nomad clan of the Badlands, organised around family ties and a strong sense of honour. Their members travel in caravans across the desert, moving goods and people between the scattered settlements that lie beyond Night City.\n\nThe clan is known for its mechanics, who keep vehicles running in the harsh conditions of the wastes, and for its smuggling, which moves goods outside official channels. In 2077 the clan was led by Saul and Panam Palmer, who are central figures in its story.\n\nThe clan also has a history in the tabletop books. In the atlas, the Aldecaldos stand for the nomadic tradition of the Badlands, a way of life built on loyalty to family and the open road.",
+      "zh": "阿德卡多是恶土中的一个游牧部族，以家族纽带与荣誉感为核心。他们的成员以商队的形式穿越沙漠，在夜之城以外散布的聚落之间运送货物和人员。\n\n部族以机械维修闻名，他们能在荒野严酷的条件下维持车辆运转；同时也从事走私，将货物运至正规渠道之外。2077年，该部族由索尔和帕纳姆·帕尔默领导，两人是其故事中的核心人物。\n\n阿德卡多在桌面规则书中同样有其历史。在本图集中，他们代表恶土的游牧传统，一种以忠于家族和漫长公路为根基的生活方式。"
+    },
+    "sources": ["cp2077", "cp2020"],
+    "uncertain": ["Chinese names for Saul and Panam Palmer", "the clan's history in the tabletop books"]
+  },
+  "arasaka": {
+    "summary": { "en": "Arasaka is a Japanese megacorporation in security, banking and manufacturing, led by the Arasaka family under its patriarch Saburo Arasaka.", "zh": "荒坂是一家日本巨型企业，业务涵盖安保、银行和制造业，由荒坂家族掌控。" },
+    "body": {
+      "en": "Arasaka is a Japanese megacorporation active in security, banking and manufacturing. It is led by the Arasaka family, with Saburo Arasaka as its patriarch, and its influence reaches far beyond its home country into the life of Night City.\n\nIn the city, the company's most visible presence was its tower in Corpo Plaza, the headquarters at the heart of City Center. That tower was destroyed by a small nuclear device during a raid in 2023 in the Fourth Corporate War. A new tower stands on the plaza by 2077, and the company also holds the Arasaka Waterfront and the family's estate in North Oak.\n\nArasaka's rivalry with Militech is one of the defining conflicts of the city. The company lost its Night City tower in the war and returned to the city after the Unification War. For the atlas, Arasaka is a reminder of how corporate power can shape the streets of a city and the lives of those who live in it.",
+      "zh": "荒坂是一家日本巨型企业，业务涵盖安保、银行和制造业，由荒坂家族掌控，族长为荒坂三郎。其影响力远超日本本土，深入夜之城居民的生活。\n\n在夜之城，公司最显眼的存在是位于市中心公司广场的总部大楼。第四次公司战争期间，一次突袭中使用小型核装置将其摧毁。之后公司在广场上重建，到2077年，那里已矗立起新的荒坂塔。荒坂港与北橡区的家族庄园也是其在城中的重要据点。\n\n荒坂与军用科技的对立，是夜之城的主要冲突之一。公司在战争中失去了城中大楼，统一战争之后重新回到这座城市。对本图集而言，荒坂说明企业权力如何塑造城市的街道和其中居民的生活。"
+    },
+    "sources": ["cp2077", "cp-red"],
+    "uncertain": ["Arasaka's return to the city after the Unification War"]
+  },
+  "militech": {
+    "summary": { "en": "Militech is an American arms and military megacorporation, Arasaka's great rival, tied to the New United States government and with offices in Corpo Plaza.", "zh": "军用科技是美国的军火与军事巨型企业，是荒坂的最大竞争对手。" },
+    "body": {
+      "en": "Militech is an American arms and military megacorporation. It makes weapons and equipment for military and security use, and it is widely known as the great rival of Arasaka in the business of corporate power.\n\nIts ties to the New United States government link it closely to the state and its armed forces. In Night City, the company has offices in Corpo Plaza, the square of corporate towers at the heart of City Center, a plaza that is heavily policed and secured.\n\nThe rivalry between Militech and Arasaka helps explain much of the city's corporate politics. For the atlas, Militech stands for the military side of corporate power, a company that works closely with the state.",
+      "zh": "军用科技是一家美国的军火与军事巨型企业，为军事和安保用途生产武器与装备，是荒坂在企业权力竞争中的最大对手。\n\n军用科技与新美国政府联系紧密，这使其与国家和武装力量保持着密切的关系。在夜之城，公司在市中心的公司广场设有办公室，而该广场有严密的警务与企业安保。\n\n两家公司的对立，是理解城市企业政治的重要线索。对本图集而言，军用科技代表企业权力中的军事一面，是与国家保持紧密合作的公司。"
+    },
+    "sources": ["cp2077", "cp-red"],
+    "uncertain": []
+  }
+}

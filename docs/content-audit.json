@@ -1,0 +1,731 @@
+{
+ "totals": {
+  "sources": 9,
+  "claims": 83,
+  "claimLinks": 105,
+  "entities": 59,
+  "entities:district": 7,
+  "entities:subdistrict": 22,
+  "entities:water": 2,
+  "entities:building": 8,
+  "entities:venue": 5,
+  "entities:landmark": 2,
+  "entities:gang": 10,
+  "entities:nomads": 1,
+  "entities:corporation": 2,
+  "relations": 63,
+  "events": 9,
+  "eventPhases": 0,
+  "dispersals": 0,
+  "legs": 0,
+  "trees": 0,
+  "lineageNodes": 0,
+  "scales": 0,
+  "chronoUnits": 0,
+  "regionLayers": 0,
+  "regions": 0,
+  "regionAssignments": 0,
+  "frames": 2,
+  "ephemerides": 0
+ },
+ "coverage": [
+  {
+   "metric": "entities.name.en",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.name.zh",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.summary.en",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.summary.zh",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.body.en",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.body.zh",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.names",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.name.en.recorded",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.name.zh.recorded",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "events.title.en",
+   "have": 9,
+   "of": 9
+  },
+  {
+   "metric": "events.title.zh",
+   "have": 9,
+   "of": 9
+  },
+  {
+   "metric": "events.summary.en",
+   "have": 9,
+   "of": 9
+  },
+  {
+   "metric": "events.summary.zh",
+   "have": 9,
+   "of": 9
+  },
+  {
+   "metric": "dispersals.title.en",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "dispersals.title.zh",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "trees.title.en",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "trees.title.zh",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "lineageNodes.name.en",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "lineageNodes.name.zh",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "regionLayers.title.en",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "regionLayers.title.zh",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "regions.name.en",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "regions.name.zh",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "claims.statement.en",
+   "have": 83,
+   "of": 83
+  },
+  {
+   "metric": "claims.statement.zh",
+   "have": 83,
+   "of": 83
+  },
+  {
+   "metric": "entities.body",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "entities.claims",
+   "have": 59,
+   "of": 59
+  },
+  {
+   "metric": "events.claims",
+   "have": 9,
+   "of": 9
+  },
+  {
+   "metric": "dispersals.claims",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "relations.claims",
+   "have": 22,
+   "of": 63
+  },
+  {
+   "metric": "regionLayers.claims",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "regionAssignments.claims",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "lineageNodes.claims",
+   "have": 0,
+   "of": 0
+  },
+  {
+   "metric": "claims.located",
+   "have": 0,
+   "of": 83
+  },
+  {
+   "metric": "sources.cited",
+   "have": 6,
+   "of": 9
+  },
+  {
+   "metric": "claims.used",
+   "have": 83,
+   "of": 83
+  }
+ ],
+ "issues": [
+  {
+   "code": "unused-source",
+   "severity": "warning",
+   "path": "sources/cdpr-fcg",
+   "message": "source cdpr-fcg is cited by no claim"
+  },
+  {
+   "code": "unused-source",
+   "severity": "warning",
+   "path": "sources/rtg-hcp",
+   "message": "source rtg-hcp is cited by no claim"
+  },
+  {
+   "code": "unused-source",
+   "severity": "warning",
+   "path": "sources/cp2013",
+   "message": "source cp2013 is cited by no claim"
+  },
+  {
+   "code": "dangling-ref",
+   "severity": "warning",
+   "ref": "map",
+   "path": "claims/claim-map-editorial",
+   "message": "subject map is not defined in this pack"
+  },
+  {
+   "code": "dangling-ref",
+   "severity": "warning",
+   "ref": "turf",
+   "path": "claims/claim-turf-author-setting",
+   "message": "subject turf is not defined in this pack"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "arasaka-waterfront",
+   "path": "entities/arasaka-waterfront/names/1",
+   "message": "\"荒坂港\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "charter-hill",
+   "path": "entities/charter-hill/names/1",
+   "message": "\"宪章山\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "north-oak",
+   "path": "entities/north-oak/names/1",
+   "message": "\"北橡区\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "corpo-plaza",
+   "path": "entities/corpo-plaza/names/1",
+   "message": "\"公司广场\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "downtown",
+   "path": "entities/downtown/names/1",
+   "message": "\"闹市区\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "wellsprings",
+   "path": "entities/wellsprings/names/1",
+   "message": "\"韦尔斯普林斯\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "the-glen",
+   "path": "entities/the-glen/names/1",
+   "message": "\"峡谷\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "vista-del-rey",
+   "path": "entities/vista-del-rey/names/1",
+   "message": "\"维斯塔德雷\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "arroyo",
+   "path": "entities/arroyo/names/1",
+   "message": "\"阿罗约\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "rancho-coronado",
+   "path": "entities/rancho-coronado/names/1",
+   "message": "\"科罗纳多牧场\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "coastview",
+   "path": "entities/coastview/names/1",
+   "message": "\"海景\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "west-wind-estate",
+   "path": "entities/west-wind-estate/names/1",
+   "message": "\"西风庄园\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "laguna-bend",
+   "path": "entities/laguna-bend/names/1",
+   "message": "\"拉古纳湾\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "rocky-ridge",
+   "path": "entities/rocky-ridge/names/1",
+   "message": "\"岩脊\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "red-peaks",
+   "path": "entities/red-peaks/names/1",
+   "message": "\"红峰\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "jackson-plains",
+   "path": "entities/jackson-plains/names/1",
+   "message": "\"杰克逊平原\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "biotechnica-flats",
+   "path": "entities/biotechnica-flats/names/1",
+   "message": "\"生物技术平原\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "north-bay",
+   "path": "entities/north-bay/names/1",
+   "message": "\"沃森以北海湾\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "konpeki-plaza",
+   "path": "entities/konpeki-plaza/names/1",
+   "message": "\"紺碧广场\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "megabuilding-h10",
+   "path": "entities/megabuilding-h10/names/1",
+   "message": "\"H10 巨构大楼\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "lizzies-bar",
+   "path": "entities/lizzies-bar/names/1",
+   "message": "\"丽兹酒吧\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-market",
+   "path": "entities/kabuki-market/names/1",
+   "message": "\"歌舞伎町市场\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "all-foods-plant",
+   "path": "entities/all-foods-plant/names/1",
+   "message": "\"全食工厂\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "totentanz",
+   "path": "entities/totentanz/names/1",
+   "message": "\"死亡之舞\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "jig-jig-street",
+   "path": "entities/jig-jig-street/names/1",
+   "message": "\"唧唧街\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "clouds",
+   "path": "entities/clouds/names/1",
+   "message": "\"云顶\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "arasaka-estate",
+   "path": "entities/arasaka-estate/names/1",
+   "message": "\"荒坂庄园\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "columbarium",
+   "path": "entities/columbarium/names/1",
+   "message": "\"北橡骨灰堂\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "city-hall",
+   "path": "entities/city-hall/names/1",
+   "message": "\"市政厅\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "black-sapphire",
+   "path": "entities/black-sapphire/names/1",
+   "message": "\"黑蓝宝石\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "sunset-motel",
+   "path": "entities/sunset-motel/names/1",
+   "message": "\"日落汽车旅馆\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "wraiths",
+   "path": "entities/wraiths/names/1",
+   "message": "\"幽灵帮\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "barghest",
+   "path": "entities/barghest/names/1",
+   "message": "\"巴盖斯特\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/northside--part-of--watson",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arasaka-waterfront--part-of--watson",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/little-china--part-of--watson",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki--part-of--watson",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/japantown--part-of--westbrook",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/charter-hill--part-of--westbrook",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/north-oak--part-of--westbrook",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/corpo-plaza--part-of--city-center",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/downtown--part-of--city-center",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/wellsprings--part-of--heywood",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/the-glen--part-of--heywood",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/vista-del-rey--part-of--heywood",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arroyo--part-of--santo-domingo",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/rancho-coronado--part-of--santo-domingo",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/dogtown--part-of--pacifica",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/coastview--part-of--pacifica",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/west-wind-estate--part-of--pacifica",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/laguna-bend--part-of--badlands",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/rocky-ridge--part-of--badlands",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/red-peaks--part-of--badlands",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/jackson-plains--part-of--badlands",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/biotechnica-flats--part-of--badlands",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arasaka-tower--part-of--corpo-plaza",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/konpeki-plaza--part-of--corpo-plaza",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/afterlife--part-of--little-china",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/megabuilding-h10--part-of--little-china",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/lizzies-bar--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-market--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/all-foods-plant--part-of--northside",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/totentanz--part-of--northside",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/jig-jig-street--part-of--japantown",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/clouds--part-of--japantown",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arasaka-estate--part-of--north-oak",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/columbarium--part-of--north-oak",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/city-hall--part-of--the-glen",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/black-sapphire--part-of--dogtown",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/sunset-motel--part-of--rocky-ridge",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arasaka--present-in--corpo-plaza",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arasaka--present-in--arasaka-waterfront",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/arasaka--present-in--north-oak",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/militech--present-in--corpo-plaza",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "orphan-entity",
+   "severity": "info",
+   "ref": "pacific-ocean",
+   "path": "entities/pacific-ocean",
+   "message": "entity pacific-ocean is linked by no relation, event, dispersal, lineage, region or attribute"
+  }
+ ]
+}

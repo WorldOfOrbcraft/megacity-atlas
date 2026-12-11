@@ -1,0 +1,122 @@
+{
+ "city-center": {
+  "summary": {
+   "en": "City Center is the corporate core of Night City, where Corpo Plaza's towers stand beside the commercial blocks of Downtown, rebuilt after a nuclear blast in 2023.",
+   "zh": "市中心是夜之城的企业核心，公司广场林立着企业塔楼，周边的闹市区则是商业街区，2023年的核爆摧毁旧荒坂塔后，这里得以重建。"
+  },
+  "body": {
+   "en": "City Center is the corporate heart of Night City. Its towers and offices house the headquarters of the city's major corporations, and the power of those companies shows in the architecture and the security. The district is split between Corpo Plaza, the square of corporate towers, and Downtown, the commercial blocks around it.\n\nIts recent history is marked by violence. In 2023, during the Fourth Corporate War, a small nuclear device destroyed the old Arasaka Tower, and the area was rebuilt around a new tower. In the tabletop game’s 2045 the ruined centre is still an irradiated, largely abandoned zone; by the video game’s 2077 it has been rebuilt as the city’s corporate showpiece.\n\nToday the square is heavily policed and secured by corporate guards, and it serves as the city's symbolic centre of power. Office workers, shoppers and security teams share its streets, which makes City Center one of the most closely watched places in the city.",
+   "zh": "市中心是夜之城的企业心脏。这里的塔楼与办公楼是城中主要企业的总部所在，权势从建筑与安保中都能看出。区域分为公司广场与其周边的闹市区，前者是企业塔楼的集中之地，后者则是办公、购物与餐饮的商业街区。\n\n这里的近代历史充满暴力。2023年，在第四次公司战争期间，一枚小型核装置摧毁了旧荒坂塔，此后这片区域围绕新塔重建。在桌游的 2045 年，被毁的市中心仍是受辐射、大多无人居住的区域；到电子游戏的 2077 年，它已重建为城市的企业门面。\n\n如今公司广场戒备森严，由企业安保看守，是城市权力的象征之地。上班族、购物者与安保人员共享这些街道，使市中心成为城中最受关注的地方之一。"
+  },
+  "sources": [
+   "cp2077",
+   "cp-red"
+  ]
+ },
+ "north-oak": {
+  "summary": {
+   "en": "North Oak is a hillside quarter of mansions behind security for the city's wealthy elite, with the Arasaka estate, celebrity villas and a memorial columbarium.",
+   "zh": "北橡区是威斯布鲁克的山坡街区，有受安保看守的豪宅，是城中富裕精英的居所，荒坂庄园、名人别墅与骨灰堂都在此。"
+  },
+  "body": {
+   "en": "North Oak climbs the hills of Westbrook, a quarter of mansions built for the city's rich elite. Its streets are guarded, and access to the larger houses is controlled by private security, so the area feels separate from the busy districts below.\n\nThe quarter holds the Arasaka family estate, one of the most heavily guarded residences in the city. The area also contains celebrity villas and the North Oak Columbarium, a memorial building with urn halls where the dead are remembered.\n\nNorth Oak shows the private side of Night City's power, where the wealthy keep their homes and their dead in quiet, secured spaces.",
+   "zh": "北橡区沿山坡而上，是威斯布鲁克的豪宅区，为城中的富裕精英而建。街道有安保把守，大宅的出入也受私人保安控制，这里与下方繁忙的街区显得十分隔绝。\n\n这里有荒坂家族的庄园，是城中戒备最森严的宅邸之一。这一带还有名人别墅，以及北橡骨灰堂这座纪念建筑，内有存放骨灰的厅堂，供人追思逝者。\n\n北橡区体现了夜之城权力的私密一面，富人把住所与逝者安置在安静而受看守的空间里。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ },
+ "arasaka-estate": {
+  "summary": {
+   "en": "The Arasaka estate is the heavily guarded family residence of the Arasaka family in North Oak, Westbrook.",
+   "zh": "荒坂庄园是荒坂家族位于威斯布鲁克北橡区的戒备森严的住所。"
+  },
+  "body": {
+   "en": "The Arasaka estate is the family residence of the Arasaka family, set in North Oak, the hillside quarter of Westbrook. The estate is heavily guarded, reflecting the family's position at the top of the corporate world. Its grounds are kept private and out of reach of ordinary residents.\n\nNorth Oak is known for mansions behind security for the city's wealthiest families, and the estate is among the most closely watched of them. Its position on the hill gives it a view over the city below, which suits a family that has long held the corporation.\n\nThe estate shows the private side of a corporation whose towers dominate the city centre: the family that leads it lives apart, on the hill, behind its own guards.",
+   "zh": "荒坂庄园是荒坂家族的住所，位于威斯布鲁克的山坡街区北橡区。庄园戒备森严，反映了这个家族在企业世界中的顶端地位。庄园的范围保持私密，普通居民无法靠近。\n\n北橡区以山坡上的豪宅著称，这些豪宅都有安保把守，服务于城中最富有的家族，荒坂庄园是其中最受关注的一座。庄园位于山坡上，俯瞰下方的城市，也与这个家族长期掌控公司的地位相称。\n\n庄园展现了这家公司私密的一面：它的高楼主宰着市中心，而执掌它的家族却住在山上，远离人群，由自己的卫队守护。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ },
+ "arasaka-tower": {
+  "summary": {
+   "en": "Arasaka Tower, the corporation's headquarters in Corpo Plaza, was destroyed in a 2023 nuclear raid and later replaced by a new tower on the same square.",
+   "zh": "荒坂塔是荒坂公司在公司广场的总部，2023年在核袭击中被毁，之后同一广场上建起了新塔。"
+  },
+  "body": {
+   "en": "Arasaka Tower was the headquarters of the Arasaka corporation in Corpo Plaza, the square of corporate towers at the heart of City Center. It stood as a symbol of the company's power over the city's business and security. During the Fourth Corporate War, a small nuclear device was used against it in a raid in 2023, and the old tower was destroyed in the attack.\n\nThe raid is one of the defining events of the period. In the 2077 setting, Johnny Silverhand is tied to the attack, and the rivalry between Arasaka and its enemies continued for years afterwards. In the tabletop game’s 2045 the ruined blocks around it are the irradiated “Hot Zone”.\n\nBy 2077 a new Arasaka tower stands on the same plaza, a sign that the corporation had returned to the heart of Night City. The new building keeps the square's role as a place of heavy policing and corporate security.",
+   "zh": "荒坂塔曾是荒坂公司在公司广场的总部，公司广场是市中心的企业高楼群。大楼象征着荒坂对城市商业与安保的掌控。在第四次公司战争期间，2023年的一次袭击中，一枚小型核装置被用于攻击这座大楼，旧塔因此被毁。\n\n这次袭击是那段时期最重要的事件之一。在2077年的故事背景中，强尼·银手与这次袭击有关，此后荒坂与其对手的敌对关系持续了多年。在桌游的 2045 年，周边被毁的街区是受辐射的“热区”。\n\n到2077年，同一广场上已矗立起一座新的荒坂大楼，象征公司重新回到夜之城的中心。新大楼延续了这片广场的角色，依旧是重兵把守、由企业安保严密看护的地方。"
+  },
+  "sources": [
+   "cp2077",
+   "cp-red",
+   "firestorm"
+  ]
+ },
+ "maelstrom": {
+  "summary": {
+   "en": "Maelstrom is a Watson gang whose members are known for heavy, extreme cyberware modifications that set them apart in Northside.",
+   "zh": "漩涡帮是沃森北区的帮派，成员以大量激进的义体改造著称。"
+  },
+  "body": {
+   "en": "Maelstrom is a gang based in Northside, the industrial north shore of Watson. Its members are known for replacing much of their bodies with cybernetic parts, pushing body modification further than most people in the city would consider. Their chrome-heavy look is both a statement of identity and a warning to rivals.\n\nThe gang holds ground in Northside's factories, warehouses and nightclubs. Its territory includes the abandoned All Foods plant, and its club Totentanz gives it a visible place in the neighbourhood's nightlife.\n\nIt is one of Watson's most recognisable street groups, a reminder of how far some people in Night City go to remake themselves.",
+   "zh": "漩涡帮是以北区为据点的帮派，北区是沃森北部的工业海岸。成员大多用义体替换身体的大部分部位，改造之激进，远超城中多数人的想象。他们金属感十足的外观既是身份的宣示，也是给对手的警告。\n\n这个帮派控制着北区的工厂、仓库和夜店。其势力范围包括被废弃的全食工厂，旗下的死亡之舞俱乐部也让它在本地夜生活中占有显眼的位置。\n\n它是沃森最易辨认的街头团体之一，也是夜之城有人为了重塑自我而走向极端的一个缩影。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ },
+ "red-peaks": {
+  "summary": {
+   "en": "A part of the Badlands further east of the city, a landscape of red rock hills and open desert.",
+   "zh": "荒原中位于城市更东侧的一段，红色岩石丘陵与开阔沙漠交错。"
+  },
+  "body": {
+   "en": "Red Peaks is a part of the Badlands that lies further east than the nearer desert areas. Its landscape is made of hills of red rock and open desert, which gives the area a distinct colour compared with the flatter land around it.\n\nThe Aldecaldos nomad clan is associated with this part of the desert. Nomadic life in the Badlands depends on movement and trade across a wide and dry landscape.\n\nThe Badlands are wide and varied, with more than one kind of terrain beyond the city; the position of Red Peaks on this map is approximate.",
+   "zh": "红峰是荒原中位于较近沙漠地带更东边的一段，地貌由红色岩石丘陵与开阔沙漠构成，与周围较平坦的土地相比颜色格外分明。\n\n阿德卡多游牧家族与这一带沙漠有关。荒原中的游牧生活依赖于在广阔干燥的地貌中迁移与交易。\n\n恶土广阔而多变，城外不止一种地形；红峰在本图上的位置仅为大致示意。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ },
+ "jackson-plains": {
+  "summary": {
+   "en": "A part of the Badlands to the south-east of the city, an area of open desert plains with wide, flat ground under the sky.",
+   "zh": "夜之城东南方向荒原的一段，是开阔的沙漠平原，地面平坦延展。"
+  },
+  "body": {
+   "en": "Jackson Plains is a part of the Badlands to the south-east of Night City. It is an area of open desert plains, where the land stretches wide and flat under the sky, and it sits among the other arid districts that surround the city.\n\nThe Wraiths, the nomad raiders of the Badlands, are associated with this area, as they are with Rocky Ridge. Their presence means the plains are a place where raiding and travel both happen across open ground.\n\nThe Badlands are not one place but a wide region of different landscapes, many of them shaped by war and by corporate agriculture spreading across the desert.",
+   "zh": "杰克逊平原是夜之城以东南方向荒原的一段，是开阔的沙漠平原。土地在天空下向远方平缓延伸，与围绕城市的其他干旱地区相邻。\n\n幽灵帮是荒原中的游牧劫掠者，他们也与岩脊有关，在这一带同样活动。他们的存在意味着，这片平原上劫掠与行旅都在开阔的地面上发生。\n\n恶土并非一处地方，而是由各种不同地貌组成的广阔区域，其中许多地方受战争与蔓延于沙漠之上的企业农业塑造。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ },
+ "pacific-ocean": {
+  "summary": {
+   "en": "The ocean west of Night City, facing the coasts of Pacifica and Heywood, whose shores carry some pollution.",
+   "zh": "夜之城以西的大洋，面向太平洲与海伍德的海岸，沿岸存在一定污染。"
+  },
+  "body": {
+   "en": "The Pacific Ocean lies west of Night City, and it is the body of water that the city's western districts face. Pacifica and Heywood both look out over its waters, and the coastline shapes how these districts developed.\n\nThe shore has suffered from pollution. The coast carries the marks of the city's industry and neglect, and its beaches and piers reflect the troubled history of the districts facing it.\n\nThe ocean frames the western edge of the city and reminds readers that Night City's coastal districts have long been shaped by the water beside them.",
+   "zh": "太平洋位于夜之城以西，是城市西部各区所面对的水域。太平洲与海伍德都面向它的海水，海岸线塑造了这些街区的发展方式。\n\n海岸一带受到污染之苦。海岸带着城市工业与忽视的痕迹，其海滩与码头也映照出面向大海的街区那段动荡的历史。\n\n大洋构成了城市的西部边界，也提醒读者，夜之城的沿海街区长期以来受到身旁水域的塑造。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ },
+ "laguna-bend": {
+  "summary": {
+   "en": "A stretch of the Badlands north of the city, where a reservoir and dam bring a rare hint of water to the desert.",
+   "zh": "夜之城以北荒原的一段，水库与堤坝为沙漠带来难得的水域。"
+  },
+  "body": {
+   "en": "Laguna Bend is a part of the Badlands north of Night City, the arid desert that lies beyond the city limits. Its name points to water, and the area is linked with a reservoir and a dam, which stand out against the dry land around them.\n\nThe Badlands have been shaped by war, drought and corporate agriculture, and Laguna Bend shares that history. Water is scarce across most of the desert, so a reservoir in this land is a notable feature for anyone who travels or lives nearby.\n\nIts position on this map is approximate: it is one part of the wider desert rather than a precisely mapped place. It is a reminder that even in the Badlands, water is one of the things that matters most.",
+   "zh": "拉古纳湾是夜之城以北荒原的一段，那片干旱的沙漠位于城市边界之外。它的名字与水有关，该地区与一座水库和一道堤坝相连，在周围干燥的土地上格外显眼。\n\n荒原的形成经历了战争、干旱与企业农业的改造，拉古纳湾也分享着这段历史。沙漠的大部分地区缺水，因此这里的水库对于途经或居住在附近的人来说是显著的存在。\n\n它在本图上的位置只是大致示意，应理解为广阔沙漠的一部分，而非精确标注的地点。它提醒人们，即使在荒原之中，水也是最重要的东西之一。"
+  },
+  "sources": [
+   "cp2077"
+  ]
+ }
+}
