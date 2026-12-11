@@ -2,19 +2,7 @@
 // d3 they use; copySharedChunks copies small chunks that only on-demand chunks share into each of them; and
 // firstScreenGuard fails the build if a module that only import() reaches lands in the shell's chunks.
 import { copySharedChunks, firstScreenGuard, splitModules } from '@dajiaohuang/orbcraft/bundler'
-import { gzipSync } from 'node:zlib'
 import { defineConfig, type Plugin, type Rollup } from 'vite'
-
-// Hosts compress text types only: the built .bin assets are stored gzipped and src/map/atlas.ts inflates them with
-// the browser's DecompressionStream (the dev server serves the plain files, which the loader takes as they are).
-function gzipBinaryAssets(): Plugin {
-  return {
-    name: 'megacity-gzip-binary-assets', apply: 'build',
-    generateBundle(_options, bundle) {
-      for (const item of Object.values(bundle)) if (item.type === 'asset' && item.fileName.endsWith('.bin')) item.source = gzipSync(item.source, { level: 9 })
-    },
-  }
-}
 
 // Each page is its own chunk behind the shell. So that the first screen does not wait for the shell to run before
 // it fetches its page, the built index.html starts the route's chunks from an inline script as module preloads, and
@@ -59,6 +47,6 @@ function routePreload(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [splitModules(), copySharedChunks(), firstScreenGuard(), routePreload(), gzipBinaryAssets()],
+  plugins: [splitModules(), copySharedChunks(), firstScreenGuard(), routePreload()],
   build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false } },
 })

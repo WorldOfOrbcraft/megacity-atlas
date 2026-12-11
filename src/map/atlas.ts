@@ -1,6 +1,5 @@
 // Loads the built atlas: the partition (sub-districts and districts on shared arcs, with levels of detail) and the
-// gang turf overlay. The build stores both .bin files gzipped (hosts compress text types only); the dev server
-// serves them plain.
+// gang turf overlay. The host sends them Brotli-compressed (orbcraft-site precompress, as the scripts).
 import { decodeRecords, decodeRegionTopology, type DetailLevels, type RegionTopology } from '@dajiaohuang/orbcraft/content'
 import atlasUrl from './city.bin?url'
 import turfUrl from './turf.bin?url'
@@ -12,10 +11,7 @@ export interface Atlas { topology: RegionTopology; detail?: DetailLevels; turf: 
 async function bytes(url: string): Promise<Uint8Array> {
   const response = await fetch(url)
   if (!response.ok) throw Error(`${url}: ${response.status}`)
-  const raw = new Uint8Array(await response.arrayBuffer())
-  if (raw[0] !== 0x1f || raw[1] !== 0x8b) return raw
-  const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
-  return new Uint8Array(await new Response(stream).arrayBuffer())
+  return new Uint8Array(await response.arrayBuffer())
 }
 
 let atlas: Promise<Atlas> | undefined

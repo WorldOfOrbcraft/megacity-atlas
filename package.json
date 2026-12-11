@@ -8,15 +8,17 @@
     "build": "bun scripts/build-content.ts && tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
-    "check": "bun run typecheck && bun scripts/build-map.ts --verify && bun scripts/build-content.ts && bun scripts/vercel-json.ts --check && bun test tests",
+    "check": "bun run typecheck && bun scripts/build-map.ts --verify && bun scripts/build-content.ts && orbcraft-site vercel --check && bun test tests",
     "test": "bun test tests",
     "map:build": "bun scripts/build-map.ts",
     "content:import": "bun scripts/import-drafts.ts",
     "content:build": "bun scripts/build-content.ts",
-    "precompress": "bun scripts/precompress.ts dist",
+    "precompress": "orbcraft-site precompress",
     "size": "bun scripts/first-screen-size.ts dist",
-    "smoke": "bun scripts/smoke.ts",
-    "perf": "bun scripts/perf/measure.ts"
+    "smoke": "orbcraft-site smoke",
+    "site:check": "orbcraft-site check",
+    "serve": "orbcraft-site serve",
+    "perf": "orbcraft-phone-perf --pages /,/entries/afterlife,/chronicle --mark map-drawn"
   },
   "dependencies": {
     "@dajiaohuang/orbcraft": "file:vendor/dajiaohuang-orbcraft-0.17.0.tgz",
