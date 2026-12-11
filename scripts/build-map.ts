@@ -89,7 +89,7 @@ const groupLayer: RegionLayer = {
   id: 'districts', title: { en: 'Districts of the city (2077 era)', zh: '城市城区（2077 年代）' }, frame: 'earth', claims: ['claim-map-editorial'],
 }
 
-const topology = buildRegionTopology([regionLayer, groupLayer], { ringStarts: false })
+const topology = buildRegionTopology([regionLayer, groupLayer])
 const detail = rankRegionTopology(topology, [...DETAIL_TOLERANCES])
 const atlas = encodeRegionTopology(topology, { digits: 6, detail })
 

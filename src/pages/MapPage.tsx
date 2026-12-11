@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GeoProjection } from 'd3-geo'
 import { matchZoom, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
-import { regionBounds, regionLayerBounds, topologyToLayers, type ContentEntity, type Region, type RegionInfo } from '@dajiaohuang/orbcraft/content'
+import { topologyBounds, type ContentEntity, type Region, type RegionInfo } from '@dajiaohuang/orbcraft/content'
 import { graticule, graticuleLabels } from '@dajiaohuang/orbcraft/guides'
 import { layoutLabels, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
 import { createRegionPainter, featurePaths, pickFirst, pointInView, pointPicker, regionPicker, type Picker, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
@@ -82,8 +82,9 @@ export default function MapPage() {
   // Bounds on Earth of the whole map and of each sub-district and district, for fitting the camera.
   const bounds = useMemo(() => {
     if (!atlas) return null
-    const layers = topologyToLayers(atlas.topology)
-    return { home: regionLayerBounds(layers[0]) as Bounds, of: new Map(layers.flatMap(layer => layer.regions.map(region => [region.id, regionBounds(region) as Bounds]))) }
+    const { layers } = topologyBounds(atlas.topology)
+    const home = topologyBounds(atlas.topology, 0).bounds as Bounds
+    return { home, of: new Map(atlas.topology.layers.flatMap((layer, i) => layer.regions.map((region, j) => [region.id, layers[i][j] as Bounds]))) }
   }, [atlas])
 
   const painters = useMemo(() => atlas && {
