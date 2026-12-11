@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GeoProjection } from 'd3-geo'
 import { matchZoom, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
-import type { ContentEntity, Region, RegionInfo } from '@dajiaohuang/orbcraft/content'
+import { regionBounds, regionLayerBounds, topologyToLayers, type ContentEntity, type Region, type RegionInfo } from '@dajiaohuang/orbcraft/content'
 import { graticule, graticuleLabels } from '@dajiaohuang/orbcraft/guides'
 import { layoutLabels, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
 import { createRegionPainter, featurePaths, pickFirst, pointInView, pointPicker, regionPicker, type Picker, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
@@ -51,8 +51,9 @@ const shade = (hex: string, id: string) => {
 }
 
 const PLACE_RANK: Record<string, number> = { building: 0, venue: 1, landmark: 1 }
-/** The plane's extent in degrees of arc (28 km by 24 km): at zoom z a degree is about 256 · 2^z / 360 pixels. */
-const fitZoom = (width: number, height: number) => Math.log2(Math.min(width * 0.96 / 0.25, height * 0.96 / 0.2) * 360 / 256) - 0.15
+/** Pixels kept clear round the city when the map fits it, and round a district zoomed to. */
+const HOME_MARGIN = 8, FOCUS_MARGIN = 32
+type Bounds = [number, number, number, number]
 
 interface Selection { id: string; kind: 'region' | 'place' }
 
@@ -78,6 +79,13 @@ export default function MapPage() {
     loadOutline().then(setOutline, e => setError(String(e)))
   }, [])
 
+  // Bounds on Earth of the whole map and of each sub-district and district, for fitting the camera.
+  const bounds = useMemo(() => {
+    if (!atlas) return null
+    const layers = topologyToLayers(atlas.topology)
+    return { home: regionLayerBounds(layers[0]) as Bounds, of: new Map(layers.flatMap(layer => layer.regions.map(region => [region.id, regionBounds(region) as Bounds]))) }
+  }, [atlas])
+
   const painters = useMemo(() => atlas && {
     regions: createRegionPainter(atlas.topology, { layer: 0, detail: atlas.detail }),
     groups: createRegionPainter(atlas.topology, { layer: 1, detail: atlas.detail }),
@@ -92,7 +100,7 @@ export default function MapPage() {
     .sort((a, b) => a.rank - b.rank), [outline])
 
   useEffect(() => {
-    if (!painters || !outline || !host.current || !canvas.current) return
+    if (!painters || !bounds || !outline || !host.current || !canvas.current) return
     const groupIds = atlas!.topology.layers[1].regions.map(r => r.id)
     const nameOf = (region: RegionInfo, l: Lang) => pick(region.name as { en: string; zh: string }, l)
     const extent: [[number, number], [number, number]] = [[PLANE_ON_GLOBE[0] - 0.3, PLANE_ON_GLOBE[1] - 0.2], [PLANE_ON_GLOBE[0] + 0.3, PLANE_ON_GLOBE[1] + 0.2]]
@@ -101,13 +109,26 @@ export default function MapPage() {
     let screenPlaces: ScreenPlace[] = []
     let drawn = false
     const rect = host.current.getBoundingClientRect()
-    const home = fitZoom(rect.width, rect.height)
+    const viewport = { width: rect.width, height: rect.height }
+    // The zoom at which the whole city fits, per projection and size: labels of sub-districts and minor places show
+    // half a level closer than that.
+    let fitted = { key: '', zoom: 0 }
+    const homeZoom = (projection: ProjectionId, width: number, height: number) => {
+      const key = `${projection} ${width} ${height}`
+      if (fitted.key !== key) fitted = { key, zoom: mapCameras(projection).fit!(bounds!.home, { width, height }, HOME_MARGIN).zoom }
+      return fitted.zoom
+    }
+    // ?focus=: a district or sub-district fills the view; a place is shown a little closer than the whole city.
     const focus = new URLSearchParams(location.search).get('focus')
+    const model = mapCameras(state.current.projection)
+    const focusBounds = focus ? bounds!.of.get(focus) : undefined
     const at = focus ? outline.byId.get(focus)?.places?.[0]?.position : undefined
-    state.current.camera ??= at ? { longitude: at[0], latitude: at[1], zoom: home + 1.2 } : { longitude: PLANE_ON_GLOBE[0] + 0.01, latitude: PLANE_ON_GLOBE[1] - 0.005, zoom: home }
+    state.current.camera ??= focusBounds ? model.fit!(focusBounds, viewport, FOCUS_MARGIN)
+      : at ? { longitude: at[0], latitude: at[1], zoom: homeZoom(state.current.projection, rect.width, rect.height) + 1.2 }
+      : model.fit!(bounds!.home, viewport, HOME_MARGIN)
     const mounted = view.current = mountCameraView(host.current, {
       input: canvas.current,
-      model: mapCameras(state.current.projection),
+      model,
       camera: state.current.camera,
       limits: { min: 8, max: 19 },
       onCameraChange: camera => { state.current.camera = camera },
@@ -123,7 +144,7 @@ export default function MapPage() {
         ctx.fillStyle = dark ? '#12202c' : '#a9c4d8'
         ctx.fill(paths({ type: 'Sphere' }))
         const zoom = frame.camera.zoom
-        const detailed = zoom > fitZoom(width, height) + 0.5
+        const detailed = zoom > homeZoom(s.projection, width, height) + 0.5
         painters.regions.draw(ctx, p, {
           fill: region => shade((GROUP_FILL[String(region.attributes?.group ?? 'waters')] ?? ['#ccc', '#333'])[dark ? 1 : 0], region.id),
           stroke: dark ? '#f2e94e33' : '#3a2f4a44', strokeWidth: 0.7,
@@ -214,7 +235,7 @@ export default function MapPage() {
       },
     })
     return () => { mounted.dispose(); view.current = null; (painters as { regions: RegionPainter }).regions.clear() }
-  }, [painters, places, atlas, outline, turfShapes])
+  }, [painters, bounds, places, atlas, outline, turfShapes])
 
   useEffect(() => { view.current?.invalidate() }, [lang, selected, showTurf])
   useEffect(() => {
@@ -262,6 +283,7 @@ export default function MapPage() {
           <p className="sub">{pick(entity.name as { en: string; zh: string }, lang === 'zh' ? 'en' : 'zh')}</p>
           {entity.summary && <p>{pick(entity.summary as { en: string; zh: string }, lang)}</p>}
           {gangsHere.length > 0 && <p className="sub">{t('Present here: ', '活动势力：')}{gangsHere.map((g, i) => <span key={g.id}>{i > 0 && ' · '}<Link to={`/entries/${g.id}`}>{pick(g.name as { en: string; zh: string }, lang)}</Link></span>)}</p>}
+          {selected?.kind === 'region' && bounds?.of.has(selected.id) && <button className="zoom-to" onClick={() => void view.current?.controller.fit(bounds.of.get(selected.id)!, { margin: FOCUS_MARGIN, durationMs: 500 })}>{t('Zoom to it', '缩放到此处')}</button>}
           <Link to={`/entries/${entity.id}`}>{t('Read the entry →', '阅读条目 →')}</Link>
         </aside>
       )}
