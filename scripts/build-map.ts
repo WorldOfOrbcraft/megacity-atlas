@@ -3,69 +3,54 @@
 // leaves gaps, so it is not a partition).
 //   bun scripts/build-map.ts            write the files
 //   bun scripts/build-map.ts --verify   rebuild in memory and fail if the committed files differ
-// Steps: Voronoi cells of each region's seeds (d3-delaunay), cut by the coast with polygon-clipping, snapped and
-// checked with Orbcraft (snapRegionLayer, checkRegionTopology), refined with refineRegionLayer in the city plane (metres),
-// moved onto Earth (frames.ts), dissolved into the districts, ranked and encoded.
+// Steps, all Orbcraft: the Voronoi cells of each region's seeds inside the water or the land (seedPartition), snapped
+// and checked (snapRegionLayer, checkRegionTopology), refined in the city plane (metres, refineRegionLayer), moved onto
+// Earth by the frame's link (transformRegionLayer), dissolved into the districts, ranked and encoded; the turf is the
+// union of sub-districts (unionRegionGroups).
 import { readFileSync, writeFileSync } from 'node:fs'
-import { Delaunay } from 'd3-delaunay'
-import clipping, { type MultiPolygon, type Polygon, type Ring } from 'polygon-clipping'
 import {
   buildRegionTopology, checkRegionTopology, dissolveRegions, encodeRecords, encodeRegionTopology, rankRegionTopology,
   refineRegionLayer, regionLayerStats, snapRegionLayer, type Region, type RegionLayer,
 } from '@dajiaohuang/orbcraft/content'
+import { seedPartition } from '@dajiaohuang/orbcraft/content/seeds'
+import { densifyGeometry, transformRegionLayer } from '@dajiaohuang/orbcraft/content/transform'
+import { unionRegionGroups } from '@dajiaohuang/orbcraft/content/union'
 import { EXTENT, FACTIONS, GROUPS, OCEAN, REGIONS, type XY } from '../data/geography'
 import { planeToGlobe } from '../src/world/frames'
 import { DETAIL_TOLERANCES } from '../src/map/detail'
 
 const verify = process.argv.includes('--verify')
-const close = (ring: readonly XY[]): Ring => {
-  const out = ring.map(([x, y]) => [x, y] as [number, number])
-  return [...out, out[0]]
-}
+const close = (ring: readonly XY[]) => [...ring, ring[0]].map(([x, y]) => [x, y])
 const { x0, y0, x1, y1 } = EXTENT
-const box: Polygon = [close([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])]
 
-const water = clipping.intersection([close(OCEAN)], box)
-const landMask = clipping.difference(box, water)
-
-function ringArea(ring: Ring) {
-  let sum = 0
-  for (let i = 0; i < ring.length - 1; i++) sum += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
-  return sum / 2
-}
-const polygonArea = (polygon: Polygon) => Math.abs(ringArea(polygon[0])) - polygon.slice(1).reduce((n, r) => n + Math.abs(ringArea(r)), 0)
-
-/** The union of the Voronoi cells of every seed of each region, within a mask. */
-function cells(kind: 'land' | 'water', mask: MultiPolygon) {
-  const regions = REGIONS.filter(region => region.kind === kind)
-  const seeds = regions.flatMap(region => region.seeds.map(seed => ({ region, seed })))
-  const voronoi = Delaunay.from(seeds.map(s => s.seed as [number, number])).voronoi([x0, y0, x1, y1])
-  return regions.map(region => {
-    const own: Polygon[] = []
-    seeds.forEach((s, i) => { if (s.region === region) own.push([voronoi.cellPolygon(i) as Ring]) })
-    const shape = clipping.intersection(clipping.union(own[0], ...own.slice(1)), mask)
-      .filter(polygon => polygonArea(polygon) > 1)
-    if (!shape.length) throw Error(`build-map: ${region.id} has no ${kind} inside its cells`)
-    return { region, shape }
-  })
-}
-
-const rounded = (shape: MultiPolygon) => shape.map(polygon => polygon.map(ring => ring.map(([x, y]) => [Number(x.toFixed(6)), Number(y.toFixed(6))])))
-const pieces = [...cells('land', landMask), ...cells('water', water)]
-const planeRegions: Region[] = pieces.map(({ region, shape }) => {
-  const coordinates = rounded(shape)
-  return {
-    id: region.id,
-    name: { en: region.en, zh: region.zh },
-    attributes: { group: region.group, ...(region.approximate ? { approximate: true } : {}) },
-    kind: region.kind,
-    geometry: coordinates.length === 1 ? { type: 'Polygon', coordinates: coordinates[0] } : { type: 'MultiPolygon', coordinates },
-  }
+// Every region's seeds grow in their own mask: the water first (it owns where the masks overlap), then the land,
+// which is the map's rectangle; the cells of a region's seeds merge.
+const { layer: seeded, empty } = seedPartition({
+  surface: 'plane',
+  masks: [
+    { id: 'water', kind: 'water', geometry: { type: 'Polygon', coordinates: [close(OCEAN)] } },
+    { id: 'land', kind: 'land', geometry: { type: 'Polygon', coordinates: [close([[x0, y0], [x1, y0], [x1, y1], [x0, y1]])] } },
+  ],
+  seeds: REGIONS.flatMap(region => region.seeds.map((point, i) => ({ id: `${region.id}/${i}`, point: [...point], region: region.id, mask: region.kind }))),
+  layer: { id: 'subdistricts', title: { en: 'Sub-districts of the city (2077 era)', zh: '城市街区（2077 年代）' }, frame: 'city-plane', claims: ['claim-map-editorial'] },
 })
+if (empty.length) throw Error(`build-map: ${empty.join(', ')} have no ground inside their cells`)
+const seededById = new Map(seeded.regions.map(region => [region.id, region]))
+// Plane coordinates to the micrometre, so the build is the same on every engine.
+const round = (ring: number[][]) => ring.map(([x, y]) => [Number(x.toFixed(6)), Number(y.toFixed(6))])
+const rounded = (geometry: Region['geometry']): Region['geometry'] => geometry.type === 'Polygon'
+  ? { type: 'Polygon', coordinates: geometry.coordinates.map(round) as never }
+  : { type: 'MultiPolygon', coordinates: geometry.coordinates.map(polygon => polygon.map(round)) as never }
+const byKind = (kind: string) => REGIONS.filter(region => region.kind === kind)
+const planeRegions: Region[] = [...byKind('land'), ...byKind('water')].map(region => ({
+  id: region.id,
+  name: { en: region.en, zh: region.zh },
+  attributes: { group: region.group, ...(region.approximate ? { approximate: true } : {}) },
+  kind: region.kind,
+  geometry: rounded(seededById.get(region.id)!.geometry),
+}))
 
-const planeLayer: RegionLayer = snapRegionLayer({
-  id: 'subdistricts', title: { en: 'Sub-districts of the city (2077 era)', zh: '城市街区（2077 年代）' }, frame: 'city-plane', regions: planeRegions, claims: ['claim-map-editorial'],
-}, 1e-3)
+const planeLayer: RegionLayer = snapRegionLayer({ ...seeded, regions: planeRegions }, 1e-3)
 const problems = checkRegionTopology(planeLayer, { tolerance: 1e-4 })
 if (problems.length) throw Error(`build-map: the plane partition has problems:\n${problems.slice(0, 20).map(p => `${p.region} ${p.kind} ${p.message}`).join('\n')}`)
 
@@ -81,33 +66,16 @@ const refined = refineRegionLayer(planeLayer, {
     return kinds.size > 1 || edge.regions.length === 1 ? 0.28 : kinds.has('water') ? 0.05 : 0.07
   },
 })
-// Long straight edges (the map's frame) are densified before the move, so that on the globe they stay close to the
-// plane's straight line instead of becoming one long great-circle arc. Points are computed from the lexically
-// smaller end, so an edge shared by two regions gets the same points in both.
+// Onto Earth by the frame's link; long straight edges (the map's frame) are cut into 300 m steps first, so that on
+// the globe they stay close to the plane's straight line, the same points for both regions of an edge.
 const DENSIFY = 300
-function densify(ring: number[][]): number[][] {
-  const out: number[][] = []
-  for (let i = 0; i < ring.length - 1; i++) {
-    const a = ring[i], b = ring[i + 1]
-    out.push(a)
-    const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / DENSIFY)
-    if (n < 2) continue
-    const flip = a[0] > b[0] || (a[0] === b[0] && a[1] > b[1])
-    const [p, q] = flip ? [b, a] : [a, b]
-    const mid = Array.from({ length: n - 1 }, (_, k) => [p[0] + (q[0] - p[0]) * (k + 1) / n, p[1] + (q[1] - p[1]) * (k + 1) / n])
-    out.push(...(flip ? mid.reverse() : mid))
-  }
-  out.push(ring[ring.length - 1])
-  return out
-}
-const move = (ring: number[][]) => densify(ring).map(p => planeToGlobe(p as unknown as XY))
-const toGlobe = (shape: Region['geometry']): Region['geometry'] => shape.type === 'Polygon'
-  ? { type: 'Polygon', coordinates: shape.coordinates.map(move) as never }
-  : { type: 'MultiPolygon', coordinates: shape.coordinates.map(polygon => polygon.map(move)) as never }
-
-const regionLayer: RegionLayer = {
-  ...refined.layer, frame: 'earth',
-  regions: refined.layer.regions.map(region => ({ ...region, geometry: toGlobe(region.geometry) })),
+const regionLayer = transformRegionLayer(refined.layer, point => planeToGlobe(point as unknown as XY), { maxSegment: DENSIFY, layer: { frame: 'earth' } })
+const toGlobe = (shape: Region['geometry']): Region['geometry'] => {
+  const dense = densifyGeometry(shape, DENSIFY)
+  const move = (ring: number[][]) => ring.map(p => planeToGlobe(p as unknown as XY))
+  return dense.type === 'Polygon'
+    ? { type: 'Polygon', coordinates: dense.coordinates.map(move) as never }
+    : { type: 'MultiPolygon', coordinates: dense.coordinates.map(polygon => polygon.map(move)) as never }
 }
 const globeProblems = checkRegionTopology(regionLayer, { tolerance: 1e-9 })
 if (globeProblems.length) throw Error(`build-map: the globe partition has problems:\n${globeProblems.slice(0, 20).map(p => `${p.region} ${p.kind} ${p.message}`).join('\n')}`)
@@ -125,16 +93,15 @@ const topology = buildRegionTopology([regionLayer, groupLayer])
 const detail = rankRegionTopology(topology, [...DETAIL_TOLERANCES])
 const atlas = encodeRegionTopology(topology, { digits: 6, detail })
 
-// Gang turf: the union of the refined sub-districts each group is shown in (author setting, illustrative). The
-// shapes overlap where gangs share ground, so they are records, not a partition.
-const planeOf = new Map(refined.layer.regions.map(region => [region.id, region.geometry]))
-const asMulti = (geometry: Region['geometry']): MultiPolygon => (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) as unknown as MultiPolygon
-const turfRecords = FACTIONS.filter(faction => faction.kind !== 'corporation').map(faction => {
-  const parts = faction.turf.map(id => { const g = planeOf.get(id); if (!g) throw Error(`build-map: ${faction.id} turf ${id} unknown`); return asMulti(g) })
-  const shape = rounded(clipping.union(parts[0], ...parts.slice(1)))
-  const geometry: Region['geometry'] = shape.length === 1 ? { type: 'Polygon', coordinates: shape[0] } : { type: 'MultiPolygon', coordinates: shape }
-  return { id: faction.id, kind: faction.kind, name: { en: faction.en, zh: faction.zh }, nature: 'author-setting', geometry: toGlobe(geometry) }
-})
+// Gang turf: the union of the refined sub-districts each group is shown in (author setting, illustrative), made from
+// the partition's shared arcs. The shapes overlap where gangs share ground, so they are records, not a partition.
+const gangs = FACTIONS.filter(faction => faction.kind !== 'corporation')
+const known = new Set(refined.layer.regions.map(region => region.id))
+for (const faction of gangs) for (const id of faction.turf) if (!known.has(id)) throw Error(`build-map: ${faction.id} turf ${id} unknown`)
+const turfShapes = unionRegionGroups(refined.layer, Object.fromEntries(gangs.map(faction => [faction.id, faction.turf])))
+const turfRecords = gangs.map(faction => ({
+  id: faction.id, kind: faction.kind, name: { en: faction.en, zh: faction.zh }, nature: 'author-setting', geometry: toGlobe(turfShapes.get(faction.id)!),
+}))
 const turf = encodeRecords(turfRecords, { digits: 6 })
 
 const stats = regionLayerStats(regionLayer)
