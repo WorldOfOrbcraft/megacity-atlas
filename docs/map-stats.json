@@ -5,8 +5,8 @@
   "groups": 8,
   "verticesBefore": 406,
   "verticesAfter": 7378,
-  "arcs": 85,
-  "atlasBytes": 25434,
+  "arcs": 69,
+  "atlasBytes": 25208,
   "turfBytes": 18917,
   "turfRecords": 11,
   "stats": {
