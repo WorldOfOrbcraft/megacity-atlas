@@ -1,3 +1,4 @@
+import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
 // The map of the city. The default view is the city plane: the azimuthal equidistant projection about the plane's
 // origin, so the editors' metric plane is shown undistorted. Other projections show the same data on Earth at the
 // editorial placement; switching keeps the scale at the centre (matchZoom). Gang turf is an overlay of the author
@@ -108,7 +109,7 @@ export default function MapPage() {
     const graticuleLines = graticule({ step: [0.05, 0.05], precision: 0.01, extent })
     type ScreenPlace = { id: string; x: number; y: number }
     let screenPlaces: ScreenPlace[] = []
-    let drawn = false
+    const markDrawn = createDrawMarker()
     const rect = host.current.getBoundingClientRect()
     const viewport = { width: rect.width, height: rect.height }
     // The zoom at which the whole city fits, per projection and size: labels of sub-districts and minor places show
@@ -136,7 +137,7 @@ export default function MapPage() {
       render(frame) {
         const s = state.current, p = frame.projection, { width, height } = frame.viewport
         s.drawn = p
-        if (!drawn) { drawn = true; performance.mark('map-drawn') }
+        markDrawn()
         const ctx = prepareMapCanvas(canvas.current!, frame)
         const dark = matchMedia('(prefers-color-scheme: dark)').matches
         ctx.fillStyle = dark ? '#0b0d12' : '#e9ecef'
