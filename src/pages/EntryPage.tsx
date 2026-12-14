@@ -1,6 +1,6 @@
 // One entry: the outline item at once, then the full item (reader text and evidence) from its chunk.
 import { useEffect, useState } from 'react'
-import type { Claim, ContentEntity, ContentPack } from '@dajiaohuang/orbcraft/content'
+import { NAME_STANDING_LABELS, type Claim, type ContentEntity, type ContentPack } from '@dajiaohuang/orbcraft/content'
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
 import { Link } from '../link'
@@ -10,9 +10,6 @@ const TYPE: Record<string, Text> = {
   district: { en: 'District', zh: '城区' }, subdistrict: { en: 'Sub-district', zh: '街区' }, water: { en: 'Water', zh: '水域' },
   landmark: { en: 'Landmark', zh: '地标' }, building: { en: 'Building', zh: '建筑' }, venue: { en: 'Bar or club', zh: '酒吧与夜店' },
   gang: { en: 'Gang', zh: '帮派' }, nomads: { en: 'Nomad clan', zh: '游牧家族' }, corporation: { en: 'Corporation', zh: '公司' },
-}
-const STANDING: Record<string, Text> = {
-  original: { en: 'original', zh: '原文' }, customary: { en: 'customary', zh: '通行译名' }, editorial: { en: 'editors’ rendering', zh: '编者译名' },
 }
 
 export default function EntryPage({ id }: { id: string }) {
@@ -56,7 +53,7 @@ export default function EntryPage({ id }: { id: string }) {
       {events.length > 0 && <section><h2>{t('In the chronicle', '编年中的事件')}</h2><ul>{events.map(e => <li key={e.id}><Link to={`/chronicle#${e.id}`}>{pick(e.title as Text, lang)}</Link></li>)}</ul></section>}
       <section className="evidence">
         <h2>{t('Names and sources', '名称与出处')}</h2>
-        <ul>{full.names?.map(n => <li key={n.language + n.text}>{n.text} <span className="sub">({n.language}, {pick(STANDING[n.standing], lang)})</span></li>)}</ul>
+        <ul>{full.names?.map(n => <li key={n.language + n.text}>{n.text} <span className="sub">({n.language}, {pick(NAME_STANDING_LABELS[n.standing], lang)})</span></li>)}</ul>
         {evidence.map(claim => (
           <div key={claim.id} className={`claim ${claim.nature}`}>
             <p>{pick(claim.statement as Text, lang)} <span className="sub">[{claim.nature === 'illustrative' ? t('illustrative', '示意') : t('setting lore', '设定')} · {t('confidence', '把握')} {claim.confidence}]</span></p>
