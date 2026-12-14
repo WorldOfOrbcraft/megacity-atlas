@@ -56,3 +56,7 @@ Open items 3 and 6 are now met:
 Items 1, 2 and 5 exist in the library now (`orbcraft-site size`, `routePreload` and `./react/model` `PlacementBadge`) but were not adopted in this round.
 
 Item 4 is still open: region-painter names and point labels in one layout pass.
+
+## Orbcraft 0.23.0 upgrade (2026-12-15)
+
+Adopted `localized` and `NAME_STANDING_LABELS` of `./content`. Nothing new is missing; item 4 (region-painter names and point labels in one layout pass) is still open.
