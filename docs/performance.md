@@ -1,5 +1,8 @@
 # Performance
 
+2026-12-15, orbcraft 0.25.0: no size budget any more. `firstScreen.budget` (160 KiB) is gone from `site.config.mjs`;
+`orbcraft-site size` still measures and prints the first screen. The budgets named below are history.
+
 ## Orbcraft 0.17.0 (2026-12-11)
 
 Both builds served by Orbcraft's `serveVercel` with their own vercel.json (Brotli 11 copies, cache headers);

@@ -7,7 +7,7 @@ import { defineConfig } from 'vite'
 // Each page is its own chunk behind the shell. So that the first screen does not wait for the shell to run before
 // it fetches its page, the built index.html starts the route's chunks from an inline script as module preloads, and
 // the map route also its atlas (.bin assets) and the content outline (public/). Orbcraft's routePreload (0.24.0:
-// public files as data, checked at build time) writes the script and .vite/route-preload.json for the size budget.
+// public files as data, checked at build time) writes the script and .vite/route-preload.json for the size report.
 const preload = routePreload({
   checkData: 'error',
   routes: [
