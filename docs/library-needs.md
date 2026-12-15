@@ -87,3 +87,16 @@ Resolved by the library:
 - **Budget items**: closed. `firstScreen.budget` removed; `orbcraft-site size` reports only.
 
 Still open: `orbcraft-phone-perf --site` (measurement only), `placeDescribed` notes (no relative descriptions in the data), hex aggregation (not asked for).
+
+## orbcraft 0.26.0 (2026-12-15)
+
+Resolved by the library:
+
+- **`orbcraft-phone-perf --site`, `perf.interactions`** (0.24.0/0.25.0 entries): wired. `site.config.mjs` has a `perf` block (the map page, mobile preset, the `map-drawn` mark, a drag and a wheel step on the canvas) and `npm run perf` is `orbcraft-phone-perf --site`. First frame 1.6 s on the throttled phone profile, drag p95 114 ms, wheel p95 115 ms.
+
+Still open:
+
+- `placeDescribed` notes: there are no relative descriptions ("in the district of", "north of") in the data to place from; writing them would be inventing placements, so it stays out.
+- Hex aggregation: not asked for; the plan marks it as a density illustration only.
+
+New: `perf.interactions` runs its steps on every page of `pages`, and a page without a canvas fails with "no visible canvas". A per-page `interactions` (or a `pages` entry carrying its own steps) would let one block measure the map page with gestures and the text pages without.
