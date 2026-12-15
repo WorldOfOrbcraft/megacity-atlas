@@ -76,3 +76,14 @@ New:
 - **Parallel datings with a clash mark.** The chronicle keeps its own list: `Datings` heads each event with its main time (the span the site already shows as the year) and has no mark for families that disagree, and `TimeAxis` is a zoomable BP-scale axis, not a fixed 1990–2080 strip with lanes. A `Datings` option to leave out the main time and to flag differing datings (`data-clash`) would let the site use it.
 
 Deferred: `orbcraft-phone-perf --site` (measurement only), `placeDescribed` notes (no relative descriptions in the data yet), hex aggregation (not asked for).
+
+## Orbcraft 0.25.0 upgrade (2026-12-15)
+
+Resolved by the library:
+
+- **Parallel datings with a clash mark** (0.24.0 entry): resolved. The chronicle's strip is `TimeAxis` with `fixed`, `ticks` (`calendarTicks(system, windowOfYears(system, 1990, 2080), {step: 15, origin: 1990})`), `stackMarkers` and per-marker `href` / `muted`; each event's datings go through `Datings` with `showMain={false}`, which marks families that disagree (`data-clash`). The SVG strip, `SPAN`, `x()` and the clash markup are deleted. Years are written without digit groups (`grouping: false` on the setting's calendar).
+- **One label set**: `createMapLabels` of `./labels` replaces the page's `together` hand-over (`labelLayout`, `labelCandidates`, `nameCandidates`, the markers as `keepOut`): the painters hand their names to `labels.regions(painter, {font, minSize})`, places come in with `labels.point(..., {marker: 4})`, one `labels.layout`, drawn with `drawMapLabel`. Place names may now sit on any of the eight sides of their marker (they had only the east side).
+- **Projection menu table**: `./projections/catalog`'s choices replace `PROJECTIONS`' names and loaders; the city plane and the globe keep the site's names.
+- **Budget items**: closed. `firstScreen.budget` removed; `orbcraft-site size` reports only.
+
+Still open: `orbcraft-phone-perf --site` (measurement only), `placeDescribed` notes (no relative descriptions in the data), hex aggregation (not asked for).
