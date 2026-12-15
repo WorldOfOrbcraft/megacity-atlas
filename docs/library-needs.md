@@ -60,3 +60,19 @@ Item 4 is still open: region-painter names and point labels in one layout pass.
 ## Orbcraft 0.23.0 upgrade (2026-12-15)
 
 Adopted `localized` and `NAME_STANDING_LABELS` of `./content`. Nothing new is missing; item 4 (region-painter names and point labels in one layout pass) is still open.
+
+## Orbcraft 0.24.0 upgrade (2026-12-15)
+
+Adopted (closing items 1, 2, 4 and 5):
+
+- 1: `orbcraft-site size` (`firstScreen: {from: 'html', route: '/', data: [...]}`); `scripts/first-screen-size.ts` deleted (same 122,156 B).
+- 2: `routePreload` of `./bundler` with `{public: 'content/outline.json'}` (0.24.0) and `checkData: 'error'`; the 40-line plugin deleted.
+- 4: region-painter names and point labels in one layout pass: resolved, painter `labelLayout` + `labelCandidates` (`regionLabelCandidates` with `nudgeOffsets`), place markers as `keepOut`.
+- 5: `PlacementBadge` of `./react/model` on entry pages; names through `NameList`.
+- `fetchBytes` replaces `bytes()`; `scaleBar` of `./guides` draws a scale bar (marked as the editors' scale).
+
+New:
+
+- **Parallel datings with a clash mark.** The chronicle keeps its own list: `Datings` heads each event with its main time (the span the site already shows as the year) and has no mark for families that disagree, and `TimeAxis` is a zoomable BP-scale axis, not a fixed 1990–2080 strip with lanes. A `Datings` option to leave out the main time and to flag differing datings (`data-clash`) would let the site use it.
+
+Deferred: `orbcraft-phone-perf --site` (measurement only), `placeDescribed` notes (no relative descriptions in the data yet), hex aggregation (not asked for).
