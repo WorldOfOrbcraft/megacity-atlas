@@ -8,9 +8,13 @@ import type { GeoProjection } from 'd3-geo'
 import { matchZoom, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
 import { topologyBounds, type ContentEntity, type Region, type RegionInfo } from '@dajiaohuang/orbcraft/content'
 import { graticule, graticuleLabels, scaleBar } from '@dajiaohuang/orbcraft/guides'
-import { layoutLabels, nudgeOffsets, regionLabelAnchors, regionLabelCandidates, REGIONS_FIRST, type LabelBox, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
+import { createMapLabels, drawMapLabel, REGIONS_FIRST } from '@dajiaohuang/orbcraft/labels'
 import { createRegionPainter, featurePaths, pickFirst, pointInView, pointPicker, regionPicker, type Picker, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
 import { register as registerAzimuthalEquidistant } from '@dajiaohuang/orbcraft/projections/azimuthal-equidistant'
+import {
+  azimuthalEqualAreaChoice, azimuthalEquidistantChoice, conicEquidistantChoice, equirectangularChoice, mercatorChoice,
+  orthographicChoice, stereographicChoice, type ProjectionChoice,
+} from '@dajiaohuang/orbcraft/projections/catalog'
 import { prepareMapCanvas } from '@dajiaohuang/orbcraft/view'
 import { mapCameras, mountCameraView } from '@dajiaohuang/orbcraft/view/interact'
 import { loadOutline, type Outline } from '../content'
@@ -21,15 +25,12 @@ import { PLANE_ON_GLOBE, WORLD_RADIUS_M } from '../world/frames'
 
 registerAzimuthalEquidistant()
 
-/** Projections offered; the extended ones are registered when chosen. */
-const PROJECTIONS: { id: ProjectionId; en: string; zh: string; load?: () => Promise<{ register(): void }> }[] = [
-  { id: 'azimuthal-equidistant', en: 'City plane (azimuthal equidistant, metres)', zh: '城市平面（方位等距，米）' },
-  { id: 'mercator', en: 'Mercator', zh: '墨卡托' },
-  { id: 'equirectangular', en: 'Plate carrée', zh: '等距圆柱' },
-  { id: 'orthographic', en: 'Globe', zh: '球面' },
-  { id: 'stereographic', en: 'Stereographic', zh: '球极平面', load: () => import('@dajiaohuang/orbcraft/projections/stereographic') },
-  { id: 'azimuthal-equal-area', en: 'Azimuthal equal-area', zh: '方位等积', load: () => import('@dajiaohuang/orbcraft/projections/azimuthal-equal-area') },
-  { id: 'conic-equidistant', en: 'Conic equidistant', zh: '等距圆锥', load: () => import('@dajiaohuang/orbcraft/projections/conic-equidistant') },
+/** Projections offered, from orbcraft's projection table (0.25.0, ./projections/catalog): names in both languages and
+ *  loaders that register a catalogue map when chosen. The city plane and the globe keep the site's own names. */
+const PROJECTIONS: { choice: ProjectionChoice; name?: { en: string; zh: string } }[] = [
+  { choice: azimuthalEquidistantChoice, name: { en: 'City plane (azimuthal equidistant, metres)', zh: '城市平面（方位等距，米）' } },
+  { choice: mercatorChoice }, { choice: equirectangularChoice }, { choice: orthographicChoice, name: { en: 'Globe', zh: '球面' } },
+  { choice: stereographicChoice }, { choice: azimuthalEqualAreaChoice }, { choice: conicEquidistantChoice },
 ]
 
 // Fills by district: dark, neon-tinted, distinct; the Badlands in dust tones, water deep blue.
@@ -147,10 +148,9 @@ export default function MapPage() {
         ctx.fill(paths({ type: 'Sphere' }))
         const zoom = frame.camera.zoom
         const detailed = zoom > homeZoom(s.projection, width, height) + 0.5
-        // Places, most important first; a label is left out where it would cover one placed before (./labels, one
-        // place east of the marker, no gap). Their requests go into the same layout as the district and sub-district
-        // names (the painter's labelLayout, Orbcraft 0.24.0), which also get more places than their label point
-        // (labelCandidates: the painter's anchors, nudged a line or a third of the name aside).
+        // District, sub-district and place names in one layout (orbcraft 0.25's createMapLabels): the painters hand their
+        // names over (anchors nudged a line or a third of the name aside), the places come with their markers, which no
+        // label covers, and the page draws what the layout keeps.
         const visible = pointInView(p)
         const font = (rank: number) => `${rank === 0 ? '600 ' : ''}11px system-ui, sans-serif`
         const shown = places.flatMap(place => {
@@ -158,29 +158,19 @@ export default function MapPage() {
           const at = p(place.position)
           return at ? [{ place, x: at[0], y: at[1], text: pick(place.entity.name as { en: string; zh: string }, s.lang) }] : []
         })
-        const requests: LabelRequest[] = shown.map(({ place, x, y, text }) => {
+        const labels = createMapLabels()
+        for (const { place, x, y, text } of shown) {
           ctx.font = font(place.rank)
-          const w = ctx.measureText(text).width
-          return { kind: 'point', priority: -place.rank, width: w + 2, height: 14, candidates: [x + 7 + w / 2, y, 0] }
-        })
-        const layout: { points?: Set<number> } = {}
-        const pointIndex = new Map<LabelRequest, number>(requests.map((request, i) => [request, i]))
-        const together = (regions: LabelRequest[], options: { keepOut: readonly LabelBox[]; width?: number; height?: number }) => {
-          // The place markers are obstacles too: a district's name does not cover a marker.
-          const markers: LabelBox[] = shown.map(({ x, y }) => [x - 4, y - 4, x + 4, y + 4])
-          const all = layoutLabels([...regions, ...requests], { ...options, keepOut: [...options.keepOut, ...markers], gap: 0, order: REGIONS_FIRST })
-          layout.points = new Set(all.flatMap(label => pointIndex.has(label.request) ? [pointIndex.get(label.request)!] : []))
-          return all
+          labels.point(x, y, ctx.measureText(text).width + 2, 14, text, { priority: -place.rank, marker: 4, offset: 7, font: font(place.rank), id: place.entity.id })
         }
-        const nameCandidates = (painter: RegionPainter, minSize: number) => (region: RegionInfo, box: { width: number; height: number }, project: (point: readonly [number, number]) => [number, number] | null) =>
-          regionLabelCandidates(painter.labelAnchors(region.id, regionLabelAnchors), project, box.width, box.height, { minSize, offsets: nudgeOffsets(box.width, box.height) })
+        const regionFont = `${s.lang === 'zh' ? 12 : 11}px system-ui, sans-serif`, groupFont = `600 ${s.lang === 'zh' ? 13 : 12}px system-ui, sans-serif`
         painters.regions.draw(ctx, p, {
           fill: region => shade((GROUP_FILL[String(region.attributes?.group ?? 'waters')] ?? ['#ccc', '#333'])[dark ? 1 : 0], region.id),
           stroke: dark ? '#f2e94e33' : '#3a2f4a44', strokeWidth: 0.7,
           selected: s.selected?.kind === 'region' ? s.selected.id : null, hovered: s.hovered, selectedStroke: '#ff2d6f',
           label: detailed ? region => nameOf(region, s.lang) : () => null,
-          labelMinSize: 46, font: `${s.lang === 'zh' ? 12 : 11}px system-ui, sans-serif`, labelColor: dark ? '#e8e3d6' : '#2b2118',
-          ...(detailed ? { labelLayout: together, labelCandidates: nameCandidates(painters.regions, 46) } : {}),
+          labelMinSize: 46, font: regionFont,
+          ...(detailed ? labels.regions(painters.regions, { font: regionFont, minSize: 46 }) : {}),
         })
         // Gang turf (author setting): translucent fills, outlined, under the district outlines.
         if (s.showTurf) {
@@ -202,8 +192,7 @@ export default function MapPage() {
         painters.groups.outline(ctx, p, groupIds, { stroke: dark ? '#f2e94e99' : '#2a2040', strokeWidth: 1.6 })
         if (!detailed) painters.groups.draw(ctx, p, {
           fill: () => null, strokeWidth: 0, label: region => region.kind === 'water' ? null : nameOf(region, s.lang),
-          labelMinSize: 60, font: `600 ${s.lang === 'zh' ? 13 : 12}px system-ui, sans-serif`, labelColor: dark ? '#f6f1e4' : '#2b2118',
-          labelLayout: together, labelCandidates: nameCandidates(painters.groups, 60),
+          labelMinSize: 60, font: groupFont, ...labels.regions(painters.groups, { font: groupFont, minSize: 60 }),
         })
         // Graticule on Earth (the city's placement on it is editorial).
         ctx.strokeStyle = dark ? '#ffffff1c' : '#0000001c'
@@ -215,11 +204,9 @@ export default function MapPage() {
           const at = p(label.position as [number, number])
           if (at) ctx.fillText(label.text, at[0] + 2, at[1] - 2)
         }
-        // Points left to themselves when no painter handed its names to the shared layout this frame.
-        const placed = layout.points ?? new Set(layoutLabels(requests, { gap: 0 }).map(label => label.index))
         screenPlaces = shown.map(({ place, x, y }) => ({ id: place.entity.id, x, y }))
         ctx.textBaseline = 'middle'
-        shown.forEach(({ place, x, y, text }, i) => {
+        shown.forEach(({ place, x, y }) => {
           const sel = s.selected?.id === place.entity.id
           ctx.beginPath()
           if (place.entity.type === 'building') ctx.rect(x - 3.5, y - 3.5, 7, 7)
@@ -229,14 +216,13 @@ export default function MapPage() {
           ctx.strokeStyle = dark ? '#000' : '#fff'
           ctx.lineWidth = 1
           ctx.stroke()
-          if (!placed.has(i)) return
-          ctx.font = font(place.rank)
-          ctx.lineWidth = 3
-          ctx.strokeStyle = dark ? '#000000cc' : '#ffffffcc'
-          ctx.strokeText(text, x + 7, y)
-          ctx.fillStyle = dark ? '#f1ece4' : '#1f1a16'
-          ctx.fillText(text, x + 7, y)
         })
+        for (const label of labels.layout({ width, height, gap: 0, order: REGIONS_FIRST })) {
+          const point = label.request.kind === 'point'
+          drawMapLabel(ctx, label, point
+            ? { fill: dark ? '#f1ece4' : '#1f1a16', halo: dark ? '#000000cc' : '#ffffffcc', align: 'left' }
+            : { fill: label.request.data!.font === groupFont ? (dark ? '#f6f1e4' : '#2b2118') : (dark ? '#e8e3d6' : '#2b2118') })
+        }
         // Scale bar at the middle of the view (Orbcraft's scaleBar on Earth's radius, ./guides): the plane's metres and
         // its placement on Earth are editorial assumptions, so the bar says so.
         const bar = scaleBar(p, [frame.camera.longitude, frame.camera.latitude], WORLD_RADIUS_M, { maxPixels: 110 })
@@ -283,8 +269,7 @@ export default function MapPage() {
   }, [outline])
 
   async function chooseProjection(id: ProjectionId) {
-    const option = PROJECTIONS.find(p => p.id === id)!
-    if (option.load) (await option.load()).register()
+    await PROJECTIONS.find(p => p.choice.id === id)!.choice.load()
     const s = state.current
     if (s.camera) {
       const zoom = matchZoom(s.projection, id, s.camera)
@@ -308,7 +293,7 @@ export default function MapPage() {
       <div className="map-tools">
         <label>{t('Projection', '投影')}{' '}
           <select value={projection} onChange={event => void chooseProjection(event.target.value as ProjectionId)}>
-            {PROJECTIONS.map(p => <option key={p.id} value={p.id}>{lang === 'zh' ? p.zh : p.en}</option>)}
+            {PROJECTIONS.map(({ choice, name }) => <option key={choice.id} value={choice.id}>{(name ?? choice.name)[lang === 'zh' ? 'zh' : 'en']}</option>)}
           </select>
         </label>
         <label className="toggle"><input type="checkbox" checked={showTurf} onChange={event => setShowTurf(event.target.checked)} /> {t('Gang turf (author setting, illustrative)', '帮派地盘（作者设定，示意）')}</label>
