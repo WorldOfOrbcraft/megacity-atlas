@@ -24,7 +24,7 @@ bun run precompress  # Brotli 11 copies of /assets and /content (orbcraft-site p
 bun run site:check   # vercel.json against the build, .vercelignore, docs/licensing.md (orbcraft-site check)
 bun run smoke        # every route at desktop and phone size in headless Chromium (orbcraft-site smoke)
 bun run serve        # the build as vercel.json serves it (orbcraft-site serve)
-bun run size         # first-screen JS/CSS at Brotli 11 (budget 160 KB)
+bun run size         # first-screen JS/CSS at Brotli 11 (reported, no budget)
 bun run map:build    # rebuild src/map/*.bin from data/geography.ts
 bun run content:import && bun run content:build
 ```
