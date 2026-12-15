@@ -8,7 +8,7 @@ import type { GeoProjection } from 'd3-geo'
 import { matchZoom, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
 import { topologyBounds, type ContentEntity, type Region, type RegionInfo } from '@dajiaohuang/orbcraft/content'
 import { graticule, graticuleLabels, scaleBar } from '@dajiaohuang/orbcraft/guides'
-import { layoutLabels, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
+import { layoutLabels, nudgeOffsets, regionLabelAnchors, regionLabelCandidates, REGIONS_FIRST, type LabelBox, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
 import { createRegionPainter, featurePaths, pickFirst, pointInView, pointPicker, regionPicker, type Picker, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
 import { register as registerAzimuthalEquidistant } from '@dajiaohuang/orbcraft/projections/azimuthal-equidistant'
 import { prepareMapCanvas } from '@dajiaohuang/orbcraft/view'
@@ -147,12 +147,40 @@ export default function MapPage() {
         ctx.fill(paths({ type: 'Sphere' }))
         const zoom = frame.camera.zoom
         const detailed = zoom > homeZoom(s.projection, width, height) + 0.5
+        // Places, most important first; a label is left out where it would cover one placed before (./labels, one
+        // place east of the marker, no gap). Their requests go into the same layout as the district and sub-district
+        // names (the painter's labelLayout, Orbcraft 0.24.0), which also get more places than their label point
+        // (labelCandidates: the painter's anchors, nudged a line or a third of the name aside).
+        const visible = pointInView(p)
+        const font = (rank: number) => `${rank === 0 ? '600 ' : ''}11px system-ui, sans-serif`
+        const shown = places.flatMap(place => {
+          if ((!detailed && place.rank > 0) || !visible(place.position)) return []
+          const at = p(place.position)
+          return at ? [{ place, x: at[0], y: at[1], text: pick(place.entity.name as { en: string; zh: string }, s.lang) }] : []
+        })
+        const requests: LabelRequest[] = shown.map(({ place, x, y, text }) => {
+          ctx.font = font(place.rank)
+          const w = ctx.measureText(text).width
+          return { kind: 'point', priority: -place.rank, width: w + 2, height: 14, candidates: [x + 7 + w / 2, y, 0] }
+        })
+        const layout: { points?: Set<number> } = {}
+        const pointIndex = new Map<LabelRequest, number>(requests.map((request, i) => [request, i]))
+        const together = (regions: LabelRequest[], options: { keepOut: readonly LabelBox[]; width?: number; height?: number }) => {
+          // The place markers are obstacles too: a district's name does not cover a marker.
+          const markers: LabelBox[] = shown.map(({ x, y }) => [x - 4, y - 4, x + 4, y + 4])
+          const all = layoutLabels([...regions, ...requests], { ...options, keepOut: [...options.keepOut, ...markers], gap: 0, order: REGIONS_FIRST })
+          layout.points = new Set(all.flatMap(label => pointIndex.has(label.request) ? [pointIndex.get(label.request)!] : []))
+          return all
+        }
+        const nameCandidates = (painter: RegionPainter, minSize: number) => (region: RegionInfo, box: { width: number; height: number }, project: (point: readonly [number, number]) => [number, number] | null) =>
+          regionLabelCandidates(painter.labelAnchors(region.id, regionLabelAnchors), project, box.width, box.height, { minSize, offsets: nudgeOffsets(box.width, box.height) })
         painters.regions.draw(ctx, p, {
           fill: region => shade((GROUP_FILL[String(region.attributes?.group ?? 'waters')] ?? ['#ccc', '#333'])[dark ? 1 : 0], region.id),
           stroke: dark ? '#f2e94e33' : '#3a2f4a44', strokeWidth: 0.7,
           selected: s.selected?.kind === 'region' ? s.selected.id : null, hovered: s.hovered, selectedStroke: '#ff2d6f',
           label: detailed ? region => nameOf(region, s.lang) : () => null,
           labelMinSize: 46, font: `${s.lang === 'zh' ? 12 : 11}px system-ui, sans-serif`, labelColor: dark ? '#e8e3d6' : '#2b2118',
+          ...(detailed ? { labelLayout: together, labelCandidates: nameCandidates(painters.regions, 46) } : {}),
         })
         // Gang turf (author setting): translucent fills, outlined, under the district outlines.
         if (s.showTurf) {
@@ -175,6 +203,7 @@ export default function MapPage() {
         if (!detailed) painters.groups.draw(ctx, p, {
           fill: () => null, strokeWidth: 0, label: region => region.kind === 'water' ? null : nameOf(region, s.lang),
           labelMinSize: 60, font: `600 ${s.lang === 'zh' ? 13 : 12}px system-ui, sans-serif`, labelColor: dark ? '#f6f1e4' : '#2b2118',
+          labelLayout: together, labelCandidates: nameCandidates(painters.groups, 60),
         })
         // Graticule on Earth (the city's placement on it is editorial).
         ctx.strokeStyle = dark ? '#ffffff1c' : '#0000001c'
@@ -186,21 +215,8 @@ export default function MapPage() {
           const at = p(label.position as [number, number])
           if (at) ctx.fillText(label.text, at[0] + 2, at[1] - 2)
         }
-        // Places, most important first; a label is left out where it would cover one placed before (./labels, one
-        // place east of the marker, no gap).
-        const visible = pointInView(p)
-        const font = (rank: number) => `${rank === 0 ? '600 ' : ''}11px system-ui, sans-serif`
-        const shown = places.flatMap(place => {
-          if ((!detailed && place.rank > 0) || !visible(place.position)) return []
-          const at = p(place.position)
-          return at ? [{ place, x: at[0], y: at[1], text: pick(place.entity.name as { en: string; zh: string }, s.lang) }] : []
-        })
-        const requests: LabelRequest[] = shown.map(({ place, x, y, text }) => {
-          ctx.font = font(place.rank)
-          const w = ctx.measureText(text).width
-          return { kind: 'point', priority: -place.rank, width: w + 2, height: 14, candidates: [x + 7 + w / 2, y, 0] }
-        })
-        const placed = new Set(layoutLabels(requests, { gap: 0 }).map(label => label.index))
+        // Points left to themselves when no painter handed its names to the shared layout this frame.
+        const placed = layout.points ?? new Set(layoutLabels(requests, { gap: 0 }).map(label => label.index))
         screenPlaces = shown.map(({ place, x, y }) => ({ id: place.entity.id, x, y }))
         ctx.textBaseline = 'middle'
         shown.forEach(({ place, x, y, text }, i) => {
