@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GeoProjection } from 'd3-geo'
 import { matchZoom, type Camera, type ProjectionId } from '@dajiaohuang/orbcraft'
 import { topologyBounds, type ContentEntity, type Region, type RegionInfo } from '@dajiaohuang/orbcraft/content'
-import { graticule, graticuleLabels } from '@dajiaohuang/orbcraft/guides'
+import { graticule, graticuleLabels, scaleBar } from '@dajiaohuang/orbcraft/guides'
 import { layoutLabels, type LabelRequest } from '@dajiaohuang/orbcraft/labels'
 import { createRegionPainter, featurePaths, pickFirst, pointInView, pointPicker, regionPicker, type Picker, type RegionPainter } from '@dajiaohuang/orbcraft/overlays'
 import { register as registerAzimuthalEquidistant } from '@dajiaohuang/orbcraft/projections/azimuthal-equidistant'
@@ -17,7 +17,7 @@ import { loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Lang } from '../i18n'
 import { Link } from '../link'
 import { loadAtlas, type Atlas } from '../map/atlas'
-import { PLANE_ON_GLOBE } from '../world/frames'
+import { PLANE_ON_GLOBE, WORLD_RADIUS_M } from '../world/frames'
 
 registerAzimuthalEquidistant()
 
@@ -221,6 +221,27 @@ export default function MapPage() {
           ctx.fillStyle = dark ? '#f1ece4' : '#1f1a16'
           ctx.fillText(text, x + 7, y)
         })
+        // Scale bar at the middle of the view (Orbcraft's scaleBar on Earth's radius, ./guides): the plane's metres and
+        // its placement on Earth are editorial assumptions, so the bar says so.
+        const bar = scaleBar(p, [frame.camera.longitude, frame.camera.latitude], WORLD_RADIUS_M, { maxPixels: 110 })
+        if (bar) {
+          const x0 = 12, y0 = height - 14
+          const distance = bar.metres >= 1000 ? `${bar.metres / 1000} km` : `${bar.metres} m`
+          const text = `${distance} ${s.lang === 'zh' ? '（编者假定比例）' : '(editorial scale)'}`
+          ctx.lineWidth = 4
+          ctx.strokeStyle = dark ? '#000000aa' : '#ffffffcc'
+          ctx.beginPath(); ctx.moveTo(x0, y0 - 4); ctx.lineTo(x0, y0); ctx.lineTo(x0 + bar.pixels, y0); ctx.lineTo(x0 + bar.pixels, y0 - 4); ctx.stroke()
+          ctx.lineWidth = 1.5
+          ctx.strokeStyle = dark ? '#f1ece4' : '#1f1a16'
+          ctx.stroke()
+          ctx.font = '11px system-ui, sans-serif'
+          ctx.textBaseline = 'bottom'
+          ctx.lineWidth = 3
+          ctx.strokeStyle = dark ? '#000000cc' : '#ffffffcc'
+          ctx.strokeText(text, x0, y0 - 6)
+          ctx.fillStyle = dark ? '#f1ece4' : '#1f1a16'
+          ctx.fillText(text, x0, y0 - 6)
+        }
       },
       // Places first (within 9 px), then the sub-district under the pointer, both on the projection last drawn.
       onPick: pixel => {
