@@ -21,6 +21,9 @@ export default defineSite({
   // The map page's first screen at Brotli as sent (orbcraft-site size): the shell and the map route's preloaded chunks,
   // with the atlas and the outline it fetches reported apart. Reported only: no size budget since orbcraft 0.25.0.
   firstScreen: { from: 'html', route: '/', data: [/\/assets\/.*\.bin$/, '/content/outline.json'] },
+  // orbcraft-phone-perf --site (0.26.0): the map page, its first-frame mark and the timed map gestures come from here (the gestures need a canvas, so the entry and chronicle pages are measured with --pages and no steps).
+  perf: {pages: ['/'], runs: 3, preset: 'mobile', mark: 'map-drawn',
+    interactions: {map: 'canvas', steps: [{kind: 'drag', by: {dx: 160, dy: 90}}, {kind: 'wheel', deltaY: -240}], settleMs: 300}},
   smoke: {
     context: { locale: 'zh-CN' },
     routes: [
