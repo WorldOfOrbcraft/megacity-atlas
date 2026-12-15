@@ -9,7 +9,7 @@ export { EPOCH, axisToYear, yearToAxis } from './years'
 
 export const settingYears = fictionalTimeSystem('setting-years', { en: 'Setting years (AD, alternate history)', zh: '设定纪年（公元，架空历史）' }, {
   id: 'AD', label: { en: 'Years AD of the setting’s alternate history', zh: '设定架空历史中的公元年份' },
-  era: { en: '', zh: '' }, epochOffset: EPOCH,
+  era: { en: '', zh: '' }, epochOffset: EPOCH, grouping: false,
 })
 
 const label = (en: string, zh: string) => ({ en, zh })
