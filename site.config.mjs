@@ -18,6 +18,9 @@ export default defineSite({
     precompressed: ['/assets', { path: '/content', hashed: false }],
     spa: ['/chronicle', '/entries', '/entries/:id', '/search', '/about'],
   },
+  // The map page's first screen at Brotli as sent (orbcraft-site size): the shell and the map route's preloaded chunks,
+  // with the atlas and the outline it fetches reported apart.
+  firstScreen: { from: 'html', route: '/', data: [/\/assets\/.*\.bin$/, '/content/outline.json'], budget: 160 * 1024 },
   smoke: {
     context: { locale: 'zh-CN' },
     routes: [

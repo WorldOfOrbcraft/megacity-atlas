@@ -14,7 +14,7 @@
     "content:import": "bun scripts/import-drafts.ts",
     "content:build": "bun scripts/build-content.ts",
     "precompress": "orbcraft-site precompress",
-    "size": "bun scripts/first-screen-size.ts dist",
+    "size": "orbcraft-site size",
     "smoke": "orbcraft-site smoke",
     "site:check": "orbcraft-site check",
     "serve": "orbcraft-site serve",
