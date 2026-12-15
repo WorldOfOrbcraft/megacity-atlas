@@ -1,6 +1,8 @@
 // One entry: the outline item at once, then the full item (reader text and evidence) from its chunk.
 import { useEffect, useState } from 'react'
-import { NAME_STANDING_LABELS, type Claim, type ContentEntity, type ContentPack } from '@dajiaohuang/orbcraft/content'
+import { type Claim, type ContentEntity, type ContentPack } from '@dajiaohuang/orbcraft/content'
+import { NameList } from '@dajiaohuang/orbcraft/react/content'
+import { PlacementBadge } from '@dajiaohuang/orbcraft/react/model'
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
 import { Link } from '../link'
@@ -43,7 +45,8 @@ export default function EntryPage({ id }: { id: string }) {
     <article className="page entry">
       <p className="crumbs"><Link to="/entries">{t('Entries', '条目')}</Link>{parent && <> › <Link to={`/entries/${parent.id}`}>{pick(parent.name as Text, lang)}</Link></>}</p>
       <h1>{pick(full.name as Text, lang)} <span className="sub">{pick(full.name as Text, lang === 'zh' ? 'en' : 'zh')}</span></h1>
-      <p className="kind">{pick(TYPE[full.type], lang)}{full.places?.[0] && full.type !== 'district' && <> · <Link to={`/?focus=${full.id}`}>{t('on the map', '在地图上')}</Link></>}</p>
+      <p className="kind">{pick(TYPE[full.type], lang)}{full.places?.[0] && full.type !== 'district' && <> · <Link to={`/?focus=${full.id}`}>{t('on the map', '在地图上')}</Link>
+        {full.places[0].placement && <> · <PlacementBadge placement={full.places[0].placement} language={lang} /></>}</>}</p>
       {full.summary && <p className="lede">{pick(full.summary as Text, lang)}</p>}
       {full.body ? <Markdown text={pick(full.body as Text, lang)} /> : chunk ? <p className="note">{t('The full text of this entry is still to be written.', '本条目正文尚待撰写。')}</p> : null}
       {children.length > 0 && <section><h2>{t('Includes', '包括')}</h2><ul className="tags">{children.map(c => <li key={c.id}><Link to={`/entries/${c.id}`}>{pick(c.name as Text, lang)}</Link></li>)}</ul></section>}
@@ -53,7 +56,7 @@ export default function EntryPage({ id }: { id: string }) {
       {events.length > 0 && <section><h2>{t('In the chronicle', '编年中的事件')}</h2><ul>{events.map(e => <li key={e.id}><Link to={`/chronicle#${e.id}`}>{pick(e.title as Text, lang)}</Link></li>)}</ul></section>}
       <section className="evidence">
         <h2>{t('Names and sources', '名称与出处')}</h2>
-        <ul>{full.names?.map(n => <li key={n.language + n.text}>{n.text} <span className="sub">({n.language}, {pick(NAME_STANDING_LABELS[n.standing], lang)})</span></li>)}</ul>
+        {full.names?.length ? <NameList names={full.names} language={lang} /> : null}
         {evidence.map(claim => (
           <div key={claim.id} className={`claim ${claim.nature}`}>
             <p>{pick(claim.statement as Text, lang)} <span className="sub">[{claim.nature === 'illustrative' ? t('illustrative', '示意') : t('setting lore', '设定')} · {t('confidence', '把握')} {claim.confidence}]</span></p>
