@@ -1,8 +1,10 @@
 // The chronicle: every dated event, oldest first. Each event shows the years each family of sources gives, the
 // tabletop game (R. Talsorian Games) and the video game (CD PROJEKT RED), side by side; where they disagree the
-// event spans both and the clash is marked. A strip above the list shows 1990–2080 to scale.
-import { useEffect, useMemo, useState } from 'react'
-import type { Claim, ContentEvent, ContentPack } from '@dajiaohuang/orbcraft/content'
+// event spans both and the clash is marked. A strip above the list shows 1990–2080 to scale (orbcraft's TimeAxis,
+// fixed, with ticks every 15 years and overlapping events stacked; Datings lists each family's year and marks a clash).
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { calendarTicks, windowOfYears, type Claim, type ContentEvent, type ContentPack } from '@dajiaohuang/orbcraft/content'
+import { Datings, TimeAxis } from '@dajiaohuang/orbcraft/react/content'
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
 import { Link } from '../link'
@@ -14,7 +16,6 @@ const KIND: Record<string, Text> = {
   politics: { en: 'Politics', zh: '政局' }, heist: { en: 'Heist or raid', zh: '劫案与突袭' },
 }
 const CONFIDENCE: Record<string, Text> = { high: { en: 'year firm', zh: '年份可靠' }, medium: { en: 'year commonly given', zh: '通行年份' }, low: { en: 'approximate', zh: '约数' } }
-const SPAN = [1990, 2080] as const
 
 const yearsOf = (event: ContentEvent) => {
   const start = axisToYear(event.time!.older), end = axisToYear(event.time!.younger)
@@ -39,25 +40,31 @@ export default function ChroniclePage() {
   const sources = new Map((chunk?.sources ?? []).map(s => [s.id, s]))
   // The outline leaves out the parallel datings (they are evidence); the chronicle chunk has them.
   const datingsOf = new Map((chunk?.events ?? []).map(e => [e.id, e.datings]))
+  const strip = useRef<HTMLElement>(null)
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const host = strip.current
+    if (!host) return
+    const observer = new ResizeObserver(() => setWidth(host.clientWidth))
+    observer.observe(host)
+    return () => observer.disconnect()
+  }, [outline])
   if (!outline) return <p className="loading">{t('Loading…', '载入中…')}</p>
 
-  const inSpan = events.filter(e => yearsOf(e).start >= SPAN[0] && yearsOf(e).end <= SPAN[1])
-  const x = (year: number) => 4 + (year - SPAN[0]) / (SPAN[1] - SPAN[0]) * 92
+  const system = outline.pack.timeAxis
+  const span = windowOfYears(system, 1990, 2080)
+  const inSpan = events.filter(e => e.time!.older <= span.older && e.time!.younger >= span.younger)
   return (
     <article className="page">
       <h1>{t('Chronicle of the city', '城市编年')}</h1>
       <p className="lede">{t(
         'Years are AD of the setting’s alternate history. Each event lists the year each family of sources gives: the tabletop game (R. Talsorian Games, from 1988) and the video game (CD PROJEKT RED, 2020). Where only one family covers an event, only its year is shown; where they disagree, both are shown and the event spans them.',
         '年份为设定架空历史中的公元纪年。每个事件列出两家来源各自给出的年份：桌游（R. Talsorian Games，1988 年起）与电子游戏（CD PROJEKT RED，2020 年）。只有一家涉及的事件只列其年份；两家不一致时并列两说，事件跨越两者。')}</p>
-      <figure className="timeline-strip" aria-label={t('1990 to 2080', '1990—2080 年')}>
-        <svg viewBox="0 0 100 18" preserveAspectRatio="none" role="img">
-          <line x1="4" x2="96" y1="12" y2="12" className="axis" />
-          {[1990, 2005, 2020, 2035, 2050, 2065, 2080].map(year => <g key={year}><line x1={x(year)} x2={x(year)} y1="11" y2="13" className="axis" /><text x={x(year)} y="17.5" className="tick">{year}</text></g>)}
-          {inSpan.map((event, i) => {
-            const { start, end } = yearsOf(event)
-            return <a key={event.id} href={`#${event.id}`}><rect x={x(start) - 0.4} width={Math.max(0.8, x(end) - x(start) + 0.8)} y={2 + (i % 4) * 2.2} height="1.6" rx="0.4" className={`mark ${event.time?.uncertaintyLevel ? 'disputed' : ''}`}><title>{`${yearsOf(event).label} ${pick(event.title as Text, lang)}`}</title></rect></a>
-          })}
-        </svg>
+      <figure className="timeline-strip" ref={strip}>
+        {width > 0 && <TimeAxis window={span} width={width} fixed axis={system} language={lang}
+          ariaLabel={t('1990 to 2080', '1990—2080 年')} ticks={calendarTicks(system, span, { step: 15, origin: 1990 })} stackMarkers
+          markers={inSpan.map(event => ({ id: event.id, older: event.time!.older, younger: event.time!.younger, href: `#${event.id}`,
+            muted: !!event.time?.uncertaintyLevel, label: `${yearsOf(event).label} ${pick(event.title as Text, lang)}` }))} />}
         <figcaption className="sub">{t('Pale bars: approximate or disputed years. Click a bar to jump to the event.', '浅色条：约数或有争议的年份。点击色条跳到对应事件。')}</figcaption>
       </figure>
       <ol className="chronicle">
@@ -72,7 +79,8 @@ export default function ChroniclePage() {
               <div>
                 <strong>{pick(event.title as Text, lang)}</strong> <span className="sub">· {pick(KIND[event.kind ?? ''], lang)}{confidence && <> · {pick(CONFIDENCE[confidence], lang)}</>}</span>
                 <p>{pick(event.summary as Text, lang)}</p>
-                {datings?.length ? <p className="dating"><strong>{t('Datings by source family: ', '各家来源年代：')}</strong>{datings.map((d, i) => { const a = axisToYear(d.time.older), b = axisToYear(d.time.younger); return <span key={d.id} className="family">{i > 0 && ' · '}{pick(d.label as Text, lang)} <strong className={new Set(datings.map(x => x.time.older + ':' + x.time.younger)).size > 1 ? 'clash' : undefined}>{a === b ? a : `${a}–${b}`}</strong></span> })}</p> : null}
+                {datings?.length ? <div className="dating"><strong>{t('Datings by source family: ', '各家来源年代：')}</strong>
+                  <Datings time={event.time!} datings={datings} system={system} showMain={false} language={lang} /></div> : null}
                 {claim && <p className="dating sub">{pick(claim.statement as Text, lang)}</p>}
                 {event.regions?.length ? <p className="sub">{event.regions.map((id, i) => { const e = outline.byId.get(id); return e ? <span key={id}>{i > 0 && ' · '}<Link to={`/entries/${id}`}>{pick(e.name as Text, lang)}</Link></span> : null })}</p> : null}
                 {claim && <p className="sub">{t('Sources: ', '出处：')}{claim.links.map(l => sources.get(l.sourceId)?.title ?? l.sourceId).join('; ')}</p>}
