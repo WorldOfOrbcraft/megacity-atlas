@@ -22,7 +22,7 @@ export default defineSite({
   // with the atlas and the outline it fetches reported apart. Reported only: no size budget since orbcraft 0.25.0.
   firstScreen: { from: 'html', route: '/', data: [/\/assets\/.*\.bin$/, '/content/outline.json'] },
   // Measure each route; only the map receives canvas gestures.
-  perf: {pages: ['/', '/chronicle', '/entries', '/entries/afterlife', '/entries/maelstrom', '/search?q=afterlife', '/about'], runs: 3, preset: 'mobile', mark: 'map-drawn',
+  perf: {pages: ['/', '/chronicle', '/entries', '/entries/afterlife', '/entries/maelstrom', '/search?q=afterlife', '/about'], runs: 3, preset: 'mobile', mark: null,
     interactions: {'/': {map: 'canvas', steps: [{kind: 'drag', by: {dx: 160, dy: 90}}, {kind: 'wheel', deltaY: -240}], settleMs: 300}}},
   smoke: {
     context: { locale: 'zh-CN' },
