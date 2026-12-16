@@ -19,7 +19,7 @@ import { planeToGlobe } from '../src/world/frames'
 import { cityWorld, yearToAxis } from '../src/world/world'
 
 export interface DraftEntry {
-  summary?: { en: string; zh: string }; body?: { en: string; zh: string }; sources?: string[]; uncertain?: string[]
+  summary?: { en: string; zh: string }; body?: { en: string; zh: string }; sources?: string[]; uncertain?: string[]; locator?: string
 }
 const check = process.argv.includes('--check')
 const entries: Record<string, DraftEntry> = existsSync('data/entries.json') ? JSON.parse(readFileSync('data/entries.json', 'utf8')) : {}
@@ -36,7 +36,7 @@ const claimFor = (id: string, sources: string[] | undefined): string[] => {
   const links = (sources ?? []).filter(source => SOURCE_IDS.has(source))
   if (!links.length) return []
   claims.push({
-    id: `claim-${id}`, subject: id, nature: 'editorial', confidence: 'medium', links: links.map(sourceId => ({ sourceId, relation: 'supports' })),
+    id: `claim-${id}`, subject: id, nature: 'editorial', confidence: 'medium', links: links.map(sourceId => ({ sourceId, relation: 'supports', locator: entries[id]?.locator })),
     statement: { en: 'Setting lore as described in the cited sources, summarised in the editors’ words.', zh: '设定内容依据所列出处，由编者自行概述。' },
   })
   return [`claim-${id}`]
@@ -69,6 +69,10 @@ const at = (id: string, approximate?: boolean) => {
 
 const relations: ContentRelation[] = []
 const relate = (type: string, from: string, to: string, claimIds: string[] = []) => relations.push({ id: `${from}--${type}--${to}`, type, from, to, claims: claimIds })
+
+relations.push({ id: 'kabuki-sutter--near--lizzies-bar', type: 'near', from: 'kabuki-sutter', to: 'lizzies-bar', claims: ['claim-kabuki-sutter'] })
+relations.push({ id: 'kabuki-allen-south--near--kabuki-ho-oh', type: 'near', from: 'kabuki-allen-south', to: 'kabuki-ho-oh', claims: ['claim-kabuki-allen-south'] })
+relations.push({ id: 'kabuki-roundabout--near--kabuki-market', type: 'near', from: 'kabuki-roundabout', to: 'kabuki-market', claims: ['claim-kabuki-roundabout'] })
 
 const entities: ContentEntity[] = [
   ...GROUPS.filter(group => group.id !== 'waters').map(group => entity(group, 'district', { regions: [group.id], places: at(group.id, group.id === 'badlands'), attributes: { layer: 'districts' } },

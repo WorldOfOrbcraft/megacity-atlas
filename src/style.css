@@ -85,3 +85,14 @@ a { color: var(--oc-accent); }
 @media (max-width: 640px) {
   .site .oc-shell-search { order: 3; flex-basis: 100%; max-width: none; margin-inline-start: 0; }
 }
+
+@media (max-width: 600px) {
+  .map-page > .map-card {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: 24svh;
+    overflow: auto;
+    margin: 0 8px;
+  }
+}

@@ -1,19 +1,19 @@
 {
  "totals": {
-  "sources": 9,
-  "claims": 83,
-  "claimLinks": 105,
-  "entities": 59,
+  "sources": 10,
+  "claims": 93,
+  "claimLinks": 115,
+  "entities": 69,
   "entities:district": 7,
   "entities:subdistrict": 22,
   "entities:water": 2,
+  "entities:landmark": 11,
+  "entities:venue": 6,
   "entities:building": 8,
-  "entities:venue": 5,
-  "entities:landmark": 2,
   "entities:gang": 10,
   "entities:nomads": 1,
   "entities:corporation": 2,
-  "relations": 63,
+  "relations": 76,
   "events": 9,
   "eventPhases": 0,
   "dispersals": 0,
@@ -28,53 +28,53 @@
   "frames": 2,
   "ephemerides": 0,
   "nonEntityRefs": 2,
-  "placement:inferred": 46
+  "placement:inferred": 56
  },
  "coverage": [
   {
    "metric": "entities.name.en",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.name.zh",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.summary.en",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.summary.zh",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.body.en",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.body.zh",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.names",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.name.en.recorded",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.name.zh.recorded",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "events.title.en",
@@ -148,23 +148,23 @@
   },
   {
    "metric": "claims.statement.en",
-   "have": 83,
-   "of": 83
+   "have": 93,
+   "of": 93
   },
   {
    "metric": "claims.statement.zh",
-   "have": 83,
-   "of": 83
+   "have": 93,
+   "of": 93
   },
   {
    "metric": "entities.body",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "entities.claims",
-   "have": 59,
-   "of": 59
+   "have": 69,
+   "of": 69
   },
   {
    "metric": "events.claims",
@@ -178,8 +178,8 @@
   },
   {
    "metric": "relations.claims",
-   "have": 22,
-   "of": 63
+   "have": 25,
+   "of": 76
   },
   {
    "metric": "regionLayers.claims",
@@ -198,18 +198,23 @@
   },
   {
    "metric": "claims.located",
-   "have": 0,
-   "of": 83
+   "have": 10,
+   "of": 93
   },
   {
    "metric": "sources.cited",
-   "have": 6,
-   "of": 9
+   "have": 7,
+   "of": 10
   },
   {
    "metric": "claims.used",
-   "have": 83,
-   "of": 83
+   "have": 93,
+   "of": 93
+  },
+  {
+   "metric": "locators.checked",
+   "have": 0,
+   "of": 10
   }
  ],
  "issues": [
@@ -356,6 +361,76 @@
    "ref": "north-bay",
    "path": "entities/north-bay/names/1",
    "message": "\"沃森以北海湾\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-sutter",
+   "path": "entities/kabuki-sutter/names/1",
+   "message": "\"萨特街\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-creek-loop",
+   "path": "entities/kabuki-creek-loop/names/1",
+   "message": "\"溪环路\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-bellevue",
+   "path": "entities/kabuki-bellevue/names/1",
+   "message": "\"贝尔维尤高架步道\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-central",
+   "path": "entities/kabuki-central/names/1",
+   "message": "\"歌舞伎町中央\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-allen-south",
+   "path": "entities/kabuki-allen-south/names/1",
+   "message": "\"艾伦街南\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-pinewood-south",
+   "path": "entities/kabuki-pinewood-south/names/1",
+   "message": "\"松林街南\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-kennedy-north",
+   "path": "entities/kabuki-kennedy-north/names/1",
+   "message": "\"肯尼迪北\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-charter",
+   "path": "entities/kabuki-charter/names/1",
+   "message": "\"宪章街\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-ho-oh",
+   "path": "entities/kabuki-ho-oh/names/1",
+   "message": "\"凤凰俱乐部\" (zh-Hans) was coined by the editors"
+  },
+  {
+   "code": "editorial-name",
+   "severity": "info",
+   "ref": "kabuki-roundabout",
+   "path": "entities/kabuki-roundabout/names/1",
+   "message": "\"歌舞伎町环岛\" (zh-Hans) was coined by the editors"
   },
   {
    "code": "editorial-name",
@@ -597,6 +672,66 @@
   {
    "code": "no-claims",
    "severity": "warning",
+   "path": "relations/kabuki-sutter--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-creek-loop--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-bellevue--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-central--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-allen-south--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-pinewood-south--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-kennedy-north--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-charter--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-ho-oh--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
+   "path": "relations/kabuki-roundabout--part-of--kabuki",
+   "message": "relation has no claims"
+  },
+  {
+   "code": "no-claims",
+   "severity": "warning",
    "path": "relations/arasaka-tower--part-of--corpo-plaza",
    "message": "relation has no claims"
   },
@@ -605,122 +740,6 @@
    "severity": "warning",
    "path": "relations/konpeki-plaza--part-of--corpo-plaza",
    "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/afterlife--part-of--little-china",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/megabuilding-h10--part-of--little-china",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/lizzies-bar--part-of--kabuki",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/kabuki-market--part-of--kabuki",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/all-foods-plant--part-of--northside",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/totentanz--part-of--northside",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/jig-jig-street--part-of--japantown",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/clouds--part-of--japantown",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/arasaka-estate--part-of--north-oak",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/columbarium--part-of--north-oak",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/city-hall--part-of--the-glen",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/black-sapphire--part-of--dogtown",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/sunset-motel--part-of--rocky-ridge",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/arasaka--present-in--corpo-plaza",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/arasaka--present-in--arasaka-waterfront",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/arasaka--present-in--north-oak",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "no-claims",
-   "severity": "warning",
-   "path": "relations/militech--present-in--corpo-plaza",
-   "message": "relation has no claims"
-  },
-  {
-   "code": "orphan-entity",
-   "severity": "info",
-   "ref": "pacific-ocean",
-   "path": "entities/pacific-ocean",
-   "message": "entity pacific-ocean is linked by no relation, event, dispersal, lineage, region or attribute"
-  },
-  {
-   "code": "orphan-entity",
-   "severity": "info",
-   "ref": "north-bay",
-   "path": "entities/north-bay",
-   "message": "entity north-bay is linked by no relation, event, dispersal, lineage, region or attribute"
   }
  ]
 }

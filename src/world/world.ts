@@ -40,6 +40,7 @@ export const cityProfile: ContentProfile = {
     { id: 'politics', label: label('Politics', '政局') }, { id: 'heist', label: label('Heist or raid', '劫案与突袭') },
   ],
   relationTypes: [
+    { id: 'near', label: label('near', '附近') },
     { id: 'part-of', label: label('part of', '属于'), inverse: { id: 'has-part', label: label('includes', '包括') } },
     { id: 'present-in', label: label('present in', '活动于'), inverse: { id: 'hosts', label: label('home to', '盘踞势力') } },
   ],
