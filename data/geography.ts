@@ -86,6 +86,16 @@ export const REGIONS: RegionDef[] = [
 export interface PlaceDef extends Named { type: 'landmark' | 'venue' | 'building'; region: string; at: XY; confidence: 'high' | 'medium' | 'low' }
 /** Landmarks of the 2077 era, filed under the sub-district the game puts them in. Positions inside it are editorial. */
 export const PLACES: PlaceDef[] = [
+  {"id": "kabuki-sutter", "en": "Sutter Street", "zh": "萨特街", "region": "kabuki", "type": "landmark", "at": [510, 5220], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-creek-loop", "en": "Creek Loop", "zh": "溪环路", "region": "kabuki", "type": "landmark", "at": [1420, 5590], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-bellevue", "en": "Bellevue Overwalk", "zh": "贝尔维尤高架步道", "region": "kabuki", "type": "landmark", "at": [1540, 5930], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-central", "en": "Kabuki: Central", "zh": "歌舞伎町中央", "region": "kabuki", "type": "landmark", "at": [890, 5540], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-allen-south", "en": "Allen Street South", "zh": "艾伦街南", "region": "kabuki", "type": "landmark", "at": [940, 4760], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-pinewood-south", "en": "Pinewood Street South", "zh": "松林街南", "region": "kabuki", "type": "landmark", "at": [1540, 4980], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-kennedy-north", "en": "Kennedy North", "zh": "肯尼迪北", "region": "kabuki", "type": "landmark", "at": [930, 6300], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-charter", "en": "Charter Street", "zh": "宪章街", "region": "kabuki", "type": "landmark", "at": [300, 5700], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-ho-oh", "en": "Ho-Oh Club", "zh": "凤凰俱乐部", "region": "kabuki", "type": "venue", "at": [1110, 4860], "confidence": "medium", "zhStanding": "editorial"},
+  {"id": "kabuki-roundabout", "en": "Kabuki Roundabout", "zh": "歌舞伎町环岛", "region": "kabuki", "type": "landmark", "at": [1180, 5780], "confidence": "medium", "zhStanding": "editorial"},
   { id: 'arasaka-tower', en: 'Arasaka Tower', zh: '荒坂塔', type: 'building', region: 'corpo-plaza', at: [-600, 1900], confidence: 'high' },
   { id: 'konpeki-plaza', en: 'Konpeki Plaza', zh: '紺碧广场', zhStanding: 'editorial', type: 'building', region: 'corpo-plaza', at: [-1300, 1100], confidence: 'low' },
   { id: 'afterlife', en: 'The Afterlife', zh: '来生', type: 'venue', region: 'little-china', at: [-1900, 4800], confidence: 'high' },

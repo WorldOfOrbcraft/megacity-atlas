@@ -4,6 +4,7 @@ import type { SourceRecord } from '@dajiaohuang/orbcraft/content'
 
 export type Family = 'rtg' | 'cdpr'
 export const SOURCES: (SourceRecord & { family?: Family })[] = [
+  {"id": "kabuki-guide", "title": "Kabuki – Watson (Cyberpunk 2077 location guide)", "publisher": "Game-Maps.com", "url": "https://game-maps.com/C77/Kabuki-Map.asp"},
   { id: 'cdpr-fcg', title: 'Fan Content Guidelines', publisher: 'CD PROJEKT RED', url: 'https://www.cdprojektred.com/en/fan-content', accessed: '2026-12-11' },
   { id: 'rtg-hcp', title: 'Homebrew Content Policy', publisher: 'R. Talsorian Games', url: 'https://rtalsoriangames.com/homebrew-content-policy/', accessed: '2026-12-11' },
   { id: 'cp2013', title: 'Cyberpunk (tabletop role-playing game, later called Cyberpunk 2013)', publisher: 'R. Talsorian Games', year: 1988, family: 'rtg' },

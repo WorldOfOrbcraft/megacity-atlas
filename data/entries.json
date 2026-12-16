@@ -1,4 +1,144 @@
 {
+ "kabuki-sutter": {
+  "summary": {
+   "en": "A Kabuki travel point named for the street that passes Lizzie’s Bar.",
+   "zh": "这处歌舞伎町交通点以丽兹酒吧所在的萨特街命名。"
+  },
+  "body": {
+   "en": "A Kabuki travel point named for the street that passes Lizzie’s Bar.\n\nSource location: Fast Travel Dataterms, FT 01; In-game Lizzie’s Bar street approach. The marker is schematic.",
+   "zh": "这处歌舞伎町交通点以丽兹酒吧所在的萨特街命名。\n\n出处定位：Fast Travel Dataterms, FT 01; In-game Lizzie’s Bar street approach。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 01; In-game Lizzie’s Bar street approach"
+ },
+ "kabuki-creek-loop": {
+  "summary": {
+   "en": "Creek Loop is one of Kabuki’s named street-level travel stops.",
+   "zh": "溪环路是歌舞伎町有名称的街面交通点之一。"
+  },
+  "body": {
+   "en": "Creek Loop is one of Kabuki’s named street-level travel stops.\n\nSource location: Fast Travel Dataterms, FT 02. The marker is schematic.",
+   "zh": "溪环路是歌舞伎町有名称的街面交通点之一。\n\n出处定位：Fast Travel Dataterms, FT 02。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 02"
+ },
+ "kabuki-bellevue": {
+  "summary": {
+   "en": "Bellevue Overwalk supplies a named reference for Kabuki’s raised pedestrian routes.",
+   "zh": "贝尔维尤高架步道可作为辨认歌舞伎町高架步行线路的地标。"
+  },
+  "body": {
+   "en": "Bellevue Overwalk supplies a named reference for Kabuki’s raised pedestrian routes.\n\nSource location: Fast Travel Dataterms, FT 03. The marker is schematic.",
+   "zh": "贝尔维尤高架步道可作为辨认歌舞伎町高架步行线路的地标。\n\n出处定位：Fast Travel Dataterms, FT 03。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 03"
+ },
+ "kabuki-central": {
+  "summary": {
+   "en": "Kabuki: Central is a named travel point for the interior of the subdistrict.",
+   "zh": "歌舞伎町中央是服务街区内部的一处交通点。"
+  },
+  "body": {
+   "en": "Kabuki: Central is a named travel point for the interior of the subdistrict.\n\nSource location: Fast Travel Dataterms, FT 04. The marker is schematic.",
+   "zh": "歌舞伎町中央是服务街区内部的一处交通点。\n\n出处定位：Fast Travel Dataterms, FT 04。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 04"
+ },
+ "kabuki-allen-south": {
+  "summary": {
+   "en": "Allen Street South is a southern Kabuki travel point on the street associated with the Ho-Oh Club.",
+   "zh": "艾伦街南位于歌舞伎町南部，所在街道也通往凤凰俱乐部。"
+  },
+  "body": {
+   "en": "Allen Street South is a southern Kabuki travel point on the street associated with the Ho-Oh Club.\n\nSource location: Fast Travel Dataterms, FT 05; Monster Hunt. The marker is schematic.",
+   "zh": "艾伦街南位于歌舞伎町南部，所在街道也通往凤凰俱乐部。\n\n出处定位：Fast Travel Dataterms, FT 05; Monster Hunt。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 05; Monster Hunt"
+ },
+ "kabuki-pinewood-south": {
+  "summary": {
+   "en": "Pinewood Street South is a named travel point in the southern part of Kabuki.",
+   "zh": "松林街南是歌舞伎町南部的一处交通点。"
+  },
+  "body": {
+   "en": "Pinewood Street South is a named travel point in the southern part of Kabuki.\n\nSource location: Fast Travel Dataterms, FT 06. The marker is schematic.",
+   "zh": "松林街南是歌舞伎町南部的一处交通点。\n\n出处定位：Fast Travel Dataterms, FT 06。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 06"
+ },
+ "kabuki-kennedy-north": {
+  "summary": {
+   "en": "Kennedy North is a Kabuki travel point and a reference for approaching the block featured in Troublesome Neighbors.",
+   "zh": "肯尼迪北是歌舞伎町的一处交通点，可用来辨认任务「麻烦的邻居」所在街段。"
+  },
+  "body": {
+   "en": "Kennedy North is a Kabuki travel point and a reference for approaching the block featured in Troublesome Neighbors.\n\nSource location: Fast Travel Dataterms, FT 08; Troublesome Neighbors. The marker is schematic.",
+   "zh": "肯尼迪北是歌舞伎町的一处交通点，可用来辨认任务「麻烦的邻居」所在街段。\n\n出处定位：Fast Travel Dataterms, FT 08; Troublesome Neighbors。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 08; Troublesome Neighbors"
+ },
+ "kabuki-charter": {
+  "summary": {
+   "en": "The Charter Street travel point is listed among the stops serving Kabuki.",
+   "zh": "宪章街交通点属于服务歌舞伎町的站点。"
+  },
+  "body": {
+   "en": "The Charter Street travel point is listed among the stops serving Kabuki.\n\nSource location: Fast Travel Dataterms, FT 09. The marker is schematic.",
+   "zh": "宪章街交通点属于服务歌舞伎町的站点。\n\n出处定位：Fast Travel Dataterms, FT 09。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Fast Travel Dataterms, FT 09"
+ },
+ "kabuki-ho-oh": {
+  "summary": {
+   "en": "The Ho-Oh Club stands on Allen Street and provides an address for the events of Monster Hunt.",
+   "zh": "凤凰俱乐部位于艾伦街，是任务「猎杀怪物」发生的地点。"
+  },
+  "body": {
+   "en": "The Ho-Oh Club stands on Allen Street and provides an address for the events of Monster Hunt.\n\nSource location: Gig: Monster Hunt. The marker is schematic.",
+   "zh": "凤凰俱乐部位于艾伦街，是任务「猎杀怪物」发生的地点。\n\n出处定位：Gig: Monster Hunt。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Gig: Monster Hunt"
+ },
+ "kabuki-roundabout": {
+  "summary": {
+   "en": "Street stalls line the roundabout and make it a distinctive feature of Kabuki’s market area.",
+   "zh": "环岛周边分布着街摊，是歌舞伎町市场一带的地标。"
+  },
+  "body": {
+   "en": "Street stalls line the roundabout and make it a distinctive feature of Kabuki’s market area.\n\nSource location: Known locations, Kabuki Roundabout. The marker is schematic.",
+   "zh": "环岛周边分布着街摊，是歌舞伎町市场一带的地标。\n\n出处定位：Known locations, Kabuki Roundabout。地图标记为示意位置。"
+  },
+  "sources": [
+   "kabuki-guide"
+  ],
+  "locator": "Known locations, Kabuki Roundabout"
+ },
  "afterlife": {
   "summary": {
    "en": "The Afterlife is a mercenary bar in Watson, set in a former morgue, where solos and fixers meet and drinks are named after dead legends.",

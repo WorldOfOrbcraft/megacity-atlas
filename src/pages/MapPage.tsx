@@ -123,7 +123,7 @@ export default function MapPage() {
     const focusBounds = focus ? bounds!.of.get(focus) : undefined
     const at = focus ? outline.byId.get(focus)?.places?.[0]?.position : undefined
     state.current.camera ??= focusBounds ? model.fit!(focusBounds, viewport, FOCUS_MARGIN)
-      : at ? { longitude: at[0], latitude: at[1], zoom: homeZoom(state.current.projection, rect.width, rect.height) + 1.2 }
+      : at ? { longitude: at[0], latitude: at[1], zoom: homeZoom(state.current.projection, rect.width, rect.height) + (focus?.startsWith('kabuki-') ? 2.2 : 1.2) }
       : model.fit!(bounds!.home, viewport, HOME_MARGIN)
     const themeOf = (scheme: 'light' | 'dark') => mergeTheme(themeFor('parchment', scheme), scheme === 'dark' ? { background: '#0b0d12', ocean: '#12202c' } : {})
     let theme = themeOf(currentColorScheme())
@@ -159,6 +159,7 @@ export default function MapPage() {
         })
         const labels = createMapLabels()
         for (const { place, x, y, text } of shown) {
+          if (frame.interacting) break
           ctx.font = font(place.rank)
           labels.point(x, y, ctx.measureText(text).width + 2, 14, text, { priority: -place.rank, marker: 4, offset: 7, font: font(place.rank), id: place.entity.id })
         }
@@ -167,9 +168,9 @@ export default function MapPage() {
           fill: region => shade((GROUP_FILL[String(region.attributes?.group ?? 'waters')] ?? ['#ccc', '#333'])[dark ? 1 : 0], region.id),
           stroke: dark ? '#f2e94e33' : '#3a2f4a44', strokeWidth: 0.7,
           selected: s.selected?.kind === 'region' ? s.selected.id : null, hovered: s.hovered, selectedStroke: '#ff2d6f',
-          label: detailed ? region => nameOf(region, s.lang) : () => null,
+          label: detailed && !frame.interacting ? region => nameOf(region, s.lang) : () => null,
           labelMinSize: localZoom >= 2.5 ? 26 : 46, font: regionFont,
-          ...(detailed ? labels.regions(painters.regions, { font: regionFont, minSize: localZoom >= 2.5 ? 26 : 46 }) : {}),
+          ...(detailed && !frame.interacting ? labels.regions(painters.regions, { font: regionFont, minSize: localZoom >= 2.5 ? 26 : 46 }) : {}),
         })
         // Gang turf (author setting): translucent fills, outlined, under the district outlines.
         if (s.showTurf) {
@@ -189,7 +190,7 @@ export default function MapPage() {
           ctx.setLineDash([])
         }
         painters.groups.outline(ctx, p, groupIds, { stroke: dark ? '#f2e94e99' : '#2a2040', strokeWidth: 1.6 })
-        if (!detailed) painters.groups.draw(ctx, p, {
+        if (!detailed && !frame.interacting) painters.groups.draw(ctx, p, {
           fill: () => null, strokeWidth: 0, label: region => region.kind === 'water' ? null : nameOf(region, s.lang),
           labelMinSize: 60, font: groupFont, ...labels.regions(painters.groups, { font: groupFont, minSize: 60 }),
         })
@@ -199,7 +200,7 @@ export default function MapPage() {
         for (const line of graticuleLines) ctx.stroke(paths(line))
         ctx.fillStyle = dark ? '#9aa4b0' : '#3d4650'
         ctx.font = '10px system-ui, sans-serif'
-        for (const label of graticuleLabels(graticuleLines, { projection: p, minSpacingPx: 60, meridianLatitude: PLANE_ON_GLOBE[1] + 0.09, parallelLongitude: PLANE_ON_GLOBE[0] - 0.12 })) {
+        if (!frame.interacting) for (const label of graticuleLabels(graticuleLines, { projection: p, minSpacingPx: 60, meridianLatitude: PLANE_ON_GLOBE[1] + 0.09, parallelLongitude: PLANE_ON_GLOBE[0] - 0.12 })) {
           const at = p(label.position as [number, number])
           if (at) ctx.fillText(label.text, at[0] + 2, at[1] - 2)
         }
@@ -216,6 +217,7 @@ export default function MapPage() {
           ctx.lineWidth = 1
           ctx.stroke()
         })
+        if (frame.interacting) return
         for (const label of labels.layout({ width, height, gap: localZoom >= 2.5 ? 2 : 0, order: localZoom >= 2.5 ? ['point', 'region'] : REGIONS_FIRST })) {
           const point = label.request.kind === 'point'
           drawMapLabel(ctx, label, point
@@ -268,19 +270,18 @@ export default function MapPage() {
   const parentId = entity?.regions?.find(id => id !== entity.id)
   const parent = parentId ? outline?.byId.get(parentId) : undefined
   const gangsHere = selected?.kind === 'region' ? (outline?.pack.relations ?? []).filter(r => r.type === 'present-in' && r.to === selected.id).map(r => outline!.byId.get(r.from)).filter(Boolean) as ContentEntity[] : []
+  const nearby = outline?.pack.relations?.flatMap(relation => {
+    if (relation.type !== 'near' || !entity) return []
+    const id = relation.from === entity.id ? relation.to : relation.to === entity.id ? relation.from : null
+    const neighbor = id ? outline?.byId.get(id) : undefined
+    return neighbor ? [neighbor] : []
+  }) ?? []
   return (
     <div className="map-page">
       <div className="map-host" ref={host}>
         <canvas ref={canvas} tabIndex={0} aria-label={t('Map of the city. Drag to pan, scroll or pinch to zoom, click a district or place.', '城市地图。拖动平移，滚轮或双指缩放，点击城区或地点。')} />
         {(!atlas || !outline) && !error && <StateMessage className="map-wait" kind="loading">{t('Loading the atlas…', '地图载入中…')}</StateMessage>}
         {error && <StateMessage className="map-wait" kind="error">{error}</StateMessage>}
-      </div>
-      <div className="map-tools">
-        <ScaleBar bar={scale} language={lang} label={t('Editorial scale', '编者假定比例')} />
-        <ProjectionSelect choices={PROJECTIONS.map(({ choice, name }) => ({ ...choice, name: name ?? choice.name }))} value={projection} language={lang} grouped={false} load={false} onChange={choice => void chooseProjection(choice.id)} labels={{ projection: t('Projection', '投影') }} />
-        <label className="toggle"><input type="checkbox" checked={showTurf} onChange={event => setShowTurf(event.target.checked)} /> {t('Gang turf (author setting, illustrative)', '帮派地盘（作者设定，示意）')}</label>
-        {showTurf && atlas && <Legend className="legend" orientation="horizontal" items={atlas.turf.map(turf => ({kind: 'fill', color: TURF_COLOR[turf.id], label: <Link to={`/entries/${turf.id}`}>{pick(turf.name, lang)}</Link>}))} />}
-        <p className="map-note">{t('Districts and places are the editors’ drawing, not traced from official maps; the Badlands are approximate. The plane’s origin (Corpo Plaza), north-up orientation, metres and placement on Earth are editorial assumptions. Layout of the 2077 era.', '城区与地点为编者自绘，非描摹官方地图；恶土部分为近似。平面原点（公司广场）、北向朝上、米制比例及在地球上的落位均为编者假定。布局为 2077 年代。')}</p>
       </div>
       {entity && (
         <MapCard className="map-card" position="top-right" headingLevel={2} onClose={() => setSelected(null)} closeLabel={t('Close', '关闭')} title={pick(entity.name as { en: string; zh: string }, lang)}>
@@ -289,9 +290,17 @@ export default function MapPage() {
           {entity.summary && <p>{pick(entity.summary as { en: string; zh: string }, lang)}</p>}
           {gangsHere.length > 0 && <p className="sub">{t('Present here: ', '活动势力：')}{gangsHere.map((g, i) => <span key={g.id}>{i > 0 && ' · '}<Link to={`/entries/${g.id}`}>{pick(g.name as { en: string; zh: string }, lang)}</Link></span>)}</p>}
           {selected?.kind === 'region' && bounds?.of.has(selected.id) && <button className="zoom-to" onClick={() => void view.current?.controller.fit(bounds.of.get(selected.id)!, { margin: FOCUS_MARGIN, durationMs: 500 })}>{t('Zoom to it', '缩放到此处')}</button>}
+          {nearby.length > 0 && <p className="sub">{t('Nearby: ', '附近：')}{nearby.map((item, i) => <span key={item.id}>{i > 0 && ' · '}<Link to={`/entries/${item.id}`}>{pick(item.name as { en: string; zh: string }, lang)}</Link></span>)}</p>}
           <Link to={`/entries/${entity.id}`}>{t('Read the entry →', '阅读条目 →')}</Link>
         </MapCard>
       )}
+      <div className="map-tools">
+        <ScaleBar bar={scale} language={lang} label={t('Editorial scale', '编者假定比例')} />
+        <ProjectionSelect choices={PROJECTIONS.map(({ choice, name }) => ({ ...choice, name: name ?? choice.name }))} value={projection} language={lang} grouped={false} load={false} onChange={choice => void chooseProjection(choice.id)} labels={{ projection: t('Projection', '投影') }} />
+        <label className="toggle"><input type="checkbox" checked={showTurf} onChange={event => setShowTurf(event.target.checked)} /> {t('Gang turf (author setting, illustrative)', '帮派地盘（作者设定，示意）')}</label>
+        {showTurf && atlas && <Legend className="legend" orientation="horizontal" items={atlas.turf.map(turf => ({kind: 'fill', color: TURF_COLOR[turf.id], label: <Link to={`/entries/${turf.id}`}>{pick(turf.name, lang)}</Link>}))} />}
+        <p className="map-note">{t('Districts and places are the editors’ drawing, not traced from official maps; the Badlands are approximate. The plane’s origin (Corpo Plaza), north-up orientation, metres and placement on Earth are editorial assumptions. Layout of the 2077 era.', '城区与地点为编者自绘，非描摹官方地图；恶土部分为近似。平面原点（公司广场）、北向朝上、米制比例及在地球上的落位均为编者假定。布局为 2077 年代。')}</p>
+      </div>
     </div>
   )
 }
