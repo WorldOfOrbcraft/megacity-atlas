@@ -1,3 +1,4 @@
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 // The chronicle: every dated event, oldest first. Each event shows the years each family of sources gives, the
 // tabletop game (R. Talsorian Games) and the video game (CD PROJEKT RED), side by side; where they disagree the
 // event spans both and the clash is marked. A strip above the list shows 1990–2080 to scale (orbcraft's TimeAxis,
@@ -7,7 +8,7 @@ import { calendarTicks, windowOfYears, type Claim, type ContentEvent, type Conte
 import { Datings, TimeAxis } from '@dajiaohuang/orbcraft/react/content'
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
-import { Link } from '../link'
+import { Link } from '@dajiaohuang/orbcraft/react/shell'
 import { axisToYear } from '../world/years'
 
 const KIND: Record<string, Text> = {
@@ -49,7 +50,7 @@ export default function ChroniclePage() {
     observer.observe(host)
     return () => observer.disconnect()
   }, [outline])
-  if (!outline) return <p className="loading">{t('Loading…', '载入中…')}</p>
+  if (!outline) return <StateMessage kind="loading">{t('Loading…', '载入中…')}</StateMessage>
 
   const system = outline.pack.timeAxis
   const span = windowOfYears(system, 1990, 2080)

@@ -1,3 +1,6 @@
+import { currentColorScheme, mergeTheme, shade, themeFor, watchColorScheme } from '@dajiaohuang/orbcraft/themes'
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
+import { MapCard, ProjectionSelect, Legend, ScaleBar, type ScaleBarValue } from '@dajiaohuang/orbcraft/react/map-ui'
 import { createDrawMarker } from '@dajiaohuang/orbcraft/view'
 // The map of the city. The default view is the city plane: the azimuthal equidistant projection about the plane's
 // origin, so the editors' metric plane is shown undistorted. Other projections show the same data on Earth at the
@@ -19,7 +22,7 @@ import { prepareMapCanvas } from '@dajiaohuang/orbcraft/view'
 import { mapCameras, mountCameraView } from '@dajiaohuang/orbcraft/view/interact'
 import { loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Lang } from '../i18n'
-import { Link } from '../link'
+import { Link } from '@dajiaohuang/orbcraft/react/shell'
 import { loadAtlas, type Atlas } from '../map/atlas'
 import { PLANE_ON_GLOBE, WORLD_RADIUS_M } from '../world/frames'
 
@@ -43,14 +46,6 @@ const TURF_COLOR: Record<string, string> = {
   maelstrom: '#e0303a', 'tyger-claws': '#2ec4b6', valentinos: '#f2b134', 'sixth-street': '#4c7bd9', animals: '#8a5a2b',
   'voodoo-boys': '#7b3fe4', mox: '#ff4fa3', scavengers: '#6b6b6b', wraiths: '#a3a3a3', barghest: '#5f7f2f', aldecaldos: '#d9822b',
 }
-const shade = (hex: string, id: string) => {
-  let h = 0
-  for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0
-  const k = ((h >>> 0) % 7 - 3) * 5
-  const n = parseInt(hex.slice(1), 16)
-  const ch = (v: number) => Math.max(0, Math.min(255, v + k)).toString(16).padStart(2, '0')
-  return `#${ch(n >> 16)}${ch((n >> 8) & 255)}${ch(n & 255)}`
-}
 
 const PLACE_RANK: Record<string, number> = { building: 0, venue: 1, landmark: 1 }
 /** Pixels kept clear round the city when the map fits it, and round a district zoomed to. */
@@ -67,6 +62,7 @@ export default function MapPage() {
   const [atlas, setAtlas] = useState<Atlas | null>(null)
   const [outline, setOutline] = useState<Outline | null>(null)
   const [projection, setProjection] = useState<ProjectionId>('azimuthal-equidistant')
+  const [scale, setScale] = useState<ScaleBarValue | null>(null)
   const [selected, setSelected] = useState<Selection | null>(null)
   const [showTurf, setShowTurf] = useState(() => new URLSearchParams(location.search).has('turf'))
   const [error, setError] = useState<string | null>(null)
@@ -129,6 +125,8 @@ export default function MapPage() {
     state.current.camera ??= focusBounds ? model.fit!(focusBounds, viewport, FOCUS_MARGIN)
       : at ? { longitude: at[0], latitude: at[1], zoom: homeZoom(state.current.projection, rect.width, rect.height) + 1.2 }
       : model.fit!(bounds!.home, viewport, HOME_MARGIN)
+    const themeOf = (scheme: 'light' | 'dark') => mergeTheme(themeFor('parchment', scheme), scheme === 'dark' ? { background: '#0b0d12', ocean: '#12202c' } : {})
+    let theme = themeOf(currentColorScheme())
     const mounted = view.current = mountCameraView(host.current, {
       input: canvas.current,
       model,
@@ -140,14 +138,15 @@ export default function MapPage() {
         s.drawn = p
         markDrawn()
         const ctx = prepareMapCanvas(canvas.current!, frame)
-        const dark = matchMedia('(prefers-color-scheme: dark)').matches
-        ctx.fillStyle = dark ? '#0b0d12' : '#e9ecef'
+        const dark = theme.scheme === 'dark'
+        ctx.fillStyle = theme.background
         ctx.fillRect(0, 0, width, height)
         const paths = featurePaths(p)
-        ctx.fillStyle = dark ? '#12202c' : '#a9c4d8'
+        ctx.fillStyle = theme.ocean
         ctx.fill(paths({ type: 'Sphere' }))
         const zoom = frame.camera.zoom
-        const detailed = zoom > homeZoom(s.projection, width, height) + 0.5
+        const localZoom = zoom - homeZoom(s.projection, width, height)
+        const detailed = localZoom > 0.5
         // District, sub-district and place names in one layout (orbcraft 0.25's createMapLabels): the painters hand their
         // names over (anchors nudged a line or a third of the name aside), the places come with their markers, which no
         // label covers, and the page draws what the layout keeps.
@@ -169,8 +168,8 @@ export default function MapPage() {
           stroke: dark ? '#f2e94e33' : '#3a2f4a44', strokeWidth: 0.7,
           selected: s.selected?.kind === 'region' ? s.selected.id : null, hovered: s.hovered, selectedStroke: '#ff2d6f',
           label: detailed ? region => nameOf(region, s.lang) : () => null,
-          labelMinSize: 46, font: regionFont,
-          ...(detailed ? labels.regions(painters.regions, { font: regionFont, minSize: 46 }) : {}),
+          labelMinSize: localZoom >= 2.5 ? 26 : 46, font: regionFont,
+          ...(detailed ? labels.regions(painters.regions, { font: regionFont, minSize: localZoom >= 2.5 ? 26 : 46 }) : {}),
         })
         // Gang turf (author setting): translucent fills, outlined, under the district outlines.
         if (s.showTurf) {
@@ -195,7 +194,7 @@ export default function MapPage() {
           labelMinSize: 60, font: groupFont, ...labels.regions(painters.groups, { font: groupFont, minSize: 60 }),
         })
         // Graticule on Earth (the city's placement on it is editorial).
-        ctx.strokeStyle = dark ? '#ffffff1c' : '#0000001c'
+        ctx.strokeStyle = theme.graticule.stroke
         ctx.lineWidth = 0.6
         for (const line of graticuleLines) ctx.stroke(paths(line))
         ctx.fillStyle = dark ? '#9aa4b0' : '#3d4650'
@@ -217,7 +216,7 @@ export default function MapPage() {
           ctx.lineWidth = 1
           ctx.stroke()
         })
-        for (const label of labels.layout({ width, height, gap: 0, order: REGIONS_FIRST })) {
+        for (const label of labels.layout({ width, height, gap: localZoom >= 2.5 ? 2 : 0, order: localZoom >= 2.5 ? ['point', 'region'] : REGIONS_FIRST })) {
           const point = label.request.kind === 'point'
           drawMapLabel(ctx, label, point
             ? { fill: dark ? '#f1ece4' : '#1f1a16', halo: dark ? '#000000cc' : '#ffffffcc', align: 'left' }
@@ -226,24 +225,7 @@ export default function MapPage() {
         // Scale bar at the middle of the view (Orbcraft's scaleBar on Earth's radius, ./guides): the plane's metres and
         // its placement on Earth are editorial assumptions, so the bar says so.
         const bar = scaleBar(p, [frame.camera.longitude, frame.camera.latitude], WORLD_RADIUS_M, { maxPixels: 110 })
-        if (bar) {
-          const x0 = 12, y0 = height - 14
-          const distance = bar.metres >= 1000 ? `${bar.metres / 1000} km` : `${bar.metres} m`
-          const text = `${distance} ${s.lang === 'zh' ? '（编者假定比例）' : '(editorial scale)'}`
-          ctx.lineWidth = 4
-          ctx.strokeStyle = dark ? '#000000aa' : '#ffffffcc'
-          ctx.beginPath(); ctx.moveTo(x0, y0 - 4); ctx.lineTo(x0, y0); ctx.lineTo(x0 + bar.pixels, y0); ctx.lineTo(x0 + bar.pixels, y0 - 4); ctx.stroke()
-          ctx.lineWidth = 1.5
-          ctx.strokeStyle = dark ? '#f1ece4' : '#1f1a16'
-          ctx.stroke()
-          ctx.font = '11px system-ui, sans-serif'
-          ctx.textBaseline = 'bottom'
-          ctx.lineWidth = 3
-          ctx.strokeStyle = dark ? '#000000cc' : '#ffffffcc'
-          ctx.strokeText(text, x0, y0 - 6)
-          ctx.fillStyle = dark ? '#f1ece4' : '#1f1a16'
-          ctx.fillText(text, x0, y0 - 6)
-        }
+        setScale(previous => previous?.metres === bar?.metres && previous?.pixels === bar?.pixels ? previous : bar ?? null)
       },
       // Places first (within 9 px), then the sub-district under the pointer, both on the projection last drawn.
       onPick: pixel => {
@@ -259,7 +241,8 @@ export default function MapPage() {
         if (id !== state.current.hovered) { state.current.hovered = id; mounted.invalidate() }
       },
     })
-    return () => { mounted.dispose(); view.current = null; (painters as { regions: RegionPainter }).regions.clear() }
+    const stopScheme = watchColorScheme(scheme => { theme = themeOf(scheme); mounted.invalidate() })
+    return () => { stopScheme(); mounted.dispose(); view.current = null; (painters as { regions: RegionPainter }).regions.clear() }
   }, [painters, bounds, places, atlas, outline, turfShapes])
 
   useEffect(() => { view.current?.invalidate() }, [lang, selected, showTurf])
@@ -282,34 +265,32 @@ export default function MapPage() {
   }
 
   const entity: ContentEntity | undefined = selected ? outline?.byId.get(selected.id) : undefined
+  const parentId = entity?.regions?.find(id => id !== entity.id)
+  const parent = parentId ? outline?.byId.get(parentId) : undefined
   const gangsHere = selected?.kind === 'region' ? (outline?.pack.relations ?? []).filter(r => r.type === 'present-in' && r.to === selected.id).map(r => outline!.byId.get(r.from)).filter(Boolean) as ContentEntity[] : []
   return (
     <div className="map-page">
       <div className="map-host" ref={host}>
         <canvas ref={canvas} tabIndex={0} aria-label={t('Map of the city. Drag to pan, scroll or pinch to zoom, click a district or place.', '城市地图。拖动平移，滚轮或双指缩放，点击城区或地点。')} />
-        {(!atlas || !outline) && !error && <p className="map-wait">{t('Loading the atlas…', '地图载入中…')}</p>}
-        {error && <p className="map-wait">{error}</p>}
+        {(!atlas || !outline) && !error && <StateMessage className="map-wait" kind="loading">{t('Loading the atlas…', '地图载入中…')}</StateMessage>}
+        {error && <StateMessage className="map-wait" kind="error">{error}</StateMessage>}
       </div>
       <div className="map-tools">
-        <label>{t('Projection', '投影')}{' '}
-          <select value={projection} onChange={event => void chooseProjection(event.target.value as ProjectionId)}>
-            {PROJECTIONS.map(({ choice, name }) => <option key={choice.id} value={choice.id}>{(name ?? choice.name)[lang === 'zh' ? 'zh' : 'en']}</option>)}
-          </select>
-        </label>
+        <ScaleBar bar={scale} language={lang} label={t('Editorial scale', '编者假定比例')} />
+        <ProjectionSelect choices={PROJECTIONS.map(({ choice, name }) => ({ ...choice, name: name ?? choice.name }))} value={projection} language={lang} grouped={false} load={false} onChange={choice => void chooseProjection(choice.id)} labels={{ projection: t('Projection', '投影') }} />
         <label className="toggle"><input type="checkbox" checked={showTurf} onChange={event => setShowTurf(event.target.checked)} /> {t('Gang turf (author setting, illustrative)', '帮派地盘（作者设定，示意）')}</label>
-        {showTurf && atlas && <ul className="legend">{atlas.turf.map(turf => <li key={turf.id}><span style={{ background: TURF_COLOR[turf.id] }} /><Link to={`/entries/${turf.id}`}>{pick(turf.name, lang)}</Link></li>)}</ul>}
+        {showTurf && atlas && <Legend className="legend" orientation="horizontal" items={atlas.turf.map(turf => ({kind: 'fill', color: TURF_COLOR[turf.id], label: <Link to={`/entries/${turf.id}`}>{pick(turf.name, lang)}</Link>}))} />}
         <p className="map-note">{t('Districts and places are the editors’ drawing, not traced from official maps; the Badlands are approximate. The plane’s origin (Corpo Plaza), north-up orientation, metres and placement on Earth are editorial assumptions. Layout of the 2077 era.', '城区与地点为编者自绘，非描摹官方地图；恶土部分为近似。平面原点（公司广场）、北向朝上、米制比例及在地球上的落位均为编者假定。布局为 2077 年代。')}</p>
       </div>
       {entity && (
-        <aside className="map-card">
-          <button className="close" onClick={() => setSelected(null)} aria-label={t('Close', '关闭')}>×</button>
-          <h2>{pick(entity.name as { en: string; zh: string }, lang)}</h2>
+        <MapCard className="map-card" position="top-right" headingLevel={2} onClose={() => setSelected(null)} closeLabel={t('Close', '关闭')} title={pick(entity.name as { en: string; zh: string }, lang)}>
+          {parent && <p className="sub">{t('Area: ', '所属区域：')}{pick(parent.name as { en: string; zh: string }, lang)}</p>}
           <p className="sub">{pick(entity.name as { en: string; zh: string }, lang === 'zh' ? 'en' : 'zh')}</p>
           {entity.summary && <p>{pick(entity.summary as { en: string; zh: string }, lang)}</p>}
           {gangsHere.length > 0 && <p className="sub">{t('Present here: ', '活动势力：')}{gangsHere.map((g, i) => <span key={g.id}>{i > 0 && ' · '}<Link to={`/entries/${g.id}`}>{pick(g.name as { en: string; zh: string }, lang)}</Link></span>)}</p>}
           {selected?.kind === 'region' && bounds?.of.has(selected.id) && <button className="zoom-to" onClick={() => void view.current?.controller.fit(bounds.of.get(selected.id)!, { margin: FOCUS_MARGIN, durationMs: 500 })}>{t('Zoom to it', '缩放到此处')}</button>}
           <Link to={`/entries/${entity.id}`}>{t('Read the entry →', '阅读条目 →')}</Link>
-        </aside>
+        </MapCard>
       )}
     </div>
   )

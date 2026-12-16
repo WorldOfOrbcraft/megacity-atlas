@@ -1,9 +1,15 @@
-// The shell: header, language switch, routes and the notice every page carries. Each page is its own chunk.
-import { StrictMode, Suspense, lazy, useEffect, useState } from 'react'
+// The shell: Orbcraft's SiteShell (skip link, header, navigation, search, language, the notice every page carries) and
+// its router; each page is its own chunk. The brand, the words and the notice are the site's own.
+import '@dajiaohuang/orbcraft/styles/tokens.css'
+import '@dajiaohuang/orbcraft/styles/base.css'
+import '@dajiaohuang/orbcraft/styles/components.css'
+import '@dajiaohuang/orbcraft/styles/ui.css'
+import '@dajiaohuang/orbcraft/styles/themes/parchment.css'
+import { localized } from '@dajiaohuang/orbcraft/content'
+import { LanguageToggle, SearchBox, SiteShell, usePath, useLanguage, type LanguageOption, type NavItem } from '@dajiaohuang/orbcraft/react/shell'
+import { StrictMode, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
-import { LangContext, NOTICE, pick, type Lang } from './i18n'
-import { Link } from './link'
-import { navigate, usePath } from './nav'
+import { LangContext, NOTICE, type Lang } from './i18n'
 import './style.css'
 
 const MapPage = lazy(() => import('./pages/MapPage'))
@@ -17,14 +23,7 @@ const LINKS: [string, string, string][] = [
   ['/entries', 'Entries', '条目'], ['/about', 'About', '关于'],
 ]
 
-function initialLang(): Lang {
-  try {
-    const saved = localStorage.getItem('megacity-lang')
-    if (saved === 'en' || saved === 'zh') return saved
-  } catch { /* storage unavailable */ }
-  return navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : navigator.language ? 'en' : 'zh'
-}
-
+const LANGUAGES: LanguageOption<Lang>[] = [{ id: 'zh', label: '中文', name: '中文', lang: 'zh-Hans' }, { id: 'en', label: 'EN', name: 'English' }]
 function route(path: string) {
   if (path === '/' || path === '') return <MapPage />
   if (path.startsWith('/chronicle')) return <ChroniclePage />
@@ -35,30 +34,22 @@ function route(path: string) {
 }
 
 function App() {
-  const [lang, setLang] = useState<Lang>(initialLang)
+  const [lang, setLang] = useLanguage<Lang>({ languages: LANGUAGES, storageKey: 'megacity-lang', initial: 'zh' })
   const path = usePath()
-  useEffect(() => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'
-    try { localStorage.setItem('megacity-lang', lang) } catch { /* storage unavailable */ }
-  }, [lang])
-  const [query, setQuery] = useState('')
-  const isMap = path === '/' || path === ''
+  const t = (en: string, zh: string) => (lang === 'zh' ? zh : en)
+  const nav: NavItem[] = LINKS.map(([to, en, zh]) => ({ to, label: t(en, zh), match: to === '/entries' ? p => p.startsWith(to) || p.startsWith('/search') : undefined }))
   return (
     <LangContext.Provider value={lang}>
-      <header className="bar">
-        <Link to="/" className="brand">{lang === 'zh' ? '巨型都市地图集' : 'Megacity Atlas'}</Link>
-        <nav>{LINKS.map(([to, en, zh]) => (
-          <Link key={to} to={to} className={(to === '/' ? isMap : path.startsWith(to)) ? 'active' : undefined}>{lang === 'zh' ? zh : en}</Link>
-        ))}</nav>
-        <form className="search" role="search" onSubmit={event => { event.preventDefault(); navigate(`/search?q=${encodeURIComponent(query)}`) }}>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={lang === 'zh' ? '搜索城区、地标、帮派、事件…' : 'Search districts, places, gangs, events…'} aria-label={lang === 'zh' ? '搜索' : 'Search'} />
-        </form>
-        <button className="lang" onClick={() => setLang(lang === 'zh' ? 'en' : 'zh')} aria-label="Switch language / 切换语言">{lang === 'zh' ? 'EN' : '中文'}</button>
-      </header>
-      <main className={isMap ? 'main map-main' : 'main'}>
-        <Suspense fallback={<p className="loading">{lang === 'zh' ? '载入中…' : 'Loading…'}</p>}>{route(path)}</Suspense>
-      </main>
-      <footer className="notice">{pick(NOTICE, lang)}</footer>
+      <SiteShell className="site" layout="wide"
+        brand={t('Megacity Atlas', '巨型都市地图集')}
+        nav={nav}
+        search={<SearchBox action="/search" placeholder={t('Search districts, places, gangs, events…', '搜索城区、地标、帮派、事件…')}
+          labels={{ search: t('Search', '搜索'), submit: t('Search', '搜索') }} />}
+        language={<LanguageToggle languages={LANGUAGES} value={lang} onChange={setLang} labels={{ switchTo: l => `Switch language / 切换语言: ${l.name}` }} />}
+        notice={localized(NOTICE, lang)}
+        labels={{ skip: t('Skip to content', '跳到正文'), navigation: t('Main', '主导航'), loading: t('Loading…', '载入中…') }}>
+        {route(path)}
+      </SiteShell>
     </LangContext.Provider>
   )
 }
