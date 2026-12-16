@@ -100,3 +100,9 @@ Still open:
 - Hex aggregation: not asked for; the plan marks it as a density illustration only.
 
 New: `perf.interactions` runs its steps on every page of `pages`, and a page without a canvas fails with "no visible canvas". A per-page `interactions` (or a `pages` entry carrying its own steps) would let one block measure the map page with gestures and the text pages without.
+
+## Orbcraft 0.27.0
+
+- Adopted the shared style sheets and parchment preset with site colour overrides, shell and navigation, map cards, and UI states. Map painting follows live colour-scheme changes.
+- At high zoom the same editorial coordinates support smaller area labels and improved place-label priority. Cards surface the existing area relationship. Official-resolution geometry and additional locations require independently checked evidence.
+- Resolved the per-page performance interactions request. The map runs drag and wheel steps while the other routes run page-load measurements.

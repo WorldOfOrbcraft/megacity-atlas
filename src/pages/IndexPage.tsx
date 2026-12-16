@@ -1,3 +1,4 @@
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 // Every entry by kind and macro-region, and search over names, aliases and summaries in both languages
 // (Orbcraft's search index, built with the content).
 import { useEffect, useMemo, useState } from 'react'
@@ -5,8 +6,8 @@ import { searchContent, type ContentEntity, type SearchIndex } from '@dajiaohuan
 import { GROUPS } from '../../data/geography'
 import { loadOutline, loadSearch, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
-import { Link } from '../link'
-import { useSearch } from '../nav'
+import { Link } from '@dajiaohuang/orbcraft/react/shell'
+import { useSearch } from '@dajiaohuang/orbcraft/react/shell'
 
 const SECTIONS: { types: string[]; en: string; zh: string }[] = [
   { types: ['district'], en: 'Districts', zh: '城区' },
@@ -25,7 +26,7 @@ export default function IndexPage() {
   useEffect(() => { loadOutline().then(setOutline, () => undefined) }, [])
   useEffect(() => { if (query) loadSearch().then(setIndex, () => undefined) }, [query])
   const hits = useMemo(() => index && query ? searchContent(index, query, { limit: 40, within: true }) : [], [index, query])
-  if (!outline) return <p className="loading">{t('Loading…', '载入中…')}</p>
+  if (!outline) return <StateMessage kind="loading">{t('Loading…', '载入中…')}</StateMessage>
   const entities = outline.pack.entities ?? []
   const groupName = (id: unknown) => { const g = GROUPS.find(group => group.id === id); return g ? (lang === 'zh' ? g.zh : g.en) : '' }
   const item = (e: ContentEntity) => (
@@ -35,7 +36,7 @@ export default function IndexPage() {
     <article className="page">
       {query ? <>
         <h1>{t(`Search: ${query}`, `搜索：${query}`)}</h1>
-        {!index ? <p className="loading">{t('Loading the index…', '索引载入中…')}</p> : hits.length === 0 ? <p>{t('Nothing found.', '没有找到。')}</p> : (
+        {!index ? <StateMessage kind="loading">{t('Loading the index…', '索引载入中…')}</StateMessage> : hits.length === 0 ? <StateMessage kind="empty">{t('Nothing found.', '没有找到。')}</StateMessage> : (
           <ul className="list">{hits.map(hit => {
             const entity = outline.byId.get(hit.ref)
             if (entity) return item(entity)

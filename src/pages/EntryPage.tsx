@@ -1,3 +1,4 @@
+import { StateMessage } from '@dajiaohuang/orbcraft/react/ui'
 // One entry: the outline item at once, then the full item (reader text and evidence) from its chunk.
 import { useEffect, useState } from 'react'
 import { type Claim, type ContentEntity, type ContentPack } from '@dajiaohuang/orbcraft/content'
@@ -5,7 +6,7 @@ import { NameList } from '@dajiaohuang/orbcraft/react/content'
 import { PlacementBadge } from '@dajiaohuang/orbcraft/react/model'
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
-import { Link } from '../link'
+import { Link } from '@dajiaohuang/orbcraft/react/shell'
 import { Markdown } from '../markdown'
 
 const TYPE: Record<string, Text> = {
@@ -27,7 +28,7 @@ export default function EntryPage({ id }: { id: string }) {
     const entity = outline?.byId.get(id)
     if (entity) document.title = `${pick(entity.name as Text, lang)} · ${t('Megacity Atlas', '巨型都市地图集')}`
   }, [outline, id, lang])
-  if (!outline) return <p className="loading">{t('Loading…', '载入中…')}</p>
+  if (!outline) return <StateMessage kind="loading">{t('Loading…', '载入中…')}</StateMessage>
   const brief = outline.byId.get(id)
   if (!brief) return <article className="page"><h1>{t('No such entry', '没有这个条目')}</h1><Link to="/entries">{t('All entries', '全部条目')}</Link></article>
   const full: ContentEntity = chunk?.entities?.find(e => e.id === id) ?? brief
