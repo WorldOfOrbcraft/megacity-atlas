@@ -15,7 +15,7 @@ import {
 import { seedPartition } from '@dajiaohuang/orbcraft/content/seeds'
 import { densifyGeometry, transformRegionLayer } from '@dajiaohuang/orbcraft/content/transform'
 import { unionRegionGroups } from '@dajiaohuang/orbcraft/content/union'
-import { EXTENT, FACTIONS, GROUPS, OCEAN, REGIONS, type XY } from '../data/geography'
+import { EXTENT, FACTIONS, GROUPS, OCEAN, REGIONS, type GroupId, type XY } from '../data/geography'
 import { planeToGlobe } from '../src/world/frames'
 import { DETAIL_TOLERANCES } from '../src/map/detail'
 
@@ -39,8 +39,8 @@ const seededById = new Map(seeded.regions.map(region => [region.id, region]))
 // Plane coordinates to the micrometre, so the build is the same on every engine.
 const round = (ring: number[][]) => ring.map(([x, y]) => [Number(x.toFixed(6)), Number(y.toFixed(6))])
 const rounded = (geometry: Region['geometry']): Region['geometry'] => geometry.type === 'Polygon'
-  ? { type: 'Polygon', coordinates: geometry.coordinates.map(round) as never }
-  : { type: 'MultiPolygon', coordinates: geometry.coordinates.map(polygon => polygon.map(round)) as never }
+  ? { type: 'Polygon', coordinates: geometry.coordinates.map(round) }
+  : { type: 'MultiPolygon', coordinates: geometry.coordinates.map(polygon => polygon.map(round)) }
 const byKind = (kind: string) => REGIONS.filter(region => region.kind === kind)
 const planeRegions: Region[] = [...byKind('land'), ...byKind('water')].map(region => ({
   id: region.id,
@@ -74,8 +74,8 @@ const toGlobe = (shape: Region['geometry']): Region['geometry'] => {
   const dense = densifyGeometry(shape, DENSIFY)
   const move = (ring: number[][]) => ring.map(p => planeToGlobe(p as unknown as XY))
   return dense.type === 'Polygon'
-    ? { type: 'Polygon', coordinates: dense.coordinates.map(move) as never }
-    : { type: 'MultiPolygon', coordinates: dense.coordinates.map(polygon => polygon.map(move)) as never }
+    ? { type: 'Polygon', coordinates: dense.coordinates.map(move) }
+    : { type: 'MultiPolygon', coordinates: dense.coordinates.map(polygon => polygon.map(move)) }
 }
 const globeProblems = checkRegionTopology(regionLayer, { tolerance: 1e-9 })
 if (globeProblems.length) throw Error(`build-map: the globe partition has problems:\n${globeProblems.slice(0, 20).map(p => `${p.region} ${p.kind} ${p.message}`).join('\n')}`)
@@ -83,8 +83,8 @@ if (globeProblems.length) throw Error(`build-map: the globe partition has proble
 const groupName = new Map(GROUPS.map(group => [group.id, group]))
 const groupLayer: RegionLayer = {
   ...dissolveRegions(regionLayer, {
-    group: region => region.attributes?.group as string,
-    describe: (group, members) => ({ name: { en: groupName.get(group as never)!.en, zh: groupName.get(group as never)!.zh }, kind: members[0].kind }),
+    group: region => region.attributes?.group as GroupId,
+    describe: (group, members) => ({ name: { en: groupName.get(group)!.en, zh: groupName.get(group)!.zh }, kind: members[0].kind }),
   }),
   id: 'districts', title: { en: 'Districts of the city (2077 era)', zh: '城市城区（2077 年代）' }, frame: 'earth', claims: ['claim-map-editorial'],
 }

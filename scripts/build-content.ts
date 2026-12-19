@@ -129,7 +129,7 @@ const pack: ContentPack = {
   sources: SOURCES.map(({ family: _family, ...source }) => source), claims, entities, relations, events,
 }
 
-const problems = validateContentPack(pack, { registry: cityWorld.registry } as never)
+const problems = validateContentPack(pack, { registry: cityWorld.registry })
 if (problems.length) { console.error(problems.slice(0, 30).map(p => p.message)); throw Error(`build-content: ${problems.length} problems`) }
 // The editorial claims about the map and the turf overlay are about the atlas itself, not an entity of the pack.
 const audit = auditContentPack(pack, { nonEntityRefs: ['map', 'turf'], registry: cityWorld.registry })
@@ -146,7 +146,7 @@ const chunkOf = ({ kind, id }: { kind: string; id: string }): string | null | un
   const region = PLACES.find(place => place.id === id)?.region ?? id
   return `district-${groupOfRegion.get(region) ?? 'other'}`
 }
-const chunks = splitContentPack(pack, { chunkOf: chunkOf as never })
+const chunks = splitContentPack(pack, { chunkOf })
 const manifest = await contentPackManifest(chunks, { index: true })
 const outline = outlineContentPack(pack, { relations: true })
 const search = buildSearchIndex(searchDocumentsOf(pack, { fields: ['name', 'alias', 'summary'] }))
