@@ -30,4 +30,4 @@ bun run content:import && bun run content:build
 ```
 vercel.json, precompression, the checks, the server and the smoke test come from `site.config.mjs` (Orbcraft's site
 kit); page loads are measured with `orbcraft-phone-perf --url <origin of bun run serve> --pages /,/chronicle`.
-Built on Orbcraft 0.17.0 (vendored tarball).
+Built on Orbcraft (upstream GitHub release tarball; version in `package.json` and `bun.lock`).
