@@ -45,6 +45,7 @@ a { color: var(--oc-accent); }
 .map-page { position: relative; flex: 1; display: flex; flex-direction: column; min-height: calc(100vh - 140px); }
 .map-host { position: relative; flex: 1; min-height: 60vh; }
 .map-host canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; outline: none; cursor: grab; }
+.map-host canvas:focus-visible { outline: 2px solid var(--oc-focus, #1a62d6); outline-offset: -3px; }
 .map-card { top: 12px; right: 12px; }
 .map-wait { position: absolute; top: 40%; width: 100%; text-align: center; color: var(--oc-muted); }
 .map-tools { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 6px 16px; border-top: 1px solid var(--oc-line-subtle); font-size: 13px; }

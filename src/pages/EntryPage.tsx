@@ -6,7 +6,7 @@ import { NameList } from '@dajiaohuang/orbcraft/react/content'
 import { PlacementBadge } from '@dajiaohuang/orbcraft/react/model'
 import { loadChunkOf, loadOutline, type Outline } from '../content'
 import { pick, useLang, useT, type Text } from '../i18n'
-import { Link } from '@dajiaohuang/orbcraft/react/shell'
+import { Breadcrumbs, Link } from '@dajiaohuang/orbcraft/react/shell'
 import { Markdown } from '../markdown'
 
 const TYPE: Record<string, Text> = {
@@ -44,7 +44,7 @@ export default function EntryPage({ id }: { id: string }) {
   const events = outline.events.filter(e => e.regions?.includes(id))
   return (
     <article className="page entry">
-      <p className="crumbs"><Link to="/entries">{t('Entries', '条目')}</Link>{parent && <> › <Link to={`/entries/${parent.id}`}>{pick(parent.name as Text, lang)}</Link></>}</p>
+      <Breadcrumbs className="crumbs" label={t('Breadcrumb', '路径')} items={[{ label: t('Entries', '条目'), href: '/entries' }, ...(parent ? [{ label: pick(parent.name as Text, lang), href: `/entries/${parent.id}` }] : [])]} />
       <h1>{pick(full.name as Text, lang)} <span className="sub">{pick(full.name as Text, lang === 'zh' ? 'en' : 'zh')}</span></h1>
       <p className="kind">{pick(TYPE[full.type], lang)}{full.places?.[0] && full.type !== 'district' && <> · <Link to={`/?focus=${full.id}`}>{t('on the map', '在地图上')}</Link>
         {full.places[0].placement && <> · <PlacementBadge placement={full.places[0].placement} language={lang} /></>}</>}</p>
